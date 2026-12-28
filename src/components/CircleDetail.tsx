@@ -5,16 +5,13 @@ import { useEffect } from "react";
 import { describeSpot } from "@/lib/halls";
 import { plan, type PlanState } from "@/lib/store";
 import type { Circle, Shikishi } from "@/lib/types";
-import { SHIKISHI_LABEL, SHIKISHI_TONE, STATUS_LABEL, onDay2, xImg } from "@/lib/util";
+import { SHIKISHI_TONE, STATUS_LABEL, onDay2, shikishiTitle, xImg } from "@/lib/util";
 import { BoothBadge, DoneButton, Ext, KindTag, StarButton } from "./bits";
 
 export function ShikishiBox({ s }: { s: Shikishi }) {
   return (
     <div className={`rounded-2xl border p-3 ${SHIKISHI_TONE[s.mode]}`}>
-      <p className="text-sm font-bold">
-        色紙 · {SHIKISHI_LABEL[s.mode]}
-        {s.price ? ` · ${s.price}` : ""}
-      </p>
+      <p className="text-sm font-bold">色紙 · {shikishiTitle(s)}</p>
       <p className="mt-1 text-sm leading-snug">{s.headline}</p>
       <ol className="mt-2 list-decimal space-y-1 pl-5 text-[13px] leading-snug">
         {s.steps.map((st, i) => (

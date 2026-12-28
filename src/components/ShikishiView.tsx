@@ -4,12 +4,17 @@ import { ExternalLink, MapPin } from "lucide-react";
 import { CIRCLES } from "@/data/circles";
 import { RECOMMENDATIONS } from "@/data/recommendations";
 import type { PlanState } from "@/lib/store";
-import type { ShikishiMode } from "@/lib/types";
+import type { Circle, ShikishiMode } from "@/lib/types";
 import { SHIKISHI_LABEL, SHIKISHI_TONE, boothKey, onDay2 } from "@/lib/util";
 import { ShikishiBox } from "./CircleDetail";
 import { BoothBadge, Ext } from "./bits";
 
-const WITH = CIRCLES.filter((c) => onDay2(c) && c.shikishi).sort((a, b) => boothKey(a.booth).localeCompare(boothKey(b.booth), "ja"));
+const byBooth = (a: Circle, b: Circle) => boothKey(a.booth).localeCompare(boothKey(b.booth), "ja");
+
+/** Handed out at the table on Day 2. */
+const WITH = CIRCLES.filter((c) => onDay2(c) && c.shikishi && !c.shikishi.online).sort(byBooth);
+/** Held online instead, so there is nothing to queue for at the venue. */
+const ONLINE = CIRCLES.filter((c) => c.shikishi?.online).sort(byBooth);
 const REC_WITH = RECOMMENDATIONS.filter((r) => r.shikishi);
 
 const MODE_ORDER: ShikishiMode[] = ["first-come", "lottery-buy", "lottery-free", "tba"];
@@ -34,18 +39,20 @@ export function ShikishiView({
     <div className="mx-auto w-full max-w-4xl px-3 pt-4 sm:px-4">
       <h1 className="text-2xl font-extrabold tracking-tight">色紙 — how each artist hands them out</h1>
       <p className="mt-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
-        {WITH.length} of your Day 2 circles bring hand-drawn 色紙. The rules below are taken from each artist&apos;s own post, which is linked under every entry.
-        Artists change details on the day, so glance at their X before you queue.
+        {WITH.length} of your Day 2 circles bring hand-drawn 色紙
+        {ONLINE.length > 0 && `, and ${ONLINE.length} more ${ONLINE.length === 1 ? "artist sells" : "artists sell"} them through an online lottery instead`}. The rules
+        below are taken from each artist&apos;s own post, which is linked under every entry. Artists change details on the day, so glance at their X before you
+        queue.
       </p>
 
       {/* at a glance */}
       <ul className="card-surface mt-4 divide-y divide-zinc-100 dark:divide-white/5">
-        {WITH.map((c) => {
+        {[...WITH, ...ONLINE].map((c) => {
           const s = c.shikishi!;
           const clock = s.times ? s.times.map((t) => t.at).join(" → ") : s.mode === "first-come" ? "from 10:30" : "time not stated";
           return (
             <li key={c.id} className={`flex flex-wrap items-center gap-x-2 gap-y-1 px-3 py-2.5 text-sm ${planState.done[c.id] ? "opacity-45" : ""}`}>
-              <BoothBadge hall={c.booth?.hall} label={c.boothLabel} />
+              <Where c={c} />
               <button type="button" className="font-semibold hover:text-brand-600 hover:underline" onClick={() => onOpen(c.id)}>
                 {c.artist}
               </button>
@@ -67,24 +74,26 @@ export function ShikishiView({
             <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-300">{MODE_HELP[mode]}</p>
             <div className="space-y-3">
               {group.map((c) => (
-                <article key={c.id} className="card-surface p-3">
-                  <div className="mb-2 flex flex-wrap items-center gap-2">
-                    <BoothBadge hall={c.booth?.hall} label={c.boothLabel} />
-                    <button type="button" className="text-base font-bold hover:text-brand-600" onClick={() => onOpen(c.id)}>
-                      {c.artist}
-                    </button>
-                    {c.circle && <span className="text-xs text-zinc-500">{c.circle}</span>}
-                    <button type="button" className="btn-ghost ml-auto !px-2.5 !py-1 !text-xs" onClick={() => onMap(c.id)}>
-                      <MapPin className="size-3.5" /> Map
-                    </button>
-                  </div>
-                  <ShikishiBox s={c.shikishi!} />
-                </article>
+                <Entry key={c.id} c={c} onOpen={onOpen} onMap={onMap} />
               ))}
             </div>
           </section>
         );
       })}
+
+      {ONLINE.length > 0 && (
+        <section className="mt-6">
+          <h2 className="text-lg font-bold">Online — not at the venue</h2>
+          <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-300">
+            Nothing to queue for. You enter on X and the winners buy online, so on the day only the deadlines matter.
+          </p>
+          <div className="space-y-3">
+            {ONLINE.map((c) => (
+              <Entry key={c.id} c={c} onOpen={onOpen} onMap={onMap} />
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="mt-8">
         <h2 className="text-lg font-bold">Also mentioning 色紙 — suggested circles</h2>
@@ -105,5 +114,31 @@ export function ShikishiView({
         </div>
       </section>
     </div>
+  );
+}
+
+/** The table to go to, or "Online" when the 色紙 never reaches the table. */
+function Where({ c }: { c: Circle }) {
+  return c.shikishi?.online ? <BoothBadge label="Online" muted /> : <BoothBadge hall={c.booth?.hall} label={c.boothLabel} />;
+}
+
+function Entry({ c, onOpen, onMap }: { c: Circle; onOpen: (id: string) => void; onMap: (id: string) => void }) {
+  const s = c.shikishi!;
+  return (
+    <article className="card-surface p-3">
+      <div className="mb-2 flex flex-wrap items-center gap-2">
+        <Where c={c} />
+        <button type="button" className="text-base font-bold hover:text-brand-600" onClick={() => onOpen(c.id)}>
+          {c.artist}
+        </button>
+        {c.circle && <span className="text-xs text-zinc-500">{c.circle}</span>}
+        {!s.online && (
+          <button type="button" className="btn-ghost ml-auto !px-2.5 !py-1 !text-xs" onClick={() => onMap(c.id)}>
+            <MapPin className="size-3.5" /> Map
+          </button>
+        )}
+      </div>
+      <ShikishiBox s={s} />
+    </article>
   );
 }

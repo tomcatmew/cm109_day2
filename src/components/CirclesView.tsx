@@ -8,7 +8,7 @@ import { plan, type PlanState } from "@/lib/store";
 import type { Circle, HallId } from "@/lib/types";
 import { HALL_NAME, HALL_ORDER } from "@/lib/types";
 import { useNow } from "@/lib/useMounted";
-import { SHIKISHI_LABEL, SHIKISHI_TONE, STATUS_LABEL, boothKey, onDay2, xImg } from "@/lib/util";
+import { SHIKISHI_TONE, STATUS_LABEL, boothKey, onDay2, shikishiTitle, xImg } from "@/lib/util";
 import { BoothBadge, DoneButton, Ext, HALL_TONE, KindTag, StarButton } from "./bits";
 
 const TAGS = ["超かぐや姫！", "プリキュア", "上伊那ぼたん", "アニメーター", "イラスト本", "グッズ"];
@@ -24,10 +24,10 @@ interface ClockRow {
   who?: Circle;
 }
 
-/** Entry times plus every clock time an artist attached to a 色紙 lottery. */
+/** Entry times plus every clock time an artist attached to a 色紙 lottery, whether it is held at the table or online. */
 const CLOCK: ClockRow[] = [
   ...ENTRY.map((e) => ({ at: e.at, what: e.what })),
-  ...DAY2.flatMap((c) => (c.shikishi?.times ?? []).map((t) => ({ at: t.at, what: t.what, who: c }))),
+  ...CIRCLES.filter((c) => onDay2(c) || c.shikishi?.online).flatMap((c) => (c.shikishi?.times ?? []).map((t) => ({ at: t.at, what: t.what, who: c }))),
 ].sort((a, b) => a.at.localeCompare(b.at));
 
 function clockMs(at: string): number {
@@ -129,8 +129,10 @@ export function CirclesView({
                 </div>
                 {r.who && (
                   <p className="mt-0.5 truncate text-xs font-semibold">
-                    <span className={`mr-1 inline-block size-2 rounded-full ${r.who.booth ? HALL_TONE[r.who.booth.hall] : ""}`} />
-                    {r.who.artist} · {r.who.boothLabel.replace(/^東\d |^西\d /, "")}
+                    <span
+                      className={`mr-1 inline-block size-2 rounded-full ${r.who.shikishi?.online ? "bg-zinc-400" : r.who.booth ? HALL_TONE[r.who.booth.hall] : ""}`}
+                    />
+                    {r.who.artist} · {r.who.shikishi?.online ? "online" : r.who.boothLabel.replace(/^東\d |^西\d /, "")}
                   </p>
                 )}
                 <p className="mt-0.5 text-xs leading-snug text-zinc-600 dark:text-zinc-300">{r.what}</p>
@@ -395,10 +397,7 @@ export function CircleCard({
           onClick={() => onOpen(c.id)}
           className={`mx-3 mt-2.5 rounded-xl border px-2.5 py-2 text-left text-xs leading-snug ${SHIKISHI_TONE[c.shikishi.mode]}`}
         >
-          <span className="font-bold">
-            色紙 · {SHIKISHI_LABEL[c.shikishi.mode]}
-            {c.shikishi.price ? ` · ${c.shikishi.price}` : ""}
-          </span>
+          <span className="font-bold">色紙 · {shikishiTitle(c.shikishi)}</span>
           <span className="mt-0.5 block opacity-90">{c.shikishi.headline}</span>
         </button>
       )}

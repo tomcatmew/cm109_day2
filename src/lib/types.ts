@@ -42,6 +42,8 @@ export type ShikishiMode =
 
 export interface Shikishi {
   mode: ShikishiMode;
+  /** Held online (replies on X, a web shop) instead of at the table: nothing to queue for at the venue. */
+  online?: boolean;
   /** One-line answer to "how do I get one?" */
   headline: string;
   price?: string;

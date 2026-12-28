@@ -1,4 +1,4 @@
-import type { Booth, Circle, ShikishiMode, Status } from "./types";
+import type { Booth, Circle, Shikishi, ShikishiMode, Status } from "./types";
 import { HALL_ORDER } from "./types";
 
 /** pbs.twimg.com image at a given size. */
@@ -20,6 +20,11 @@ export const SHIKISHI_LABEL: Record<ShikishiMode, string> = {
   "first-come": "First-come sale",
   tba: "Method not announced",
 };
+
+/** "Lottery → buy · online · ¥12,000": how it is handed out, "online" when that is not at the table, and the price. */
+export function shikishiTitle(s: Shikishi): string {
+  return [SHIKISHI_LABEL[s.mode], s.online ? "online" : null, s.price].filter(Boolean).join(" · ");
+}
 
 export const SHIKISHI_TONE: Record<ShikishiMode, string> = {
   "lottery-buy": "border-violet-300 bg-violet-50 text-violet-700 dark:border-violet-400/30 dark:bg-violet-500/15 dark:text-violet-200",
