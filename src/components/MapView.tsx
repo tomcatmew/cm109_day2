@@ -1,24 +1,38 @@
 "use client";
 
-import { ExternalLink, Maximize, Minus, Plus, X } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Maximize, Minus, Plus } from "lucide-react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { CIRCLES, byId } from "@/data/circles";
 import { MAP_CREDIT } from "@/data/event";
 import { RECOMMENDATIONS } from "@/data/recommendations";
-import { EAST_ROW, describeSpot, findCell } from "@/lib/halls";
-import { plan, type PlanState } from "@/lib/store";
-import type { HallId } from "@/lib/types";
+import { EAST_ROW, findCell } from "@/lib/halls";
+import type { PlanState } from "@/lib/store";
+import type { Circle, HallId } from "@/lib/types";
 import { HALL_NAME, HALL_ORDER } from "@/lib/types";
-import { SHIKISHI_LABEL, SHIKISHI_TONE, boothKey } from "@/lib/util";
+import { boothKey } from "@/lib/util";
+import { BoothPanel } from "./BoothPanel";
 import { HallMap, layoutHalls, type Marker } from "./HallMap";
-import { BoothBadge, DoneButton, Ext, HALL_TONE, StarButton } from "./bits";
+import { HALL_TONE } from "./bits";
 
 export type MapTab = "east" | HallId;
 /** "fit" = whole hall visible; "focus" = close enough to read table numbers. */
 export type MapZoom = number | "fit" | "focus";
 
+/** Steps for the + and − buttons. The mouse wheel moves freely between the first and the last. */
 const ZOOMS = [1, 1.5, 2, 3, 4, 6];
+const MIN_ZOOM = ZOOMS[0];
+const MAX_ZOOM = ZOOMS[ZOOMS.length - 1];
 const recById = new Map(RECOMMENDATIONS.map((r) => [r.id, r]));
+
+/** A point of the drawing (map units) pinned to a spot inside the scroller (px), kept still while the zoom changes. */
+interface Pin {
+  ux: number;
+  uy: number;
+  ax: number;
+  ay: number;
+  /** When it was set; a pin is only good for the zoom change that follows it. */
+  at: number;
+}
 
 export function MapView({
   tab,
@@ -28,7 +42,7 @@ export function MapView({
   selected,
   onSelect,
   planState,
-  onOpenCircle,
+  onImages,
 }: {
   tab: MapTab;
   setTab: (t: MapTab) => void;
@@ -37,11 +51,12 @@ export function MapView({
   selected: string | null;
   onSelect: (id: string | null) => void;
   planState: PlanState;
-  onOpenCircle: (id: string) => void;
+  onImages: (c: Circle, index: number) => void;
 }) {
   const [allRecs, setAllRecs] = useState(false);
   const [box, setBox] = useState({ w: 0, h: 0 });
   const scroller = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
 
   const halls = useMemo<HallId[]>(() => (tab === "east" ? EAST_ROW : [tab]), [tab]);
 
@@ -79,15 +94,14 @@ export function MapView({
   const markers = useMemo(() => allMarkers.filter((m) => halls.includes(m.booth.hall)), [allMarkers, halls]);
   const layout = useMemo(() => layoutHalls(halls), [halls]);
 
-  // Zoom 1 shows the whole drawing inside the box; other steps multiply that.
+  // Zoom 1 shows the whole drawing inside the box; other values multiply that.
   const fitW = box.w ? Math.min(box.w, box.h * (layout.w / layout.h)) : 0;
   const cellUnits = tab === "W2" ? 88.6 : 76.4;
   const fitZoom = tab === "east" && box.w > 0 && box.w < 640 ? 2 : 1;
-  const focusZoom = ZOOMS.find((z) => (fitW / layout.w) * z * cellUnits >= 22) ?? ZOOMS[ZOOMS.length - 1];
+  const focusZoom = ZOOMS.find((z) => (fitW / layout.w) * z * cellUnits >= 22) ?? MAX_ZOOM;
   const z = typeof zoom === "number" ? zoom : zoom === "focus" ? focusZoom : fitZoom;
   const widthPx = fitW * z;
   const pxPerUnit = widthPx / layout.w;
-  const zi = ZOOMS.indexOf(z);
 
   useEffect(() => {
     const el = scroller.current;
@@ -98,17 +112,43 @@ export function MapView({
     return () => ro.disconnect();
   }, []);
 
-  // Keep the middle of the view in place when the zoom changes; start a new hall from a sensible corner.
-  const prev = useRef({ scale: 0, tab });
-  useEffect(() => {
+  /** What is drawn right now, so pointer handlers can turn screen positions into map positions. */
+  const shown = useRef({ scale: 0, width: 0, tab, z });
+  const pinned = useRef<Pin | null>(null);
+  /** Zoom the wheel is heading for; it can be a step ahead of what is drawn while the wheel keeps turning. */
+  const target = useRef(z);
+  /** Who the wheel movement in progress belongs to: the map (zoom) or the page (scroll). */
+  const wheel = useRef<{ who: "map" | "page"; at: number }>({ who: "page", at: -1e9 });
+
+  /** Remember which map point sits at (ax, ay) inside the scroller — the middle of the view by default. */
+  const pin = useCallback((ax?: number, ay?: number) => {
+    const el = scroller.current;
+    const s = shown.current;
+    if (!el || !s.scale) return;
+    const x = ax ?? el.clientWidth / 2;
+    const y = ay ?? el.clientHeight / 2;
+    const pad = Math.max(0, (el.clientWidth - s.width) / 2);
+    pinned.current = { ux: (el.scrollLeft + x - pad) / s.scale, uy: (el.scrollTop + y) / s.scale, ax: x, ay: y, at: performance.now() };
+  }, []);
+
+  // After a zoom change, put the pinned point back where it was; start a new hall from a sensible corner.
+  useLayoutEffect(() => {
     const el = scroller.current;
     if (!el || !pxPerUnit) return;
-    const p = prev.current;
-    if (p.scale && p.tab === tab) {
-      if (p.scale !== pxPerUnit) {
-        const k = pxPerUnit / p.scale;
-        el.scrollLeft = (el.scrollLeft + el.clientWidth / 2) * k - el.clientWidth / 2;
-        el.scrollTop = (el.scrollTop + el.clientHeight / 2) * k - el.clientHeight / 2;
+    const was = shown.current;
+    if (was.scale && was.tab === tab) {
+      if (was.scale !== pxPerUnit) {
+        const p = pinned.current && performance.now() - pinned.current.at < 400 ? pinned.current : null;
+        if (p) {
+          const pad = Math.max(0, (el.clientWidth - widthPx) / 2);
+          el.scrollLeft = p.ux * pxPerUnit + pad - p.ax;
+          el.scrollTop = p.uy * pxPerUnit - p.ay;
+        } else {
+          // Nothing pinned (the window was resized, say): keep the middle of the view in place.
+          const k = pxPerUnit / was.scale;
+          el.scrollLeft = (el.scrollLeft + el.clientWidth / 2) * k - el.clientWidth / 2;
+          el.scrollTop = (el.scrollTop + el.clientHeight / 2) * k - el.clientHeight / 2;
+        }
       }
     } else if (tab === "east") {
       // Most of the list is in 東1, which is the right-hand hall.
@@ -116,8 +156,54 @@ export function MapView({
     } else {
       el.scrollTo(0, 0);
     }
-    prev.current = { scale: pxPerUnit, tab };
-  }, [pxPerUnit, tab]);
+    shown.current = { scale: pxPerUnit, width: widthPx, tab, z };
+  }, [pxPerUnit, widthPx, tab, z]);
+
+  // Mouse wheel (or a trackpad pinch) zooms around the pointer.
+  // One turn of the wheel (events less than 300 ms apart) belongs to whatever it started on: begun over the map it zooms,
+  // begun elsewhere it keeps scrolling the page even when the map slides under the pointer. With the map fully zoomed out,
+  // rolling down scrolls the page as usual. Listening on the window, non-passively, is what lets one turn be kept whole.
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      const inside = e.target instanceof Node && el.contains(e.target);
+      const dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY;
+      const fresh = e.timeStamp - wheel.current.at > 300;
+      let who = wheel.current.who;
+      if (fresh || e.ctrlKey) {
+        const wanted = e.ctrlKey || dy < 0 || (fresh ? shown.current.z : target.current) > MIN_ZOOM;
+        who = inside && dy !== 0 && shown.current.scale > 0 && wanted ? "map" : "page";
+      }
+      wheel.current = { who, at: e.timeStamp };
+      if (who === "page") return;
+      e.preventDefault();
+      if (!dy) return;
+
+      // A new turn starts from what is on screen (the buttons may have changed it since the last one).
+      if (fresh) target.current = shown.current.z;
+      let step = -dy * (e.ctrlKey ? 0.012 : 0.0022);
+      // One slow click of a wheel can report only a few pixels; make the first movement of every turn count.
+      if (fresh && !e.ctrlKey) step = Math.sign(step) * Math.max(Math.abs(step), 0.1);
+      step = Math.max(-0.45, Math.min(0.45, step));
+      const from = target.current;
+      let to = Math.round(from * Math.exp(step) * 1000) / 1000;
+      // Land exactly on the ends instead of stopping a hair short of them.
+      if (to < MIN_ZOOM * 1.015) to = MIN_ZOOM;
+      if (to > MAX_ZOOM / 1.015) to = MAX_ZOOM;
+      if (to === from) return;
+
+      const r = el.getBoundingClientRect();
+      pin(
+        Math.min(el.clientWidth, Math.max(0, e.clientX - r.left - el.clientLeft)),
+        Math.min(el.clientHeight, Math.max(0, e.clientY - r.top - el.clientTop)),
+      );
+      target.current = to;
+      setZoom(to);
+    };
+    window.addEventListener("wheel", onWheel, { passive: false });
+    return () => window.removeEventListener("wheel", onWheel);
+  }, [pin, setZoom]);
 
   // Bring a newly selected table to the middle of the view.
   const centred = useRef("");
@@ -138,6 +224,36 @@ export function MapView({
       behavior: "smooth",
     });
   }, [selected, tab, layout, pxPerUnit, widthPx]);
+
+  // Picking a table opens its details under the map. Move the page just enough to show them, without pushing the table itself under the header.
+  const revealed = useRef(selected);
+  useEffect(() => {
+    if (revealed.current === selected) return;
+    revealed.current = selected;
+    const el = panel.current;
+    const sc = scroller.current;
+    if (!selected || !el || !sc) return;
+    const vh = window.innerHeight;
+    const top = el.getBoundingClientRect().top;
+    const want = vh * 0.58;
+    let by = top > want || top < 64 ? top - want : 0;
+
+    // Where the table will be on screen once the map has finished centring on it.
+    const booth = byId.get(selected)?.booth ?? recById.get(selected)?.booth;
+    const off = booth && layout.placed.find((p) => p.hall === booth.hall);
+    const cell = booth && findCell(booth);
+    if (off && cell && pxPerUnit) {
+      const cy = (cell.y + cell.h / 2 + off.oy) * pxPerUnit;
+      const settled = Math.min(Math.max(0, cy - sc.clientHeight / 2), Math.max(0, sc.scrollHeight - sc.clientHeight));
+      const tableY = sc.getBoundingClientRect().top + cy - settled;
+      if (tableY - by < 72) by = tableY - 72;
+    }
+    // Whatever happens, leave a useful slice of the details in view.
+    if (top - by > vh * 0.8) by = top - vh * 0.8;
+    if (Math.abs(by) < 4) return;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollBy({ top: by, behavior: calm ? "auto" : "smooth" });
+  }, [selected, layout, pxPerUnit]);
 
   // Drag to pan with a mouse (touch screens scroll natively).
   const drag = useRef<{ x: number; y: number; left: number; top: number; moved: boolean } | null>(null);
@@ -171,32 +287,32 @@ export function MapView({
   const selMarker = allMarkers.find((m) => m.id === selected);
   const count = (h: HallId) => allMarkers.filter((m) => m.booth.hall === h).length;
   const single = tab !== "east";
+  const close = useCallback(() => onSelect(null), [onSelect]);
   const switchTab = (t: MapTab) => {
     setTab(t);
     setZoom("fit");
-    // A selection that is not in the hall being opened would leave a stray info card.
+    // A selection that is not in the hall being opened would leave its details under the wrong map.
     const hall = selMarker?.booth.hall;
     if (hall && t !== "east" && t !== hall) onSelect(null);
   };
+  /** Zoom from a button: the middle of the view stays put. */
+  const zoomTo = (next: MapZoom | undefined) => {
+    if (next === undefined) return;
+    pin();
+    setZoom(next);
+  };
+  const stepIn = ZOOMS.find((v) => v > z + 0.01);
+  const stepOut = [...ZOOMS].reverse().find((v) => v < z - 0.01);
   const pannable = widthPx > box.w + 1 || (box.h > 0 && widthPx * (layout.h / layout.w) > box.h + 1);
 
   return (
     <div className="mx-auto w-full max-w-6xl px-3 pt-4 sm:px-4">
       <div className="no-scrollbar -mx-3 mb-2 flex gap-1.5 overflow-x-auto px-3 sm:mx-0 sm:px-0">
-        <button
-          type="button"
-          onClick={() => switchTab("east")}
-          className={`chip shrink-0 ${tab === "east" ? "chip-on" : "chip-off"}`}
-        >
+        <button type="button" onClick={() => switchTab("east")} className={`chip shrink-0 ${tab === "east" ? "chip-on" : "chip-off"}`}>
           東1–3<span className="hidden sm:inline"> overview</span>
         </button>
         {HALL_ORDER.map((h) => (
-          <button
-            key={h}
-            type="button"
-            onClick={() => switchTab(h)}
-            className={`chip shrink-0 ${tab === h ? "chip-on" : "chip-off"}`}
-          >
+          <button key={h} type="button" onClick={() => switchTab(h)} className={`chip shrink-0 ${tab === h ? "chip-on" : "chip-off"}`}>
             <span className={`size-2 rounded-full ${tab === h ? "bg-white" : HALL_TONE[h]}`} />
             {HALL_NAME[h]}
             <span className="opacity-70">{count(h)}</span>
@@ -210,27 +326,28 @@ export function MapView({
           Show all suggestions
         </label>
         <div className="ml-auto flex items-center gap-1">
-          <button type="button" className="btn-ghost !px-2.5 !py-1.5" onClick={() => setZoom("fit")} disabled={z === fitZoom} aria-label="Fit the whole map" title="Fit the whole map">
-            <Maximize className="size-4" />
-          </button>
-          <button type="button" className="btn-ghost !px-2.5 !py-1.5" onClick={() => setZoom(ZOOMS[Math.max(0, zi - 1)])} disabled={zi <= 0} aria-label="Zoom out">
-            <Minus className="size-4" />
-          </button>
-          <span className="w-8 text-center text-xs font-semibold tabular-nums text-zinc-500">{z}×</span>
           <button
             type="button"
             className="btn-ghost !px-2.5 !py-1.5"
-            onClick={() => setZoom(ZOOMS[Math.min(ZOOMS.length - 1, zi + 1)])}
-            disabled={zi >= ZOOMS.length - 1}
-            aria-label="Zoom in"
+            onClick={() => zoomTo("fit")}
+            disabled={Math.abs(z - fitZoom) < 0.005}
+            aria-label="Fit the whole map"
+            title="Fit the whole map"
           >
+            <Maximize className="size-4" />
+          </button>
+          <button type="button" className="btn-ghost !px-2.5 !py-1.5" onClick={() => zoomTo(stepOut)} disabled={stepOut === undefined} aria-label="Zoom out">
+            <Minus className="size-4" />
+          </button>
+          <span className="w-9 text-center text-xs font-semibold tabular-nums text-zinc-500">{Math.round(z * 10) / 10}×</span>
+          <button type="button" className="btn-ghost !px-2.5 !py-1.5" onClick={() => zoomTo(stepIn)} disabled={stepIn === undefined} aria-label="Zoom in">
             <Plus className="size-4" />
           </button>
         </div>
       </div>
 
       <div className={single ? "lg:grid lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start lg:gap-4" : ""}>
-        <div>
+        <div className="min-w-0">
           <div className="card-surface overflow-hidden">
             <div
               ref={scroller}
@@ -246,128 +363,78 @@ export function MapView({
                   e.stopPropagation();
                 }
               }}
-              onClick={() => onSelect(null)}
+              onClick={close}
             >
-              <HallMap
-                halls={halls}
-                markers={markers}
-                selected={selected}
-                onSelect={onSelect}
-                onHall={tab === "east" ? switchTab : undefined}
-                pxPerUnit={pxPerUnit}
-                widthPx={widthPx}
-              />
+              <HallMap halls={halls} markers={markers} selected={selected} onSelect={onSelect} pxPerUnit={pxPerUnit} widthPx={widthPx} />
+            </div>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-zinc-200/80 px-3 py-2 text-xs text-zinc-600 dark:border-white/10 dark:text-zinc-300">
+              <Legend color="#f97316" label="My circles" />
+              <Legend color="#0ea5e9" label="Suggested" />
+              <Legend color="#10b981" label="Done" />
+              <Legend color="#a1a1aa" label="Uncertain" dashed />
             </div>
           </div>
-          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-600 dark:text-zinc-300">
-            <Legend color="#f97316" label="My circles" />
-            <Legend color="#0ea5e9" label="Suggested" />
-            <Legend color="#10b981" label="Done" />
-            <Legend color="#a1a1aa" label="Uncertain" dashed />
+
+          {/* Details of the picked table, right under the map. */}
+          <div ref={panel}>
+            {selMarker && (selCircle || selRec) && (
+              <div className="mt-3">
+                <BoothPanel key={selMarker.id} circle={selCircle} rec={selRec} planState={planState} onClose={close} onImages={onImages} />
+              </div>
+            )}
           </div>
-          <p className="mt-1.5 text-[11px] leading-snug text-zinc-500 dark:text-zinc-400">
+
+          <p className="mt-2 text-[11px] leading-snug text-zinc-500 dark:text-zinc-400">
             {tab === "east"
-              ? "東3 · 東2 · 東1 stand side by side in this order, with the outer shutter wall at the top and the Galleria (entrances) at the bottom. Tap a hall to open it, tap a number for details."
+              ? "東3 · 東2 · 東1 stand side by side in this order, with the outer shutter wall at the top and the Galleria (entrances) at the bottom. "
               : tab === "W2"
-                ? "西2 wraps around the Atrium (lower left on this drawing). The 「き」 island is not used on Day 2. Press + to read table numbers; each box is one table (a and b share it)."
-                : "Outer shutter wall at the top, Galleria side at the bottom. Press + to read table numbers; each box is one table (a and b share it)."}
+                ? "西2 wraps around the Atrium (lower left on this drawing). The 「き」 island is not used on Day 2. Each box is one table (a and b share it). "
+                : "Outer shutter wall at the top, Galleria side at the bottom. Each box is one table (a and b share it). "}
+            Tap a number or a coloured table and what that circle sells opens under the map. Zoom with the mouse wheel or + and − (table numbers appear as you
+            zoom in), and drag the map to move it.{tab === "east" ? " Open one hall with the buttons above the map." : ""}
           </p>
         </div>
 
-        {/* "contents" keeps the info card sticky across the map; on wide screens it becomes the side column. */}
-        <div className={single ? "contents lg:block" : "contents"}>
-          {selMarker && (selCircle || selRec) && (
-            <div className={`sticky bottom-20 z-20 mt-3 md:bottom-4 ${single ? "lg:static lg:mt-0 lg:mb-3" : ""}`}>
-              <div className="card-surface border-brand-300 !bg-white p-3 shadow-lg dark:border-brand-500/40 dark:!bg-zinc-900">
-                <div className="flex items-start gap-2">
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <BoothBadge hall={selMarker.booth.hall} label={selMarker.boothLabel} muted={selMarker.kind === "uncertain"} />
-                      <span className="text-sm font-bold">{selMarker.name}</span>
-                      {(selCircle?.circle ?? selRec?.circle) && <span className="text-xs text-zinc-500">{selCircle?.circle ?? selRec?.circle}</span>}
-                    </div>
-                    <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">{describeSpot(selMarker.booth)}</p>
-                    <p className="mt-1 text-sm leading-snug">{selCircle ? selCircle.summary : selRec?.what}</p>
-                    {selCircle?.shikishi && (
-                      <p className="mt-1.5">
-                        <span className={`chip ${SHIKISHI_TONE[selCircle.shikishi.mode]}`}>色紙 · {SHIKISHI_LABEL[selCircle.shikishi.mode]}</span>
-                      </p>
-                    )}
-                    {selRec && <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-300">Why: {selRec.why}</p>}
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => onSelect(null)}
-                    className="grid size-8 shrink-0 place-items-center rounded-lg text-zinc-400 hover:bg-zinc-100 dark:hover:bg-white/10"
-                    aria-label="Close"
-                  >
-                    <X className="size-4" />
-                  </button>
-                </div>
-                <div className="mt-2 flex flex-wrap items-center gap-2">
-                  <StarButton size="sm" on={!!planState.star[selMarker.id]} onClick={() => plan.toggleStar(selMarker.id)} />
-                  <DoneButton size="sm" on={!!planState.done[selMarker.id]} onClick={() => plan.toggleDone(selMarker.id)} />
-                  {selCircle && (
-                    <button type="button" className="btn-primary !py-1.5" onClick={() => onOpenCircle(selCircle.id)}>
-                      Details
-                    </button>
-                  )}
-                  {selRec && (
-                    <>
-                      <button type="button" className="btn-ghost !py-1.5" onClick={() => plan.toggleAdded(selRec.id)}>
-                        {planState.added[selRec.id] ? "Remove from my map" : "Keep on my map"}
-                      </button>
-                      <Ext href={selRec.source.url} className="btn-ghost !py-1.5">
-                        Post <ExternalLink className="size-3.5" />
-                      </Ext>
-                    </>
-                  )}
-                </div>
-              </div>
-            </div>
-          )}
-
-          <div className={`mt-4 grid gap-4 ${single ? "lg:mt-0" : "md:grid-cols-3"}`}>
-            {halls
-              .slice()
-              .sort((a, b) => HALL_ORDER.indexOf(a) - HALL_ORDER.indexOf(b))
-              .map((h) => {
-                const list = markers.filter((m) => m.booth.hall === h);
-                return (
-                  <section key={h} className="card-surface p-3">
-                    <h3 className="mb-2 flex items-center gap-2 text-sm font-bold">
-                      <span className={`size-2.5 rounded-full ${HALL_TONE[h]}`} />
-                      {HALL_NAME[h]}
-                      <span className="font-normal text-zinc-500">{list.length} stops</span>
-                    </h3>
-                    {list.length === 0 && <p className="text-sm text-zinc-500">Nothing marked in this hall.</p>}
-                    <ol className="space-y-1">
-                      {list.map((m) => (
-                        <li key={m.id}>
-                          <button
-                            type="button"
-                            onClick={() => onSelect(m.id)}
-                            className={`flex w-full items-center gap-2 rounded-xl px-2 py-1.5 text-left text-sm transition hover:bg-zinc-100 dark:hover:bg-white/10 ${
-                              selected === m.id ? "bg-brand-50 ring-1 ring-brand-300 dark:bg-brand-500/15 dark:ring-brand-500/40" : ""
-                            }`}
+        <div className={`mt-4 grid gap-4 ${single ? "lg:sticky lg:top-[68px] lg:mt-0 lg:max-h-[calc(100dvh-84px)] lg:overflow-y-auto" : "md:grid-cols-3"}`}>
+          {halls
+            .slice()
+            .sort((a, b) => HALL_ORDER.indexOf(a) - HALL_ORDER.indexOf(b))
+            .map((h) => {
+              const list = markers.filter((m) => m.booth.hall === h);
+              return (
+                <section key={h} className="card-surface p-3">
+                  <h3 className="mb-2 flex items-center gap-2 text-sm font-bold">
+                    <span className={`size-2.5 rounded-full ${HALL_TONE[h]}`} />
+                    {HALL_NAME[h]}
+                    <span className="font-normal text-zinc-500">{list.length} stops</span>
+                  </h3>
+                  {list.length === 0 && <p className="text-sm text-zinc-500">Nothing marked in this hall.</p>}
+                  <ol className="space-y-1">
+                    {list.map((m) => (
+                      <li key={m.id}>
+                        <button
+                          type="button"
+                          onClick={() => onSelect(m.id)}
+                          className={`flex w-full items-center gap-2 rounded-xl px-2 py-1.5 text-left text-sm transition hover:bg-zinc-100 dark:hover:bg-white/10 ${
+                            selected === m.id ? "bg-brand-50 ring-1 ring-brand-300 dark:bg-brand-500/15 dark:ring-brand-500/40" : ""
+                          }`}
+                        >
+                          <span
+                            className="grid size-6 shrink-0 place-items-center rounded-full text-[11px] font-bold text-white"
+                            style={{ background: m.done ? "#10b981" : m.kind === "mine" ? "#f97316" : m.kind === "rec" ? "#0ea5e9" : "#a1a1aa" }}
                           >
-                            <span
-                              className="grid size-6 shrink-0 place-items-center rounded-full text-[11px] font-bold text-white"
-                              style={{ background: m.done ? "#10b981" : m.kind === "mine" ? "#f97316" : m.kind === "rec" ? "#0ea5e9" : "#a1a1aa" }}
-                            >
-                              {m.done ? "✓" : m.index}
-                            </span>
-                            <span className="w-[5.5rem] shrink-0 font-semibold tabular-nums">{m.boothLabel.replace(/^東\d |^西\d /, "").replace(" (planned)", "")}</span>
-                            <span className={`min-w-0 flex-1 truncate ${m.done ? "text-zinc-400 line-through" : ""}`}>{m.name}</span>
-                            {m.star && <span className="text-amber-500">★</span>}
-                          </button>
-                        </li>
-                      ))}
-                    </ol>
-                  </section>
-                );
-              })}
-          </div>
+                            {m.done ? "✓" : m.index}
+                          </span>
+                          <span className="w-[5.5rem] shrink-0 font-semibold tabular-nums">{m.boothLabel.replace(/^東\d |^西\d /, "").replace(" (planned)", "")}</span>
+                          <span className={`min-w-0 flex-1 truncate ${m.done ? "text-zinc-400 line-through" : ""}`}>{m.name}</span>
+                          {m.star && <span className="text-amber-500">★</span>}
+                        </button>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+              );
+            })}
         </div>
       </div>
       <p className="mt-4 text-[11px] leading-snug text-zinc-500 dark:text-zinc-400">{MAP_CREDIT}</p>

@@ -116,7 +116,7 @@ export function App() {
             selected={mapSel}
             onSelect={setMapSel}
             planState={planState}
-            onOpenCircle={setOpenId}
+            onImages={openImages}
           />
         )}
         {view === "similar" && <RecsView planState={planState} onMap={showOnMap} />}

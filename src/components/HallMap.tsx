@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { memo, useMemo } from "react";
 import { HALLS, findCell, type Cell, type Hall } from "@/lib/halls";
 import type { Booth, HallId } from "@/lib/types";
 
@@ -195,6 +195,128 @@ function placeLabels(badges: BadgePos[], named: Set<string>, placed: Placed[], r
   return out;
 }
 
+/**
+ * Everything in a hall that does not depend on what is selected: floor, tables, numbers and signs.
+ * Memoised so zooming with the wheel only redraws the markers on top.
+ */
+const HallLayer = memo(function HallLayer({ id, ox, oy, showNumbers, multi }: { id: HallId; ox: number; oy: number; showNumbers: boolean; multi: boolean }) {
+  const hall = HALLS[id];
+  const [x0, y0, x1, y1] = VIEW[id];
+  const paths = hallPaths(hall);
+  const numSize = id === "W2" ? 44 : 36;
+  return (
+    <g transform={`translate(${ox} ${oy})`}>
+      <rect
+        x={x0}
+        y={y0}
+        width={x1 - x0}
+        height={y1 - y0}
+        rx={60}
+        className="fill-white stroke-zinc-300 dark:fill-zinc-900 dark:stroke-zinc-700"
+        strokeWidth={10}
+      />
+      <text x={x0 + 30} y={y0 - 60} fontSize={170} fontWeight={800} className="pointer-events-none fill-zinc-800 dark:fill-zinc-100">
+        {hall.name}
+      </text>
+      {id !== "W2" && (
+        <text x={x1 - 30} y={y0 - 70} fontSize={multi ? 84 : 64} textAnchor="end" className="pointer-events-none fill-zinc-400 dark:fill-zinc-500">
+          ▲ 外周シャッター側 · outer wall
+        </text>
+      )}
+      <path d={paths.used} className="pointer-events-none fill-zinc-50 stroke-zinc-400 dark:fill-zinc-800 dark:stroke-zinc-500" strokeWidth={5} />
+      {paths.unused && (
+        <path
+          d={paths.unused}
+          className="pointer-events-none fill-zinc-200 stroke-zinc-300 dark:fill-zinc-950 dark:stroke-zinc-700"
+          strokeWidth={5}
+          strokeDasharray="14 10"
+        />
+      )}
+      {showNumbers &&
+        hall.cells.map((c) => (
+          <text
+            key={`${c.block}-${c.num}`}
+            x={c.x + c.w / 2}
+            y={c.y + c.h / 2 + numSize * 0.36}
+            fontSize={numSize}
+            textAnchor="middle"
+            className="pointer-events-none fill-zinc-500 dark:fill-zinc-400"
+          >
+            {c.num}
+          </text>
+        ))}
+      {hall.labels.map((l, i) => {
+        if (l.kind === "block" || l.kind === "wall") {
+          return (
+            <text
+              key={i}
+              x={l.x}
+              y={l.y + 55}
+              fontSize={id === "W2" ? 190 : 150}
+              fontWeight={800}
+              textAnchor="middle"
+              className={`pointer-events-none ${l.kind === "wall" ? "fill-amber-600 dark:fill-amber-400" : "fill-zinc-700 dark:fill-zinc-200"}`}
+            >
+              {l.text}
+            </text>
+          );
+        }
+        if (l.kind === "nav") {
+          if (id !== "W2") return null;
+          return (
+            <text
+              key={i}
+              x={l.x}
+              y={l.y + 30}
+              fontSize={90}
+              fontWeight={700}
+              textAnchor={l.x < 300 ? "start" : l.x > hall.w - 300 ? "end" : "middle"}
+              className="pointer-events-none fill-brand-600 dark:fill-brand-300"
+            >
+              {l.text}
+            </text>
+          );
+        }
+        if (l.kind === "note") {
+          return (
+            <text key={i} x={l.x} y={l.y} fontSize={62} fontWeight={700} textAnchor="middle" className="pointer-events-none fill-rose-600 dark:fill-rose-300">
+              {l.text}
+            </text>
+          );
+        }
+        return (
+          <text
+            key={i}
+            x={l.x}
+            y={l.y + 25}
+            fontSize={l.kind === "wc" ? 74 : 70}
+            fontWeight={600}
+            textAnchor="middle"
+            className="pointer-events-none fill-zinc-400 dark:fill-zinc-500"
+          >
+            {l.kind === "wc" ? "🚻" : l.text}
+          </text>
+        );
+      })}
+      {id !== "W2" && (
+        <text x={(x0 + x1) / 2} y={y1 - 45} fontSize={multi ? 84 : 64} textAnchor="middle" className="pointer-events-none fill-zinc-400 dark:fill-zinc-500">
+          ▼ ガレリア側 · Galleria / entrances
+        </text>
+      )}
+      {!multi && NEIGHBOUR[id].left && (
+        <text x={x0 + 50} y={y1 - 45} fontSize={72} fontWeight={700} className="pointer-events-none fill-brand-600 dark:fill-brand-300">
+          ◀ {NEIGHBOUR[id].left}
+        </text>
+      )}
+      {!multi && NEIGHBOUR[id].right && (
+        <text x={x1 - 50} y={y1 - 45} fontSize={72} fontWeight={700} textAnchor="end" className="pointer-events-none fill-brand-600 dark:fill-brand-300">
+          {NEIGHBOUR[id].right} ▶
+        </text>
+      )}
+    </g>
+  );
+});
+
 const KIND_FILL: Record<Marker["kind"], string> = {
   mine: "#f97316",
   rec: "#0ea5e9",
@@ -207,7 +329,6 @@ export function HallMap({
   markers,
   selected,
   onSelect,
-  onHall,
   pxPerUnit,
   widthPx,
 }: {
@@ -215,8 +336,6 @@ export function HallMap({
   markers: Marker[];
   selected: string | null;
   onSelect: (id: string) => void;
-  /** In the overview, tapping a hall opens it. */
-  onHall?: (hall: HallId) => void;
   /** Screen pixels per map unit at the current zoom (0 until measured). */
   pxPerUnit: number;
   /** Rendered width in px; 0 until the container has been measured. */
@@ -246,126 +365,11 @@ export function HallMap({
       role="img"
       aria-label={`Hall map: ${halls.map((id) => HALLS[id].name).join(", ")}`}
     >
-      {placed.map(({ hall: id, ox, oy }) => {
-        const hall = HALLS[id];
-        const [x0, y0, x1, y1] = VIEW[id];
-        const paths = hallPaths(hall);
-        const numSize = id === "W2" ? 44 : 36;
-        return (
-          <g key={id} transform={`translate(${ox} ${oy})`}>
-            <rect
-              x={x0}
-              y={y0}
-              width={x1 - x0}
-              height={y1 - y0}
-              rx={60}
-              className={`fill-white stroke-zinc-300 dark:fill-zinc-900 dark:stroke-zinc-700 ${onHall ? "cursor-pointer" : ""}`}
-              strokeWidth={10}
-              onClick={onHall ? () => onHall(id) : undefined}
-            />
-            <text x={x0 + 30} y={y0 - 60} fontSize={170} fontWeight={800} className="pointer-events-none fill-zinc-800 dark:fill-zinc-100">
-              {hall.name}
-            </text>
-            {id !== "W2" && (
-              <text x={x1 - 30} y={y0 - 70} fontSize={multi ? 84 : 64} textAnchor="end" className="pointer-events-none fill-zinc-400 dark:fill-zinc-500">
-                ▲ 外周シャッター側 · outer wall
-              </text>
-            )}
-            <path d={paths.used} className="pointer-events-none fill-zinc-50 stroke-zinc-400 dark:fill-zinc-800 dark:stroke-zinc-500" strokeWidth={5} />
-            {paths.unused && (
-              <path
-                d={paths.unused}
-                className="pointer-events-none fill-zinc-200 stroke-zinc-300 dark:fill-zinc-950 dark:stroke-zinc-700"
-                strokeWidth={5}
-                strokeDasharray="14 10"
-              />
-            )}
-            {showNumbers &&
-              hall.cells.map((c) => (
-                <text
-                  key={`${c.block}-${c.num}`}
-                  x={c.x + c.w / 2}
-                  y={c.y + c.h / 2 + numSize * 0.36}
-                  fontSize={numSize}
-                  textAnchor="middle"
-                  className="pointer-events-none fill-zinc-500 dark:fill-zinc-400"
-                >
-                  {c.num}
-                </text>
-              ))}
-            {hall.labels.map((l, i) => {
-              if (l.kind === "block" || l.kind === "wall") {
-                return (
-                  <text
-                    key={i}
-                    x={l.x}
-                    y={l.y + 55}
-                    fontSize={id === "W2" ? 190 : 150}
-                    fontWeight={800}
-                    textAnchor="middle"
-                    className={`pointer-events-none ${l.kind === "wall" ? "fill-amber-600 dark:fill-amber-400" : "fill-zinc-700 dark:fill-zinc-200"}`}
-                  >
-                    {l.text}
-                  </text>
-                );
-              }
-              if (l.kind === "nav") {
-                if (id !== "W2") return null;
-                return (
-                  <text
-                    key={i}
-                    x={l.x}
-                    y={l.y + 30}
-                    fontSize={90}
-                    fontWeight={700}
-                    textAnchor={l.x < 300 ? "start" : l.x > hall.w - 300 ? "end" : "middle"}
-                    className="pointer-events-none fill-brand-600 dark:fill-brand-300"
-                  >
-                    {l.text}
-                  </text>
-                );
-              }
-              if (l.kind === "note") {
-                return (
-                  <text key={i} x={l.x} y={l.y} fontSize={62} fontWeight={700} textAnchor="middle" className="pointer-events-none fill-rose-600 dark:fill-rose-300">
-                    {l.text}
-                  </text>
-                );
-              }
-              return (
-                <text
-                  key={i}
-                  x={l.x}
-                  y={l.y + 25}
-                  fontSize={l.kind === "wc" ? 74 : 70}
-                  fontWeight={600}
-                  textAnchor="middle"
-                  className="pointer-events-none fill-zinc-400 dark:fill-zinc-500"
-                >
-                  {l.kind === "wc" ? "🚻" : l.text}
-                </text>
-              );
-            })}
-            {id !== "W2" && (
-              <text x={(x0 + x1) / 2} y={y1 - 45} fontSize={multi ? 84 : 64} textAnchor="middle" className="pointer-events-none fill-zinc-400 dark:fill-zinc-500">
-                ▼ ガレリア側 · Galleria / entrances
-              </text>
-            )}
-            {!multi && NEIGHBOUR[id].left && (
-              <text x={x0 + 50} y={y1 - 45} fontSize={72} fontWeight={700} className="pointer-events-none fill-brand-600 dark:fill-brand-300">
-                ◀ {NEIGHBOUR[id].left}
-              </text>
-            )}
-            {!multi && NEIGHBOUR[id].right && (
-              <text x={x1 - 50} y={y1 - 45} fontSize={72} fontWeight={700} textAnchor="end" className="pointer-events-none fill-brand-600 dark:fill-brand-300">
-                {NEIGHBOUR[id].right} ▶
-              </text>
-            )}
-          </g>
-        );
-      })}
+      {placed.map(({ hall: id, ox, oy }) => (
+        <HallLayer key={id} id={id} ox={ox} oy={oy} showNumbers={showNumbers} multi={multi} />
+      ))}
 
-      {/* highlighted tables */}
+      {/* highlighted tables: clicking one opens its circle (two circles sharing a table take turns) */}
       {badges.map((b) => {
         const fill = b.marker.done ? DONE_FILL : KIND_FILL[b.marker.kind];
         return (
@@ -380,10 +384,32 @@ export function HallMap({
             stroke={fill}
             strokeWidth={8}
             strokeDasharray={b.marker.kind === "uncertain" ? "16 10" : undefined}
-            className="pointer-events-none"
+            className="cursor-pointer"
+            onClick={(e) => {
+              e.stopPropagation();
+              const here = badges.filter((o) => o.cx === b.cx && o.cy === b.cy).map((o) => o.marker.id);
+              onSelect(here[(here.indexOf(selected ?? "") + 1) % here.length]);
+            }}
           />
         );
       })}
+
+      {/* a roomier target around each badge, drawn under all of them so a badge always wins over its neighbour's halo */}
+      {badges.map((b) => (
+        <circle
+          key={`hit-${b.marker.id}`}
+          cx={b.x}
+          cy={b.y}
+          r={r * 1.5}
+          fill="transparent"
+          aria-hidden="true"
+          className="cursor-pointer"
+          onClick={(e) => {
+            e.stopPropagation();
+            onSelect(b.marker.id);
+          }}
+        />
+      ))}
 
       {/* badges */}
       {[...badges]

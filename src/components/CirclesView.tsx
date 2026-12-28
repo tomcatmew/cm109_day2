@@ -277,9 +277,19 @@ export function CircleCard({
   const active = onDay2(c);
   const shown = c.items.slice(0, 4);
   const rest = c.items.length - shown.length;
+  const thumb = c.images[0];
+  const ratio = thumb?.ratio ?? 0.71;
+  // A landscape picture goes across the card; a portrait one stands beside the text, unless the card is very narrow.
+  const landscape = !!thumb && ratio > 1.15;
+  const boxRatio = landscape ? Math.min(Math.max(ratio, 1.2), 2) : Math.min(Math.max(ratio, 0.55), 1.15);
+  const frame = !thumb
+    ? "grid-cols-1"
+    : landscape
+      ? "grid-cols-1 @md:grid-cols-[60%_minmax(0,1fr)]"
+      : "grid-cols-1 @xs:grid-cols-[min(46%,14rem)_minmax(0,1fr)]";
   return (
     <article
-      className={`card-surface flex flex-col overflow-hidden transition ${done ? "opacity-60" : ""} ${star ? "ring-2 ring-amber-400/60" : ""}`}
+      className={`card-surface @container flex flex-col overflow-hidden transition ${done ? "opacity-60" : ""} ${star ? "ring-2 ring-amber-400/60" : ""}`}
     >
       <div className="flex items-start gap-2 p-3 pb-2">
         <div className="min-w-0 flex-1">
@@ -320,54 +330,64 @@ export function CircleCard({
         <p className="mx-3 mb-2 rounded-lg bg-rose-50 px-2.5 py-1.5 text-xs leading-snug text-rose-800 dark:bg-rose-500/10 dark:text-rose-200">{c.statusNote}</p>
       )}
 
-      <div className="flex gap-3 px-3">
-        {c.images[0] && (
+      <div className={`grid gap-x-3 px-3 ${frame}`}>
+        {thumb && (
           <button
             type="button"
             onClick={() => onImages(c, 0)}
-            className="relative h-28 w-20 shrink-0 overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100 dark:border-white/10 dark:bg-zinc-800"
+            style={{ aspectRatio: String(boxRatio) }}
+            className="group relative block w-full cursor-zoom-in self-start overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100 dark:border-white/10 dark:bg-zinc-800"
             aria-label={`Open ${c.artist}'s お品書き image`}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={xImg(c.images[0].id, "small")} alt="" loading="lazy" referrerPolicy="no-referrer" className="size-full object-cover" />
+            <img
+              src={xImg(thumb.id, "small")}
+              alt=""
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              className="size-full object-cover object-top transition duration-200 group-hover:scale-[1.03]"
+            />
             {c.images.length > 1 && (
-              <span className="absolute right-1 bottom-1 rounded-md bg-black/65 px-1 text-[10px] font-semibold text-white">+{c.images.length - 1}</span>
+              <span className="absolute right-1.5 bottom-1.5 rounded-md bg-black/65 px-1.5 py-0.5 text-[11px] font-semibold text-white">+{c.images.length - 1}</span>
             )}
           </button>
         )}
-        <div className="min-w-0 flex-1">
-          <p className="text-[13px] leading-snug text-zinc-700 dark:text-zinc-200">{c.summary}</p>
-          <div className="mt-1.5 flex flex-wrap gap-1">
-            {c.tags.slice(0, 4).map((t) => (
-              <span key={t} className="rounded-md bg-zinc-100 px-1.5 py-0.5 text-[10px] font-medium text-zinc-600 dark:bg-white/10 dark:text-zinc-300">
-                {t}
-              </span>
-            ))}
+        {/* Narrow card: text and item list are their own rows. Wide card with a portrait picture: both stack beside it. */}
+        <div className={thumb && !landscape ? "contents @md:block" : "contents"}>
+          <div className={`min-w-0 ${!thumb ? "" : landscape ? "mt-2.5 @md:mt-0" : "mt-2.5 @xs:mt-0"}`}>
+            <p className="text-[13px] leading-snug text-zinc-700 dark:text-zinc-200">{c.summary}</p>
+            <div className="mt-1.5 flex flex-wrap gap-1">
+              {c.tags.slice(0, 4).map((t) => (
+                <span key={t} className="rounded-md bg-zinc-100 px-1.5 py-0.5 text-[10px] font-medium text-zinc-600 dark:bg-white/10 dark:text-zinc-300">
+                  {t}
+                </span>
+              ))}
+            </div>
           </div>
+
+          <ul className={`mt-2.5 min-w-0 space-y-1 ${!thumb ? "" : landscape ? "@md:col-span-2" : "@xs:col-span-2"}`}>
+            {shown.map((it, i) => (
+              <li key={i} className="flex items-start gap-1.5 text-[13px] leading-snug">
+                <span className="mt-0.5">
+                  <KindTag kind={it.kind} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  {it.name}
+                  {it.limit && <span className="ml-1 text-[11px] font-semibold text-rose-600 dark:text-rose-300">· {it.limit}</span>}
+                </span>
+                {it.price && <span className="shrink-0 font-semibold tabular-nums">{it.price}</span>}
+              </li>
+            ))}
+            {rest > 0 && (
+              <li>
+                <button type="button" className="text-xs font-semibold text-brand-600 hover:underline" onClick={() => onOpen(c.id)}>
+                  + {rest} more
+                </button>
+              </li>
+            )}
+          </ul>
         </div>
       </div>
-
-      <ul className="mt-2.5 space-y-1 px-3">
-        {shown.map((it, i) => (
-          <li key={i} className="flex items-start gap-1.5 text-[13px] leading-snug">
-            <span className="mt-0.5">
-              <KindTag kind={it.kind} />
-            </span>
-            <span className="min-w-0 flex-1">
-              {it.name}
-              {it.limit && <span className="ml-1 text-[11px] font-semibold text-rose-600 dark:text-rose-300">· {it.limit}</span>}
-            </span>
-            {it.price && <span className="shrink-0 font-semibold tabular-nums">{it.price}</span>}
-          </li>
-        ))}
-        {rest > 0 && (
-          <li>
-            <button type="button" className="text-xs font-semibold text-brand-600 hover:underline" onClick={() => onOpen(c.id)}>
-              + {rest} more
-            </button>
-          </li>
-        )}
-      </ul>
 
       {c.shikishi && (
         <button

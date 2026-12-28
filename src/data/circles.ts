@@ -37,7 +37,7 @@ export const CIRCLES: Circle[] = [
       "Set and tapestry are sold only while stocks last. FANBOX supporters could reserve the set in advance, so the open stock may go quickly.",
     ],
     notes: ["No 色紙 announced."],
-    images: [{ id: "HZ-TA3ZawAAES2L", caption: "お品書き" }],
+    images: [{ id: "HZ-TA3ZawAAES2L", caption: "お品書き", ratio: 0.71 }],
     sources: [{ label: "お品書き (your link)", url: post("HiyokoNeko0726", "2134587617882919239") }],
   },
   {
@@ -90,11 +90,11 @@ export const CIRCLES: Circle[] = [
     alerts: ["No sketch requests.", "Avoid large bills right after opening."],
     notes: [],
     images: [
-      { id: "HZfcOI6akAApWTW", caption: "お品書き" },
-      { id: "HanZPvUbAAAkBJB", caption: "色紙 rules" },
-      { id: "HanZPvdbEAEGnRR", caption: "Lottery 色紙 (大1 + 小3)" },
-      { id: "HanZPvha8AAMIBe", caption: "First-come 色紙" },
-      { id: "HannqNTbsAA6Ylc", caption: "Added first-come 色紙" },
+      { id: "HZfcOI6akAApWTW", caption: "お品書き", ratio: 0.71 },
+      { id: "HanZPvUbAAAkBJB", caption: "色紙 rules", ratio: 0.71 },
+      { id: "HanZPvdbEAEGnRR", caption: "Lottery 色紙 (大1 + 小3)", ratio: 1.57 },
+      { id: "HanZPvha8AAMIBe", caption: "First-come 色紙", ratio: 0.92 },
+      { id: "HannqNTbsAA6Ylc", caption: "Added first-come 色紙", ratio: 0.95 },
     ],
     sources: [
       { label: "色紙 post (your link)", url: post("tibasa9", "2137489318298140895") },
@@ -150,7 +150,7 @@ export const CIRCLES: Circle[] = [
       "Books get reprinted for mail order if they sell out; goods do not.",
       "Some small labels on the menu image were hard to read — check the image for exact item names.",
     ],
-    images: [{ id: "HaOHlssaEAAg1p2", caption: "お品書き" }],
+    images: [{ id: "HaOHlssaEAAg1p2", caption: "お品書き", ratio: 1.81 }],
     sources: [
       { label: "お品書き (your link)", url: post("kuuma25_kuma", "2135699787244863782") },
       { label: "Payment / 色紙 notes", url: post("kuuma25_kuma", "2135716588339011618") },
@@ -185,7 +185,7 @@ export const CIRCLES: Circle[] = [
     ],
     alerts: ["The first 100 buyers of the new book get the 3-postcard set free — an early stop pays off."],
     notes: [],
-    images: [{ id: "Han2mLzasAIScAd", caption: "お品書き" }],
+    images: [{ id: "Han2mLzasAIScAd", caption: "お品書き", ratio: 0.76 }],
     sources: [{ label: "お品書き (your link)", url: post("shogo_matsuo", "2137510644626952678") }],
   },
   {
@@ -223,9 +223,9 @@ export const CIRCLES: Circle[] = [
       "A “big announcement” was promised for Dec 29 — check their X.",
     ],
     images: [
-      { id: "HacUFaDagAAi56j", caption: "お品書き" },
-      { id: "HacUI9PbAAEaeGP", caption: "既刊" },
-      { id: "HaB2GIvbsAA8UrD", caption: "新刊 cover" },
+      { id: "HacUFaDagAAi56j", caption: "お品書き", ratio: 0.71 },
+      { id: "HacUI9PbAAEaeGP", caption: "既刊", ratio: 0.71 },
+      { id: "HaB2GIvbsAA8UrD", caption: "新刊 cover", ratio: 0.72 },
     ],
     sources: [
       { label: "新刊 post (your link)", url: post("fluffy_palette", "2134838769098670305") },
@@ -258,7 +258,7 @@ export const CIRCLES: Circle[] = [
       "The artist is not at the table, so no signatures.",
     ],
     notes: ["No digital edition (超かぐや姫 fan-work guideline).", "Wall circle — expect a line."],
-    images: [{ id: "Han0MlNagAAJs90", caption: "お品書き" }],
+    images: [{ id: "Han0MlNagAAJs90", caption: "お品書き", ratio: 1.42 }],
     sources: [
       { label: "お品書き (your link)", url: post("mekimekix", "2137509779706970381") },
       { label: "Notes on paying", url: post("mekimekix", "2137509781833388537") },
@@ -286,7 +286,7 @@ export const CIRCLES: Circle[] = [
     ],
     alerts: ["1 per person, and venue only — no mail order or shop consignment."],
     notes: ["He also contributes to the TamashA (タマシャ) animator anthology at 東1 ケ01b."],
-    images: [{ id: "Hadebv1bYAIylUA", caption: "お品書き" }],
+    images: [{ id: "Hadebv1bYAIylUA", caption: "お品書き", ratio: 1.32 }],
     sources: [
       { label: "新刊告知 (your link)", url: post("erizabes1012", "2133916677314363731") },
       { label: "お品書き", url: post("erizabes1012", "2136780383165489295") },
@@ -314,7 +314,7 @@ export const CIRCLES: Circle[] = [
     ],
     alerts: ["The set with the OMAKE copy book is limited in number."],
     notes: [],
-    images: [{ id: "Hai0PkmaQAA1jxO", caption: "お品書き" }],
+    images: [{ id: "Hai0PkmaQAA1jxO", caption: "お品書き", ratio: 0.71 }],
     sources: [
       { label: "お品書き (your link)", url: post("aoiyukiko", "2137157391900967017") },
       { label: "みかん氏's post", url: post("mikanuji", "2137157949344899463") },
@@ -360,8 +360,8 @@ export const CIRCLES: Circle[] = [
     alerts: ["『名もない関係』 is R-18 — have photo ID ready."],
     notes: [],
     images: [
-      { id: "HaihTNObEAEOvlO", caption: "お品書き" },
-      { id: "HaoheG9bAAEj_WF", caption: "色紙 (稲脊ア龍)" },
+      { id: "HaihTNObEAEOvlO", caption: "お品書き", ratio: 1.41 },
+      { id: "HaoheG9bAAEj_WF", caption: "色紙 (稲脊ア龍)", ratio: 0.75 },
     ],
     sources: [
       { label: "新刊 post (your link)", url: post("4tryi", "2136008980476690707") },
@@ -406,9 +406,9 @@ export const CIRCLES: Circle[] = [
     alerts: ["Solo table — the artist posts on X when stepping away."],
     notes: [],
     images: [
-      { id: "HajYr7hbwAA8mvJ", caption: "お品書き" },
-      { id: "HanZO_dbwAAwqfH", caption: "大吉色紙" },
-      { id: "Han5SW-a8AAu4mQ", caption: "Their own map" },
+      { id: "HajYr7hbwAA8mvJ", caption: "お品書き", ratio: 0.71 },
+      { id: "HanZO_dbwAAwqfH", caption: "大吉色紙", ratio: 1.04 },
+      { id: "Han5SW-a8AAu4mQ", caption: "Their own map", ratio: 0.8 },
     ],
     sources: [
       { label: "Map post (your link)", url: post("chizechize", "2137513598113169839") },
@@ -433,8 +433,8 @@ export const CIRCLES: Circle[] = [
     alerts: ["No sketchbook requests.", "Bring small change."],
     notes: [],
     images: [
-      { id: "HZ-bQDGbkAAeNX0", caption: "お品書き" },
-      { id: "HZ0JY21a8AAh13g", caption: "Back cover" },
+      { id: "HZ-bQDGbkAAeNX0", caption: "お品書き", ratio: 0.71 },
+      { id: "HZ0JY21a8AAh13g", caption: "Back cover", ratio: 0.71 },
     ],
     sources: [
       { label: "新刊 post (your link)", url: post("T_DiS_62", "2133872467907326084") },
@@ -474,8 +474,8 @@ export const CIRCLES: Circle[] = [
     alerts: ["Only 10 色紙 exist — make this an early stop if you want one."],
     notes: [],
     images: [
-      { id: "HaOQYkeboAAY9Nu", caption: "お品書き" },
-      { id: "HaoJ828acAE2qGV", caption: "わたなれ色紙" },
+      { id: "HaOQYkeboAAY9Nu", caption: "お品書き", ratio: 0.71 },
+      { id: "HaoJ828acAE2qGV", caption: "わたなれ色紙", ratio: 1.33 },
     ],
     sources: [
       { label: "お品書き (your link)", url: post("oninokiiiiii", "2135709642923868253") },
@@ -521,8 +521,8 @@ export const CIRCLES: Circle[] = [
     alerts: ["Be there before 13:00 to get a lottery ticket."],
     notes: [],
     images: [
-      { id: "HacQkBPaEAAxPSh", caption: "お品書き" },
-      { id: "HaoeBO7bUAA9t2g", caption: "色紙抽選会" },
+      { id: "HacQkBPaEAAxPSh", caption: "お品書き", ratio: 1.41 },
+      { id: "HaoeBO7bUAA9t2g", caption: "色紙抽選会", ratio: 1.41 },
     ],
     sources: [
       { label: "色紙抽選会 (your link)", url: post("2015chaosgroup", "2137553986249228651") },
@@ -554,8 +554,8 @@ export const CIRCLES: Circle[] = [
     alerts: ["Only 100 sets, starting at 1 per person — go here early if you want the acrylic stand."],
     notes: ["Shares table ケ08 with いとう (KEDAMA), so one stop covers both."],
     images: [
-      { id: "HaTEYJWaAAAfDek", caption: "お品書き" },
-      { id: "HaoSEsNaoAAjJbW", caption: "Poster" },
+      { id: "HaTEYJWaAAAfDek", caption: "お品書き", ratio: 0.71 },
+      { id: "HaoSEsNaoAAjJbW", caption: "Poster", ratio: 0.71 },
     ],
     sources: [
       { label: "お品書き (your link)", url: post("gyuhii", "2136063085404139754") },
@@ -590,7 +590,7 @@ export const CIRCLES: Circle[] = [
     ],
     alerts: ["Novelty stickers are one pack per checkout and stop when they run out."],
     notes: ["Shares table ケ08 with ぎゅーひー."],
-    images: [{ id: "HadiG4PbIAAugHo", caption: "お品書き" }],
+    images: [{ id: "HadiG4PbIAAugHo", caption: "お品書き", ratio: 0.71 }],
     sources: [
       { label: "新刊 post (your link)", url: post("mof_nyao", "2136070870611444176") },
       { label: "お品書き", url: post("mof_nyao", "2136785100490867153") },
@@ -623,8 +623,8 @@ export const CIRCLES: Circle[] = [
     alerts: ["The thank-you message postcard is first-come."],
     notes: [],
     images: [
-      { id: "HamKqRNacAAUvtp", caption: "お品書き 1" },
-      { id: "HamKqRTbsAAp71q", caption: "お品書き 2" },
+      { id: "HamKqRNacAAUvtp", caption: "お品書き 1", ratio: 0.83 },
+      { id: "HamKqRTbsAAp71q", caption: "お品書き 2", ratio: 0.24 },
     ],
     sources: [{ label: "お品書き (your link)", url: post("mele_ck", "2137391960906408402") }],
   },
@@ -670,9 +670,9 @@ export const CIRCLES: Circle[] = [
     alerts: ["Wall circle on the far left wall of 東3 — expect a line."],
     notes: ["The books are also consigned to Melonbooks mail order."],
     images: [
-      { id: "Han_9ihagAA03ZZ", caption: "お品書き 1 (色紙 rule)" },
-      { id: "Han__2PaAAAnwKC", caption: "お品書き 2 (既刊)" },
-      { id: "HaoAfLJaEAA8oKK", caption: "Their own map" },
+      { id: "Han_9ihagAA03ZZ", caption: "お品書き 1 (色紙 rule)", ratio: 0.75 },
+      { id: "Han__2PaAAAnwKC", caption: "お品書き 2 (既刊)", ratio: 0.75 },
+      { id: "HaoAfLJaEAA8oKK", caption: "Their own map", ratio: 0.8 },
     ],
     sources: [
       { label: "新刊 post (your link)", url: post("ree_kkr", "2135742827015582193") },
@@ -708,8 +708,8 @@ export const CIRCLES: Circle[] = [
     ],
     notes: ["The 上伊那ぼたん guide is also on BOOTH: yurilab.booth.pm/items/9540038"],
     images: [
-      { id: "HamJICrbwAAFRUO", caption: "お品書き" },
-      { id: "HajEjJ8bkAAW_BR", caption: "上伊那ぼたん guide cover" },
+      { id: "HamJICrbwAAFRUO", caption: "お品書き", ratio: 0.72 },
+      { id: "HajEjJ8bkAAW_BR", caption: "上伊那ぼたん guide cover", ratio: 0.71 },
     ],
     sources: [
       { label: "上伊那ぼたん guide (your link)", url: post("udk91", "2137181142222803202") },
@@ -741,8 +741,8 @@ export const CIRCLES: Circle[] = [
     alerts: ["No お品書き had been posted as of Dec 29, so prices are unknown. Check their X in the morning."],
     notes: ["BOOTH: atorifactory.booth.pm"],
     images: [
-      { id: "HactpDEbIAAR7GG", caption: "Beer glass" },
-      { id: "HactpDHbsAAsldb", caption: "Beer glass" },
+      { id: "HactpDEbIAAR7GG", caption: "Beer glass", ratio: 0.59 },
+      { id: "HactpDHbsAAsldb", caption: "Beer glass", ratio: 0.55 },
     ],
     sources: [
       { label: "Glass post (your link)", url: post("sister_tory", "2136726755801272748") },
@@ -789,9 +789,9 @@ export const CIRCLES: Circle[] = [
       "A web sale also runs Dec 23 21:00 – Jan 11 23:59 at mschaosgoddess.booth.pm. I did not confirm whether the card set is listed there.",
     ],
     images: [
-      { id: "HaicT5hbIAAJWpE", caption: "キュアアルカナ card set" },
-      { id: "HallrL1boAA9yWX", caption: "お品書き (new)" },
-      { id: "HallvVCaYAAaO9T", caption: "お品書き (existing)" },
+      { id: "HaicT5hbIAAJWpE", caption: "キュアアルカナ card set", ratio: 1.76 },
+      { id: "HallrL1boAA9yWX", caption: "お品書き (new)", ratio: 0.85 },
+      { id: "HallvVCaYAAaO9T", caption: "お品書き (existing)", ratio: 0.84 },
     ],
     sources: [
       { label: "お品書き (your link)", url: post("mschaosgoddess", "2137473637900792036") },
@@ -816,7 +816,7 @@ export const CIRCLES: Circle[] = [
     ],
     alerts: ["西2 is in the West building — pair this stop with 混沌の女神様 (あ02ab)."],
     notes: [],
-    images: [{ id: "HaZbGcNa8AABfLd", caption: "お品書き" }],
+    images: [{ id: "HaZbGcNa8AABfLd", caption: "お品書き", ratio: 0.75 }],
     sources: [
       { label: "新刊 post (your link)", url: post("x2525", "2137008313368014985") },
       { label: "お品書き", url: post("x2525", "2136588547343966431") },
@@ -847,7 +847,7 @@ export const CIRCLES: Circle[] = [
       "Buy on BOOTH: natsukiyou.booth.pm. Prices there are a little higher than the event menu, and stock other than the new book is small.",
     ],
     notes: ["ケ02 is in the same island as ぎゅーひー / いとう / メレ, so you will pass it anyway — but do not count on a table being there."],
-    images: [{ id: "HanPOLIboAA7Jz6", caption: "Planned お品書き" }],
+    images: [{ id: "HanPOLIboAA7Jz6", caption: "Planned お品書き", ratio: 0.71 }],
     sources: [
       { label: "BOOTH sale (your link)", url: post("natsukiyou1", "2137467351595614508") },
       { label: "“当日販売できないかも”", url: post("natsukiyou1", "2136080777825882490") },
@@ -886,7 +886,7 @@ export const CIRCLES: Circle[] = [
       "You only attend Day 2. The プリキュア set is Comiket-only, so it needs someone to buy it for you on Day 3. The illustration book reaches shops later.",
     ],
     notes: [],
-    images: [{ id: "Hant4KwacAAKFhM", caption: "お品書き" }],
+    images: [{ id: "Hant4KwacAAKFhM", caption: "お品書き", ratio: 1.41 }],
     sources: [
       { label: "お品書き (your link)", url: post("karory", "2137501054376038651") },
       { label: "Day correction", url: post("karory", "2137525913889993028") },
@@ -909,7 +909,7 @@ export const CIRCLES: Circle[] = [
     ],
     alerts: ["Nothing to do on Day 2 unless they announce a table. Their X is the place to check."],
     notes: [],
-    images: [{ id: "G9KnM_ubgAMHejW", caption: "C107 お品書き (old)" }],
+    images: [{ id: "G9KnM_ubgAMHejW", caption: "C107 お品書き (old)", ratio: 1.78 }],
     sources: [{ label: "C107 post (your link)", url: post("Yurichtofen", "2004849514608480518") }],
   },
 ];

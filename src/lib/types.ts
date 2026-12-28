@@ -57,6 +57,14 @@ export type Status =
   | "online" // moved off-site / may not sell at the venue
   | "unconfirmed"; // no C109 info found
 
+export interface MenuImage {
+  /** X media id: the part after pbs.twimg.com/media/. */
+  id: string;
+  caption: string;
+  /** Width ÷ height of the picture, so a card can reserve the right space before it loads. */
+  ratio?: number;
+}
+
 export interface Circle {
   id: string;
   artist: string;
@@ -78,7 +86,7 @@ export interface Circle {
   alerts: string[];
   notes: string[];
   /** pbs.twimg.com media ids, menu first. */
-  images: { id: string; caption: string }[];
+  images: MenuImage[];
   sources: Link[];
 }
 
