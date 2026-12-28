@@ -1,0 +1,97 @@
+export type HallId = "E1" | "E2" | "E3" | "W2";
+
+export const HALL_NAME: Record<HallId, string> = {
+  E1: "東1",
+  E2: "東2",
+  E3: "東3",
+  W2: "西2",
+};
+
+export const HALL_ORDER: HallId[] = ["E1", "E2", "E3", "W2"];
+
+/** One circle space: hall + block letter + table number + which half of the table. */
+export interface Booth {
+  hall: HallId;
+  block: string;
+  num: number;
+  ab: "a" | "b" | "ab";
+}
+
+export interface Link {
+  label: string;
+  url: string;
+}
+
+export type ItemKind = "new" | "set" | "old" | "goods" | "free" | "consign";
+
+export interface Item {
+  kind: ItemKind;
+  name: string;
+  price?: string;
+  detail?: string;
+  /** Purchase limit or stock note stated by the artist. */
+  limit?: string;
+}
+
+/** How a 色紙 reaches you. */
+export type ShikishiMode =
+  | "lottery-buy" // win a lottery, then pay
+  | "lottery-free" // win a lottery, get it free
+  | "first-come" // sold in order of arrival
+  | "tba"; // artist has not said how
+
+export interface Shikishi {
+  mode: ShikishiMode;
+  /** One-line answer to "how do I get one?" */
+  headline: string;
+  price?: string;
+  steps: string[];
+  /** Clock times that matter, e.g. "14:00 results". */
+  times?: { at: string; what: string }[];
+  sources: Link[];
+}
+
+export type Status =
+  | "day2" // confirmed on Day 2
+  | "day3" // not on Day 2 (other day only)
+  | "online" // moved off-site / may not sell at the venue
+  | "unconfirmed"; // no C109 info found
+
+export interface Circle {
+  id: string;
+  artist: string;
+  handle: string;
+  circle?: string;
+  status: Status;
+  statusNote?: string;
+  booth?: Booth;
+  /** Printed exactly the way the artist writes it. */
+  boothLabel: string;
+  otherDays?: string;
+  tags: string[];
+  /** The user's own note from the request. */
+  myNote?: string;
+  summary: string;
+  items: Item[];
+  shikishi?: Shikishi;
+  /** Limits, sell-out warnings, deadlines. */
+  alerts: string[];
+  notes: string[];
+  /** pbs.twimg.com media ids, menu first. */
+  images: { id: string; caption: string }[];
+  sources: Link[];
+}
+
+export interface Recommendation {
+  id: string;
+  artist: string;
+  handle: string;
+  circle?: string;
+  booth: Booth;
+  boothLabel: string;
+  group: string;
+  what: string;
+  why: string;
+  shikishi?: string;
+  source: Link;
+}
