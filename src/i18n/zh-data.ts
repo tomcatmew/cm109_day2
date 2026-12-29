@@ -58,7 +58,7 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   // ── Limited by the artist ────────────────────────────────────────────────
   "32-piece 新刊セット and tapestry — while stocks last": "32 件的 新刊セット 和挂画——售完即止",
   "First-come 色紙 (4 designs) — 1 per person": "先到先得的色纸（4 款）——每人限 1 张",
-  "色紙 ¥5,000 — first-come": "色纸 ¥5,000——先到先得",
+  "7 色紙 at ¥5,000 — first-come; the キャンバスボード are few too": "色纸 7 张，各 ¥5,000——先到先得；キャンバスボード 也不多",
   "New book and free postcards — 1 per person each; the postcards are few": "新刊和免费明信片——各每人限 1 份；明信片数量很少",
   "CHEERS!グラス — probably 1 per person, and few were made": "CHEERS!グラス——大概每人限 1 个，而且做得很少",
   "First 100 copies come with 3 postcards free": "前 100 本免费附送 3 张明信片",
@@ -127,10 +127,13 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
     "アルカナ・シャドウ 的本子和周边，有会场限定的新刊套组，手绘色纸先到先得。",
   "シュタゲ新刊 単品 (Day 2 also has ハルヒ)": "シュタゲ新刊 単品（第2天还有 ハルヒ）",
   "Sold first-come (先着順) at the table — no lottery.": "在摊位先到先得（先着順）——不抽选。",
-  "Hand-drawn イラスト色紙. The designs were undecided when the menu was posted; since then the artist has shown るるか (たんプリ), 紅莉栖 and ファム・スール ones.":
-    "手绘的 イラスト色紙。发布品书时图案还没有定；之后作者陆续晒出了 るるか（たんプリ）、紅莉栖 和 ファム・スール 的色纸。",
-  "色紙 are the one thing that differs between the two days. Of the シュタゲ ones only a single 紅莉栖 is sold on Day 2; the rest are kept for Day 3 (the artist's reply on Dec 29).":
-    "两天之间只有色纸不同。シュタゲ 的色纸里，第2天只卖 1 张 紅莉栖；其余的留到第3天（作者 12月29日的回复）。",
+  "Day 2 has 7 hand-drawn イラスト色紙: キュアアルカナシャドウ, るるか ×2, ファム・スール ×2, キュアアンサー and the 紅莉栖 that faces right.":
+    "第2天有 7 张手绘的 イラスト色紙：キュアアルカナシャドウ、るるか 2 种、ファム・スール 2 种、キュアアンサー，以及朝右的那张 紅莉栖。",
+  "色紙 are the one thing that differs between the two days. Day 3 (Thu) has the other 7: 鈴羽 ×3, オカリン, 紅莉栖 ×2 and ルカ子.":
+    "两天之间只有色纸不同。第3天（周四）是另外 7 张：鈴羽 3 种、オカリン、紅莉栖 2 种和 ルカ子。",
+  "First-come, 7 on Day 2": "先到先得，第2天 7 张",
+  "色紙 list for each day": "每天的色纸清单",
+  "キャンバスボード reply": "关于 キャンバスボード 的回复",
   "Which 色紙 on which day": "哪天卖哪些色纸",
   "Reply about Day-2 色紙": "关于第2天色纸的回复",
   "PayPay accepted.": "可用 PayPay。",
@@ -155,6 +158,7 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "Corrected postcard": "修正版明信片",
   "Printed book (video)": "印好的新刊（视频）",
   "Please speak up": "请说话大声一点",
+  "Mail order is undecided; the artist would like to consider it positively (reply on Dec 29).": "通贩还没有决定；作者说想积极考虑（12月29日的回复）。",
 
   // ── 松尾省吾 ─────────────────────────────────────────────────────────────
   "Mail order will probably follow later (“おそらく後日通販も行う予定です”); nothing was set up yet on Dec 29.":
@@ -265,6 +269,8 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "『名もない関係』 is R-18 — have photo ID ready.": "『名もない関係』是 R-18——请准备好带照片的身份证件。",
   "色紙 (稲脊ア龍)": "色纸（稲脊ア龍）",
   "色紙 lottery": "色纸抽选",
+  "Bring exact change if you can (“極力ピッタリのご用意”).": "请尽量备好正好的金额（“極力ピッタリのご用意”）。",
+  "Exact change": "请备好正好的金额",
 
   // ── shimada ──────────────────────────────────────────────────────────────
   "超かぐや姫！ fan books, all ages and ¥500 each: the new 20-page manga 『Lucid Dream』 and three back issues.":
@@ -302,6 +308,7 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "超かぐや姫！ illustration book with a double cover, plus two back issues.": "双封面的 超かぐや姫！ 插画本，外加两本既刊。",
   "No sketchbook requests.": "不接受签绘本（スケブ）请求。",
   "Bring small change.": "请自备零钱。",
+  "Whatever is left over will be sold by mail order afterwards (the artist's reply on Dec 29).": "卖剩下的会在会后开通贩（作者 12月29日的回复）。",
   "Back cover": "封底",
 
   // ── おにのき ─────────────────────────────────────────────────────────────
@@ -359,6 +366,8 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "Novelty stickers are one pack per checkout and stop when they run out.": "赠品贴纸每次结账限 1 包，送完即止。",
   "Shares table ケ08 with ぎゅーひー.": "和 ぎゅーひー 共用 ケ08 桌。",
   "Novelty stickers": "赠品贴纸",
+  "The new book was printed in quantity; the artist does not expect it to run out (Dec 29).": "新刊印了很多；作者认为不会卖完（12月29日）。",
+  "Stock note and posters": "库存说明和海报",
 
   // ── メレ ─────────────────────────────────────────────────────────────────
   "Printing fault found on Dec 29: in 『1×1= vol.3』 one two-page spread of illustrations is in the wrong order.":
@@ -383,8 +392,11 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "Buy both new books (新刊2種: ¥1,200 + ¥600).": "两本新刊都买（新刊2種：¥1,200 + ¥600）。",
   "Say you would like a 色紙 and draw a lot (くじ) on the spot.": "说想要色纸，当场抽签（くじ）。",
   "If you win, you can buy one for ¥1,000.": "抽中的话可以花 ¥1,000 买一张。",
-  "The number is small: the artist was still drawing them on the way to Tokyo (“色紙はギリギリまでお粘り”).":
-    "数量很少：作者在去东京的路上还在画（“色紙はギリギリまでお粘り”）。",
+  "About ten were shown on the evening of Dec 29: mostly ぼっち・ざ・ろっく！ (ひとり, 喜多, ぼ喜多, リョウ, 虹夏), plus one that looks like ヤチヨ and a のぞみぞ one.":
+    "12月29日晚上晒出了大约 10 张：以 ぼっち・ざ・ろっく！ 为主（ひとり、喜多、ぼ喜多、リョウ、虹夏），还有一张看起来是 ヤチヨ，以及一张 のぞみぞ。",
+  "There will be plenty of lots (“くじ自体はたくさん用意します”), but the wins can still come early in the line.":
+    "签会准备很多（“くじ自体はたくさん用意します”），不过排在前面的人也可能很快就把中奖的签抽完。",
+  "色紙 photo (Dec 29)": "色纸照片（12月29日）",
   "お品書き with 頒布方法": "带頒布方法的品书",
   "Still drawing on Dec 29": "12月29日还在画",
   "Wall circle on the far left wall of 東3 — expect a line.": "壁社，在 東3 最左侧的墙边——要做好排队的准备。",
@@ -680,8 +692,8 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "TAiGA's and KUMAI's new books, if they sell out before the last leg. The tips in the first leg are the way around that.":
     "TAiGA 和 KUMAI 的新刊——如果在最后一段之前就卖完的话。第一段里的提示就是为了避开这种情况。",
   "れぇ's draw: it may be over by noon.": "れぇ 的抽签：可能中午前就结束了。",
-  "How many 色紙 くまくま, ちぜ and れぇ bring. ちぜ has not posted how the 大吉色紙 are sold.":
-    "くまくま、ちぜ 和 れぇ 各带多少张色纸。ちぜ 还没有公布 大吉色紙 怎么卖。",
+  "How many 色紙 ちぜ brings, and whether the ten or so in れぇ's photo are all of them. ちぜ has not posted how the 大吉色紙 are sold.":
+    "ちぜ 带多少张色纸，以及 れぇ 照片里的十来张是不是全部。ちぜ 还没有公布 大吉色紙 怎么卖。",
   "Which door lets you in. This route assumes the 東1 end. From the 東3 end, walk the first three legs in reverse.":
     "从哪个门放人入场。这条路线假设从 東1 一端进。如果从 東3 一端进，就把前三段倒过来走。",
   "Anything posted after about 04:00 on 29 Dec, when I last read the seven 色紙 artists' rules. Look at their X in the morning.":

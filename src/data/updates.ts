@@ -18,6 +18,88 @@ const post = (handle: string, id: string) => `https://x.com/${handle}/status/${i
  * of the page; Japanese titles, product names and the artist's own key words stay in Japanese.
  */
 export const UPDATES: Update[] = [
+  // ── Dec 29 · 21:43 scan (posts from 16:52 to 21:43) ──
+  {
+    id: "kumakuma",
+    at: "2026-12-29T21:18:09+09:00",
+    kind: "low",
+    text: {
+      zh: "有人问 キャンバスボード 的库存多不多，作者回复“たくさん…は無いですね”：数量不多，希望大家尽量上午来。",
+      en: "Asked whether there are many キャンバスボード in stock, the artist replied “たくさん…は無いですね”: not many, and they suggest coming in the morning.",
+    },
+    url: post("kuuma25_kuma", "2137885882892128259"),
+  },
+  {
+    id: "kumakuma",
+    at: "2026-12-29T21:16:14+09:00",
+    kind: "change",
+    text: {
+      zh: "公布了色纸清单，先到先得（“色紙は先着順です”）。第2天共 7 张：キュアアルカナシャドウ、るるか 2 种、ファム・スール 2 种、キュアアンサー（还在画）和朝右的那张 紅莉栖。另外 7 张（鈴羽 3 种、オカリン、紅莉栖 2 种、ルカ子）在第3天（周四）贩售。",
+      en: "色紙 list posted, first-come (“色紙は先着順です”). Day 2 has 7: キュアアルカナシャドウ, るるか ×2, ファム・スール ×2, キュアアンサー (still being drawn) and the 紅莉栖 that faces right. The other 7 (鈴羽 ×3, オカリン, 紅莉栖 ×2, ルカ子) are for Day 3 (Thu).",
+    },
+    url: post("kuuma25_kuma", "2137885402602369277"),
+  },
+  {
+    id: "kengo",
+    at: "2026-12-29T21:04:59+09:00",
+    kind: "info",
+    text: {
+      zh: "有人问有没有通贩计划（“通販予定はありますか？”），作者回复：目前还没决定，但想积极考虑（“現時点では未定ですが、前向きに検討したい”）。",
+      en: "Asked whether mail order is planned (“通販予定はありますか？”), the artist replied that nothing is decided yet but they would like to consider it positively (“現時点では未定ですが、前向きに検討したい”).",
+    },
+    url: post("kengo_kumaxile", "2137882569685491808"),
+  },
+  {
+    id: "ree",
+    at: "2026-12-29T20:41:25+09:00",
+    kind: "info",
+    text: {
+      zh: "作者晒出了色纸：照片里大约 10 张，以 ぼっち・ざ・ろっく！ 为主（ひとり、喜多、ぼ喜多、リョウ、虹夏），还有一张看起来是 ヤチヨ。作者在后续推文里说，色纸采用抽选（“色紙は抽選方式となります”），另外也有 のぞみぞ 的色纸。",
+      en: "The 色紙 are shown: about ten in the photo, mostly ぼっち・ざ・ろっく！ (ひとり, 喜多, ぼ喜多, リョウ, 虹夏), plus one that looks like ヤチヨ. In follow-ups the artist says they go by lottery (“色紙は抽選方式となります”) and that there is a のぞみぞ one too.",
+    },
+    url: post("ree_kkr", "2137876638582882429"),
+  },
+  {
+    id: "taiga",
+    at: "2026-12-29T19:34:06+09:00",
+    kind: "info",
+    text: {
+      zh: "有粉丝希望会后能开通贩，作者回复“します！余った分は通販する予定です”：卖剩下的会开通贩。",
+      en: "To a fan hoping for mail order after the event, the artist replied “します！余った分は通販する予定です”: whatever is left over will be sold by mail order.",
+    },
+    url: post("T_DiS_62", "2137859700100391008"),
+  },
+  {
+    id: "kurage",
+    at: "2026-12-29T18:05:20+09:00",
+    kind: "info",
+    text: {
+      zh: "第2天的免费色纸抽选照常进行：作者手头现在有 1 张，当天会准备多张（“当日複数枚用意があります”）。之后的推文晒出了带编号的抽选券，并希望大家尽量备好正好的金额。",
+      en: "The free 色紙 lottery is on for Day 2: the artist has one 色紙 in hand now and says several will be ready on the day (“当日複数枚用意があります”). Later posts show the numbered lottery tickets and ask for exact change where possible.",
+    },
+    url: post("4tryi", "2137837359295283359"),
+  },
+  {
+    id: "ree",
+    at: "2026-12-29T17:31:14+09:00",
+    kind: "info",
+    text: {
+      zh: "有人希望把中奖率设低一点，免得抽选在队伍前面就结束。作者回复“くじ自体はたくさん用意します”：签会准备很多，不过也可能一开始就连着抽中。",
+      en: "Asked to keep the odds low so that the lottery does not end at the front of the line, the artist replied “くじ自体はたくさん用意します”: there will be plenty of lots, though the wins may still come early.",
+    },
+    url: post("ree_kkr", "2137828779758387474"),
+  },
+  {
+    id: "itou",
+    at: "2026-12-29T17:15:29+09:00",
+    kind: "info",
+    text: {
+      zh: "新刊印了很多，应该不会卖完（“無くなることはないと思います”）；既刊所剩不多（“既刊が残り少ないです”）。摊位以粉色的封面图海报为标志。",
+      en: "The new book was printed in quantity and should not run out (“無くなることはないと思います”); the back issue is nearly gone (“既刊が残り少ないです”). The table is marked by pink posters of the cover art.",
+    },
+    url: post("mof_nyao", "2137824816405316064"),
+  },
+
   // ── Dec 29 · 15:56 scan ──
   {
     id: "fujieda",

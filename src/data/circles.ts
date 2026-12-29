@@ -132,8 +132,8 @@ export const CIRCLES: Circle[] = [
       { kind: "old", name: "既刊 アルカナ・シャドウ本", price: "¥500", detail: "A5 / 16P" },
       { kind: "goods", name: "マウスパッド (2種)", price: "各 ¥1,000" },
       { kind: "goods", name: "アクリルキーホルダー", price: "¥1,000" },
-      { kind: "goods", name: "キャンバスボード", price: "¥2,500" },
-      { kind: "goods", name: "イラスト色紙", price: "¥5,000", limit: "First-come" },
+      { kind: "goods", name: "キャンバスボード", price: "¥2,500", stock: "low" },
+      { kind: "goods", name: "イラスト色紙", price: "¥5,000", limit: "First-come, 7 on Day 2" },
       { kind: "new", name: "シュタゲ新刊 単品 (Day 2 also has ハルヒ)", price: "¥700" },
     ],
     shikishi: {
@@ -141,11 +141,12 @@ export const CIRCLES: Circle[] = [
       headline: "Sold first-come (先着順) at the table — no lottery.",
       price: "¥5,000 each",
       steps: [
-        "Hand-drawn イラスト色紙. The designs were undecided when the menu was posted; since then the artist has shown るるか (たんプリ), 紅莉栖 and ファム・スール ones.",
+        "Day 2 has 7 hand-drawn イラスト色紙: キュアアルカナシャドウ, るるか ×2, ファム・スール ×2, キュアアンサー and the 紅莉栖 that faces right.",
         "First-come from opening.",
-        "色紙 are the one thing that differs between the two days. Of the シュタゲ ones only a single 紅莉栖 is sold on Day 2; the rest are kept for Day 3 (the artist's reply on Dec 29).",
+        "色紙 are the one thing that differs between the two days. Day 3 (Thu) has the other 7: 鈴羽 ×3, オカリン, 紅莉栖 ×2 and ルカ子.",
       ],
       sources: [
+        { label: "色紙 list for each day", url: post("kuuma25_kuma", "2137885402602369277") },
         { label: "“色紙は先着順です”", url: post("kuuma25_kuma", "2135716588339011618") },
         { label: "Which 色紙 on which day", url: post("kuuma25_kuma", "2137688446579913057") },
         { label: "お品書き (your link)", url: post("kuuma25_kuma", "2135699787244863782") },
@@ -161,6 +162,7 @@ export const CIRCLES: Circle[] = [
     sources: [
       { label: "お品書き (your link)", url: post("kuuma25_kuma", "2135699787244863782") },
       { label: "Payment / 色紙 notes", url: post("kuuma25_kuma", "2135716588339011618") },
+      { label: "キャンバスボード reply", url: post("kuuma25_kuma", "2137885882892128259") },
     ],
   },
   {
@@ -197,6 +199,7 @@ export const CIRCLES: Circle[] = [
     alerts: ["1 per person for both the new book and the free postcards. The postcards are few (“若干数”), so they may be gone early."],
     notes: [
       "The artist is hard of hearing and asks people to speak a little louder.",
+      "Mail order is undecided; the artist would like to consider it positively (reply on Dec 29).",
       "No 色紙 announced: the menu lists none, and a search of the account's posts for 色紙 found only a reply about another artist's (Dec 29, about 15:30).",
     ],
     images: [
@@ -212,6 +215,7 @@ export const CIRCLES: Circle[] = [
       { label: "Back cover", url: post("kengo_kumaxile", "2137791435374288906") },
       { label: "“初コミケ”", url: post("kengo_kumaxile", "2119081836702032002") },
       { label: "Please speak up", url: post("kengo_kumaxile", "2137787823214543312") },
+      { label: "Mail order reply", url: post("kengo_kumaxile", "2137882569685491808") },
     ],
   },
   {
@@ -486,9 +490,10 @@ export const CIRCLES: Circle[] = [
       sources: [
         { label: "色紙 lottery rules", url: post("4tryi", "2137557785009430729") },
         { label: "“追加で２枚出せるかと”", url: post("inasearyu", "2137559005522522184") },
+        { label: "“当日複数枚用意があります”", url: post("4tryi", "2137837359295283359") },
       ],
     },
-    alerts: ["『名もない関係』 is R-18 — have photo ID ready."],
+    alerts: ["『名もない関係』 is R-18 — have photo ID ready.", "Bring exact change if you can (“極力ピッタリのご用意”)."],
     notes: [],
     images: [
       { id: "HaihTNObEAEOvlO", caption: "お品書き", ratio: 1.41 },
@@ -498,6 +503,7 @@ export const CIRCLES: Circle[] = [
       { label: "新刊 post (your link)", url: post("4tryi", "2136008980476690707") },
       { label: "お品書き", url: post("4tryi", "2137135412334436769") },
       { label: "色紙 lottery", url: post("4tryi", "2137557785009430729") },
+      { label: "Exact change", url: post("4tryi", "2137873571229945999") },
     ],
   },
   {
@@ -606,7 +612,7 @@ export const CIRCLES: Circle[] = [
       { kind: "old", name: "『瞳に落とす波間が眩む』", price: "¥1,000", detail: "B5 / 24P" },
     ],
     alerts: ["No sketchbook requests.", "Bring small change."],
-    notes: [],
+    notes: ["Whatever is left over will be sold by mail order afterwards (the artist's reply on Dec 29)."],
     images: [
       { id: "HZ-bQDGbkAAeNX0", caption: "お品書き", ratio: 0.71 },
       { id: "HZ0JY21a8AAh13g", caption: "Back cover", ratio: 0.71 },
@@ -614,6 +620,7 @@ export const CIRCLES: Circle[] = [
     sources: [
       { label: "新刊 post (your link)", url: post("T_DiS_62", "2133872467907326084") },
       { label: "お品書き", url: post("T_DiS_62", "2134595572573315129") },
+      { label: "Mail order reply", url: post("T_DiS_62", "2137859700100391008") },
     ],
   },
   {
@@ -794,12 +801,13 @@ export const CIRCLES: Circle[] = [
       },
     ],
     alerts: ["Novelty stickers are one pack per checkout and stop when they run out."],
-    notes: ["Shares table ケ08 with ぎゅーひー."],
+    notes: ["Shares table ケ08 with ぎゅーひー.", "The new book was printed in quantity; the artist does not expect it to run out (Dec 29)."],
     images: [{ id: "HadiG4PbIAAugHo", caption: "お品書き", ratio: 0.71 }],
     sources: [
       { label: "新刊 post (your link)", url: post("mof_nyao", "2136070870611444176") },
       { label: "お品書き", url: post("mof_nyao", "2136785100490867153") },
       { label: "Novelty stickers", url: post("mof_nyao", "2137484925490307468") },
+      { label: "Stock note and posters", url: post("mof_nyao", "2137824816405316064") },
     ],
   },
   {
@@ -870,11 +878,14 @@ export const CIRCLES: Circle[] = [
         "Buy both new books (新刊2種: ¥1,200 + ¥600).",
         "Say you would like a 色紙 and draw a lot (くじ) on the spot.",
         "If you win, you can buy one for ¥1,000.",
-        "The number is small: the artist was still drawing them on the way to Tokyo (“色紙はギリギリまでお粘り”).",
+        "About ten were shown on the evening of Dec 29: mostly ぼっち・ざ・ろっく！ (ひとり, 喜多, ぼ喜多, リョウ, 虹夏), plus one that looks like ヤチヨ and a のぞみぞ one.",
+        "There will be plenty of lots (“くじ自体はたくさん用意します”), but the wins can still come early in the line.",
       ],
       sources: [
         { label: "お品書き with 頒布方法", url: post("ree_kkr", "2137521751970271583") },
         { label: "Still drawing on Dec 29", url: post("ree_kkr", "2137584073866707039") },
+        { label: "色紙 photo (Dec 29)", url: post("ree_kkr", "2137876638582882429") },
+        { label: "“くじ自体はたくさん用意します”", url: post("ree_kkr", "2137828779758387474") },
       ],
     },
     alerts: ["Wall circle on the far left wall of 東3 — expect a line."],

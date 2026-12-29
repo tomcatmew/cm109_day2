@@ -371,7 +371,7 @@ export const ROUTE_GIVES_UP: string[] = [
 ];
 
 export const ROUTE_UNKNOWN: string[] = [
-  "How many 色紙 くまくま, ちぜ and れぇ bring. ちぜ has not posted how the 大吉色紙 are sold.",
+  "How many 色紙 ちぜ brings, and whether the ten or so in れぇ's photo are all of them. ちぜ has not posted how the 大吉色紙 are sold.",
   "Which door lets you in. This route assumes the 東1 end. From the 東3 end, walk the first three legs in reverse.",
   "Anything posted after about 04:00 on 29 Dec, when I last read the seven 色紙 artists' rules. Look at their X in the morning.",
 ];
