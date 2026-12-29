@@ -332,6 +332,10 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "Progress (6 of 10)": "进度（10 张中的 6 张）",
   "Be there before 13:00 to get a lottery ticket.": "要拿抽选券，请在 13:00 前到。",
 
+  // ── KUMAI ────────────────────────────────────────────────────────────────
+  "超かぐや姫！ yuri manga 『おかえり、彩葉』 at ¥600, plus a consigned 上伊那ぼたん manga at ¥500.": "¥600 的 超かぐや姫！ 百合漫画『おかえり、彩葉』，外加一本 ¥500 的委托贩售 上伊那ぼたん 漫画。",
+  "『青い、濃い、橙色の日』 is @parama0303's book, sold at this table on consignment (委託頒布).": "『青い、濃い、橙色の日』是 @parama0303 的本子，在这个摊位委托贩售（委託頒布）。",
+
   // ── ぎゅーひー ───────────────────────────────────────────────────────────
   "Animator. New illustration note with a 100-set acrylic-stand bundle, plus his key-animation collection.":
     "动画师。新的插画笔记本，有限量 100 套的亚克力立牌套组，另有他的原画集。",
@@ -621,9 +625,6 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
     "以 芦花 视角写的 ろかいろ（芦花×彩葉）小说本；新刊是复印本。",
   "If you like 海月たく's 芦花 novel, this is the other 芦花 prose circle.":
     "如果你喜欢 海月たく 的 芦花 小说，这是另一家写 芦花 小说的社团。",
-  "超かぐや姫！ new book 『おかえり、彩葉』, and a consigned 上伊那ぼたん manga 『青い、濃い、橙色の日』 by @parama0303.":
-    "超かぐや姫！ 新刊『おかえり、彩葉』，以及委托贩售的 @parama0303 的 上伊那ぼたん 漫画『青い、濃い、橙色の日』。",
-  "Covers two of your interests at one table.": "一张桌子就覆盖你的两个兴趣。",
   "超かぐや姫！ one-page manga 『八千酔』 (B5/16P copy book, 50 sets) sold as a ¥500 set with a 上伊那ぼたん book.":
     "超かぐや姫！ 单页漫画『八千酔』（B5/16P 复印本，50 套），和一本 上伊那ぼたん 的本子合成 ¥500 的套组贩售。",
   "Both series in one ¥500 set — but only 50.": "两部作品合在一个 ¥500 的套组里——但只有 50 套。",
@@ -676,8 +677,8 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
     "とり姉 的 CHEERS!グラス：数量很少，而这条路线中午刚过才到 モ01a。作者正在考虑会后通贩。",
   "HIRO's 限定版 and 雪子's limited set: may be gone by the time you reach them.":
     "HIRO 的 限定版 和 雪子 的限量套组：等你走到时可能已经卖完。",
-  "TAiGA's new book, if it sells out before the last leg. That is what the detour in the first leg is for.":
-    "TAiGA 的新刊——如果它在最后一段之前就卖完的话。第一段里的绕路就是为了这个。",
+  "TAiGA's and KUMAI's new books, if they sell out before the last leg. The tips in the first leg are the way around that.":
+    "TAiGA 和 KUMAI 的新刊——如果在最后一段之前就卖完的话。第一段里的提示就是为了避开这种情况。",
   "れぇ's draw: it may be over by noon.": "れぇ 的抽签：可能中午前就结束了。",
   "How many 色紙 くまくま, ちぜ and れぇ bring. ちぜ has not posted how the 大吉色紙 are sold.":
     "くまくま、ちぜ 和 れぇ 各带多少张色纸。ちぜ 还没有公布 大吉色紙 怎么卖。",
@@ -687,8 +688,8 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
     "12月29日 04:00 左右之后发布的任何内容——那是我最后一次读这七位色纸作者的规则。早上请看一下他们的 X。",
   "Keep ¥7,000 aside for wins: チバサ ¥6,000 for both sizes, れぇ ¥1,000. 上村なびあ's and 海月たく's 色紙 are free.":
     "为中选预留 ¥7,000：チバサ 大小两张共 ¥6,000，れぇ ¥1,000。上村なびあ 和 海月たく 的色纸是免费的。",
-  "Follower counts and bookmarks were read on X at about 04:00 on 29 Dec. For the circles that joined the list later they were read that afternoon: at about 14:00 for shimada and 藤枝雅, and at about 15:30 for けんご, whose menu had then been up for under two hours. Bookmarks are on each circle's menu post (for 藤枝雅 the first menu, from 28 Dec); for おにのき, チバサ and とり姉 they are on the 色紙 or goods post. The waits are guesses made from those numbers, because nobody publishes queue lengths.":
-    "粉丝数和书签数是 12月29日 04:00 左右在 X 上读取的。后来才加入清单的社团则是当天下午读取的：shimada 和 藤枝雅 是 14:00 左右，けんご 是 15:30 左右——那时它的品书发布还不到两小时。书签数取自各社团的品书帖（藤枝雅 取的是 12月28日的第一版品书）；おにのき、チバサ 和 とり姉 取的是色纸帖或周边帖。等待时间是根据这些数字做的推测，因为没有人公布排队长度。",
+  "Follower counts and bookmarks were read on X at about 04:00 on 29 Dec. For the circles that joined the list later they were read that afternoon: at about 14:00 for shimada and 藤枝雅, at about 15:30 for けんご, whose menu had then been up for under two hours, and at about 16:30 for KUMAI. Bookmarks are on each circle's menu post (for 藤枝雅 the first menu, from 28 Dec); for おにのき, チバサ and とり姉 they are on the 色紙 or goods post. The waits are guesses made from those numbers, because nobody publishes queue lengths.":
+    "粉丝数和书签数是 12月29日 04:00 左右在 X 上读取的。后来才加入清单的社团则是当天下午读取的：shimada 和 藤枝雅 是 14:00 左右，けんご 是 15:30 左右——那时它的品书发布还不到两小时，KUMAI 是 16:30 左右。书签数取自各社团的品书帖（藤枝雅 取的是 12月28日的第一版品书）；おにのき、チバサ 和 とり姉 取的是色纸帖或周边帖。等待时间是根据这些数字做的推测，因为没有人公布排队长度。",
 
   // ── Route: result times ──────────────────────────────────────────────────
   "Winning numbers go up just after 13:00. If you won, collect at ウ53a before you leave 東1.":
@@ -707,6 +708,8 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
     "おにのき 和 上村なびあ 在 ウ 岛的同一侧，相隔 8 张桌子。ちぜ、shimada 和 海月たく 面向旁边那条通道，也就是 イ 和 ウ 之间。从 ちぜ 走过来，shimada 在 海月たく 前面 3 张桌子。",
   "TAiGA (ウ07b) sits on the corner between 上村なびあ and ちぜ. Its new-book post has 21K likes, far more than any other post I read for this list, so buy 『Sweet Moon』 now if the line is under 10 minutes.":
     "TAiGA（ウ07b）就在 上村なびあ 和 ちぜ 之间的拐角。它的新刊帖有 2.1 万个赞，远超我为这份清单读过的其他帖子，所以如果排队不到 10 分钟，现在就把『Sweet Moon』买了。",
+  "KUMAI (エ15a) faces the same aisle as おにのき and 上村なびあ, from the エ side: walking from おにのき towards 上村なびあ, it is the first table after the centre cross aisle, on the other side of the aisle. Its stop is in the last leg, but buy 『おかえり、彩葉』 (¥600) now if there is no line.":
+    "KUMAI（エ15a）和 おにのき、上村なびあ 面向同一条通道，在 エ 岛那一侧：从 おにのき 往 上村なびあ 走，过了中央横向通道之后，通道对面的第一张桌子就是。它排在最后一段，但如果没人排队，现在就把『おかえり、彩葉』（¥600）买了。",
   "藤枝雅's wall table (ア21ab) is just around the top end of the イ island from 海月たく. It waits for the outer-wall leg, unless their X says in the morning that 『超ROKAROKA！』 is short and you want it: then buy it now.":
     "藤枝雅 的壁社摊位（ア21ab）从 海月たく 那里绕过 イ 岛的上端就到。它留到外墙那一段再去，除非他们早上在 X 上说『超ROKAROKA！』数量不足而你又想要：那就现在买。",
   "Buy a 色紙 first: 10 exist, ¥1,000, 1 per person. The 新刊 is ¥500.": "先买色纸：一共 10 张，¥1,000，每人限 1 张。新刊 ¥500。",
@@ -776,12 +779,14 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
 
   // ── Route: leg 6 ─────────────────────────────────────────────────────────
   "Back in 東 · around the results": "回到 東 · 配合结果公布",
-  "Go to タ55b in 東2 first, for チバサ's results (14:00) and the first-come sale of unclaimed 色紙 (14:30). Then walk to 東1 for these three. 海月たく's numbers go up on X at about 14:30, and a win is collected at イ30b.":
-    "先去 東2 的 タ55b，看 チバサ 的结果（14:00）以及无人认领色纸的先到先得贩售（14:30）。然后走到 東1 逛这三家。海月たく 的中选号码 14:30 左右发在 X 上，中了的话到 イ30b 领取。",
-  "雪子 and めきめき face each other across the right-wall aisle. TAiGA is one island over.":
-    "雪子 和 めきめき 隔着右侧墙边的通道面对面。TAiGA 在隔壁的岛。",
+  "Go to タ55b in 東2 first, for チバサ's results (14:00) and the first-come sale of unclaimed 色紙 (14:30). Then walk to 東1 for these four. 海月たく's numbers go up on X at about 14:30, and a win is collected at イ30b.":
+    "先去 東2 的 タ55b，看 チバサ 的结果（14:00）以及无人认领色纸的先到先得贩售（14:30）。然后走到 東1 逛这四家。海月たく 的中选号码 14:30 左右发在 X 上，中了的话到 イ30b 领取。",
+  "雪子 and めきめき face each other across the right-wall aisle. TAiGA is one island over. KUMAI is one aisle further, between ウ and エ: on the エ side, the first table below the centre cross aisle as the map draws it.":
+    "雪子 和 めきめき 隔着右侧墙边的通道面对面。TAiGA 在隔壁的岛。KUMAI 再过去一条通道，在 ウ 和 エ 之间：位于 エ 岛一侧，按地图的画法是中央横向通道下方的第一张桌子。",
   "新刊セット (¥1,400) if any are left, otherwise the book alone (¥1,000). みかん氏 (166K followers) made the book too and shares the table.":
     "还有的话买 新刊セット（¥1,400），否则只买本子（¥1,000）。みかん氏（16.6 万粉丝）也是这本书的作者，并共用这个摊位。",
   "Both 新刊 (¥900 and ¥1,100).": "两本新刊都买（¥900 和 ¥1,100）。",
   "『Sweet Moon』 (¥1,000), unless you bought it in the first leg.": "『Sweet Moon』（¥1,000），如果第一段没买的话。",
+  "『おかえり、彩葉』 (¥600) and the consigned 『青い、濃い、橙色の日』 (¥500), unless you bought them in the first leg. The menu lists no 色紙.":
+    "『おかえり、彩葉』（¥600）和委托贩售的『青い、濃い、橙色の日』（¥500），如果第一段没买的话。品书上没有色纸。",
 };

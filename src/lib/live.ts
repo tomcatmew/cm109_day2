@@ -44,7 +44,9 @@ async function refresh() {
       ms,
       accounts: Number(file.accounts) || live.accounts,
       unread: Number(file.unread) || 0,
-      newer: Math.max(0, (Number(file.updates) || 0) - UPDATES.length),
+      // Only a later scan can have published more. A file from the same scan as this page that
+      // counts differently (updates.ts was edited by hand) is no reason to reload.
+      newer: ms > BUILT.ms ? Math.max(0, (Number(file.updates) || 0) - UPDATES.length) : 0,
     };
     if (next.ms === live.ms && next.newer === live.newer) return;
     live = next;

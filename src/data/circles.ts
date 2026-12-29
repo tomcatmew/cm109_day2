@@ -705,6 +705,36 @@ export const CIRCLES: Circle[] = [
     ],
   },
   {
+    id: "kumai",
+    artist: "KUMAI",
+    handle: "KUMAIsekuro",
+    circle: "PigGnu",
+    status: "day2",
+    booth: { hall: "E1", block: "エ", num: 15, ab: "a" },
+    boothLabel: "東1 エ15a",
+    tags: ["超かぐや姫！", "上伊那ぼたん", "百合", "漫画"],
+    summary: "超かぐや姫！ yuri manga 『おかえり、彩葉』 at ¥600, plus a consigned 上伊那ぼたん manga at ¥500.",
+    items: [
+      { kind: "new", name: "『おかえり、彩葉』", price: "¥600", detail: "超かぐや姫！ 一般向け百合誌 (カグヤ×イロハ×ヤチヨ)。A5 / 30P / 漫画本" },
+      {
+        kind: "consign",
+        name: "『青い、濃い、橙色の日』",
+        price: "¥500",
+        detail: "上伊那ぼたん、酔へる姿は百合の花 一般向け百合誌 (あかね×やえか)。A5 / 12P / 漫画本",
+      },
+    ],
+    alerts: [],
+    notes: ["『青い、濃い、橙色の日』 is @parama0303's book, sold at this table on consignment (委託頒布)."],
+    images: [
+      { id: "Haol-p6asAIdeC1", caption: "お品書き", ratio: 0.71 },
+      { id: "Haol_L0bwAEz6Be", caption: "新刊 cover", ratio: 0.71 },
+    ],
+    sources: [
+      { label: "お品書き (your link)", url: post("KUMAIsekuro", "2137562856287883484") },
+      { label: "新刊 cover", url: post("KUMAIsekuro", "2136781007156043942") },
+    ],
+  },
+  {
     id: "gyuhii",
     artist: "ぎゅーひー (小林宏平)",
     handle: "gyuhii",

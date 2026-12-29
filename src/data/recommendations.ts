@@ -116,17 +116,6 @@ export const RECOMMENDATIONS: Recommendation[] = [
     source: { label: "お品書き", url: post("hidden061", "2137550153112514801") },
   },
   {
-    id: "rec-kumai",
-    artist: "KUMAI",
-    handle: "KUMAIsekuro",
-    booth: { hall: "E1", block: "エ", num: 15, ab: "a" },
-    boothLabel: "東1 エ15a",
-    group: "超かぐや姫！ + 上伊那ぼたん",
-    what: "超かぐや姫！ new book 『おかえり、彩葉』, and a consigned 上伊那ぼたん manga 『青い、濃い、橙色の日』 by @parama0303.",
-    why: "Covers two of your interests at one table.",
-    source: { label: "お品書き", url: post("KUMAIsekuro", "2137562856287883484") },
-  },
-  {
     id: "rec-gama",
     artist: "がまくん",
     handle: "gama_rakugaki",

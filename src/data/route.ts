@@ -17,6 +17,9 @@ import type { RouteCheck, RouteLeg } from "@/lib/types";
  * けんご joined at about 15:30 JST on 29 Dec, in the same way. とり姉's stop was rewritten then too, from
  * the menu posted at 14:12 that day.
  *
+ * KUMAI joined at about 16:30 JST on 29 Dec, moved up from the suggestions. Its stop is in the last leg,
+ * so no clock window moved; a tip in the first leg says how to buy it on the way instead.
+ *
  * Stops are numbered in the order they are listed here, and the map uses the same numbers.
  * The texts name circles, not stop numbers, so re-ordering a leg does not leave a wrong number behind.
  */
@@ -28,6 +31,7 @@ export const ROUTE_LEGS: RouteLeg[] = [
     tips: [
       "おにのき and 上村なびあ are eight tables apart on the same side of ウ. ちぜ, shimada and 海月たく face the next aisle, between イ and ウ. Coming from ちぜ, shimada is three tables before 海月たく.",
       "TAiGA (ウ07b) sits on the corner between 上村なびあ and ちぜ. Its new-book post has 21K likes, far more than any other post I read for this list, so buy 『Sweet Moon』 now if the line is under 10 minutes.",
+      "KUMAI (エ15a) faces the same aisle as おにのき and 上村なびあ, from the エ side: walking from おにのき towards 上村なびあ, it is the first table after the centre cross aisle, on the other side of the aisle. Its stop is in the last leg, but buy 『おかえり、彩葉』 (¥600) now if there is no line.",
       "藤枝雅's wall table (ア21ab) is just around the top end of the イ island from 海月たく. It waits for the outer-wall leg, unless their X says in the morning that 『超ROKAROKA！』 is short and you want it: then buy it now.",
     ],
     stops: [
@@ -257,8 +261,8 @@ export const ROUTE_LEGS: RouteLeg[] = [
     title: "Back in 東 · around the results",
     window: "from 14:20",
     tips: [
-      "Go to タ55b in 東2 first, for チバサ's results (14:00) and the first-come sale of unclaimed 色紙 (14:30). Then walk to 東1 for these three. 海月たく's numbers go up on X at about 14:30, and a win is collected at イ30b.",
-      "雪子 and めきめき face each other across the right-wall aisle. TAiGA is one island over.",
+      "Go to タ55b in 東2 first, for チバサ's results (14:00) and the first-come sale of unclaimed 色紙 (14:30). Then walk to 東1 for these four. 海月たく's numbers go up on X at about 14:30, and a win is collected at イ30b.",
+      "雪子 and めきめき face each other across the right-wall aisle. TAiGA is one island over. KUMAI is one aisle further, between ウ and エ: on the エ side, the first table below the centre cross aisle as the map draws it.",
     ],
     stops: [
       {
@@ -279,6 +283,17 @@ export const ROUTE_LEGS: RouteLeg[] = [
       {
         wait: "5–10 min",
         visits: [{ id: "taiga", todo: "『Sweet Moon』 (¥1,000), unless you bought it in the first leg.", followers: "151K", bookmarks: 395 }],
+      },
+      {
+        wait: "0–5 min",
+        visits: [
+          {
+            id: "kumai",
+            todo: "『おかえり、彩葉』 (¥600) and the consigned 『青い、濃い、橙色の日』 (¥500), unless you bought them in the first leg. The menu lists no 色紙.",
+            followers: "21.5K",
+            bookmarks: 274,
+          },
+        ],
       },
     ],
   },
@@ -351,7 +366,7 @@ export const ROUTE_GIVES_UP: string[] = [
   "けんご's free postcards: only a few exist, and this route gets to タ19b at about 11:15.",
   "とり姉's CHEERS!グラス: few were made, and this route gets to モ01a just after noon. Mail order afterwards is being considered.",
   "HIRO's 限定版 and 雪子's limited set: may be gone by the time you reach them.",
-  "TAiGA's new book, if it sells out before the last leg. That is what the detour in the first leg is for.",
+  "TAiGA's and KUMAI's new books, if they sell out before the last leg. The tips in the first leg are the way around that.",
   "れぇ's draw: it may be over by noon.",
 ];
 
@@ -365,7 +380,7 @@ export const ROUTE_CASH =
   "Keep ¥7,000 aside for wins: チバサ ¥6,000 for both sizes, れぇ ¥1,000. 上村なびあ's and 海月たく's 色紙 are free.";
 
 export const ROUTE_BASIS =
-  "Follower counts and bookmarks were read on X at about 04:00 on 29 Dec. For the circles that joined the list later they were read that afternoon: at about 14:00 for shimada and 藤枝雅, and at about 15:30 for けんご, whose menu had then been up for under two hours. Bookmarks are on each circle's menu post (for 藤枝雅 the first menu, from 28 Dec); for おにのき, チバサ and とり姉 they are on the 色紙 or goods post. The waits are guesses made from those numbers, because nobody publishes queue lengths.";
+  "Follower counts and bookmarks were read on X at about 04:00 on 29 Dec. For the circles that joined the list later they were read that afternoon: at about 14:00 for shimada and 藤枝雅, at about 15:30 for けんご, whose menu had then been up for under two hours, and at about 16:30 for KUMAI. Bookmarks are on each circle's menu post (for 藤枝雅 the first menu, from 28 Dec); for おにのき, チバサ and とり姉 they are on the 色紙 or goods post. The waits are guesses made from those numbers, because nobody publishes queue lengths.";
 
 /** Stop number of each circle, counted from 1 in walking order. Two circles at one table share a number. */
 export const STOP_NUMBER = new Map(
