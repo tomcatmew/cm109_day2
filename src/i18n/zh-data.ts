@@ -702,7 +702,6 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "Buy one book (¥1,000) and ask for both 抽選券: 大 and 小.": "买一本（¥1,000），并索取两种抽選券：大 和 小。",
 
   // ── Route: leg 3 ─────────────────────────────────────────────────────────
-  "れぇ is on the left wall of 東3, the end furthest from 東1.": "れぇ 在 東3 左侧的墙边，也就是离 東1 最远的一端。",
   "CHEERS!グラス (¥1,500, probably 1 per person) if any are left: few were made. The 新刊 is ¥800 and the 既刊 ¥600.":
     "CHEERS!グラス（¥1,500，大概每人限 1 个）还有的话先买：数量很少。新刊 ¥800，既刊 ¥600。",
   "Buy both 新刊 (¥1,200 + ¥600), say you want a 色紙 and draw the lot. A win costs ¥1,000.":
@@ -1701,16 +1700,8 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "The clock starts here, at K-32a at 10:30, and counts all four tables: about 25 minutes. Skipping mof or 蝶夜 brings everything after it forward by about 10 minutes each, and either of the other two by 3 to 5, so decide before opening which of the four you want.":
     "时间从这里算起：10:30 在 K-32a 出发，四家都算上，大约 25 分钟。跳过 mof 或 蝶夜，后面的一切各能提前约 10 分钟；跳过另外两家中的一家，能提前 3 到 5 分钟。所以请在开场前决定四家里要去哪几家。",
   "東3 → 東2 · on the walk to 東1": "東3 → 東2 · 去 東1 的路上",
-  "The リンクスペース comes out beside 東3, the hall furthest from 東1, so the walk to 東1 passes 東3 and 東2 from end to end. These seven are the 抽選券 and the small first-come stocks near the ガレリア side, in the order you pass them: about 35 minutes with the walking. Taking only the two 抽選券, われためがね's and いとぅー's, gets you to 東1 about 20 minutes sooner.":
-    "リンクスペース 出来就是 東3，也就是离 東1 最远的展馆，所以走去 東1 的路上要从头到尾经过 東3 和 東2。这七家是靠 ガレリア 一侧的抽選券和数量很少、先到先得的东西，按路过的顺序排列：连走路大约 35 分钟。如果只拿 われためがね 和 いとぅー 这两张抽選券，可以早 20 分钟左右到 東1。",
-  "れぇ's wall table (ア82ab) is at this end of 東3 too, a little further up the wall aisle than 佐倉あいぐ。. Its draw is not counted in this leg. It takes about 20 minutes and the clock has no room for it later, so if it matters more to you than 東1's first-come 色紙, do it now: every ticket cut-off still holds, and what it pushes out is ひよこねこ's line in 東2.":
-    "れぇ 的壁社摊位（ア82ab）也在 東3 的这一端，沿墙边通道比 佐倉あいぐ。 再往上一点。它的抽签没有算进这一段。抽签大约要 20 分钟，之后的时间表里再也排不进去，所以如果它对你来说比 東1 的先到先得色纸更重要，就现在去：所有抽选券的截止时间仍然来得及，被挤掉的是 東2 的 ひよこねこ 排队。",
   "佐倉あいぐ。 (ユ43b) is on the last island before the left wall, on the side that faces the wall: the fourth table below the centre cross aisle. とり姉 (モ01a) is two islands on towards 東2, the end table on the ガレリア side.":
     "佐倉あいぐ。（ユ43b）在左侧墙边前的最后一个岛上，面向墙的那一侧：中央横向通道下方的第 4 张桌子。とり姉（モ01a）在往 東2 方向再过两个岛的地方，是靠 ガレリア 一端最边上的桌子。",
-  "うっきー and ムラカミ sell their 響け！ 色紙 first-come from opening, three and nine of them. This walk gets there about 40 minutes after opening, so some may already be gone.":
-    "うっきー 和 ムラカミ 的 響け！ 色纸都是开场起先到先得，分别只有三张和九张。这条路走到那里已是开场后 40 分钟左右，所以可能已经卖掉了一些。",
-  "いとぅー (テ09b) is in 東2, in the aisle between ツ and テ: the ninth table from the lower end, on the テ side. Take the 抽選券 now. The hand-out stops at 13:00, and this route is not back in 東2 until about 12:35.":
-    "いとぅー（テ09b）在 東2，位于 ツ 和 テ 之间的通道：テ 岛一侧从下端数起的第 9 张桌子。现在就拿抽選券。发到 13:00 为止，而这条路线要到 12:35 左右才回到 東2。",
   "You come in from the 東2 side, past シ and カ, but walk straight through to the ウ island first: おにのき's 色紙 are first-come and 上村なびあ's low numbers win more easily. よしまさ and 才谷屋龍一 are listed last because the way back to 東2 passes them again.":
     "你是从 東2 一侧进来的，会先经过 シ 和 カ，但请先直接走到 ウ 岛：おにのき 的色纸是先到先得，上村なびあ 的抽選券号码越小越容易中。よしまさ 和 才谷屋龍一 排在最后，是因为回 東2 的路上还会再经过他们。",
   "KUMAI (エ15a) faces the same aisle as おにのき and 上村なびあ, from the エ side: walking from おにのき towards 上村なびあ, it is the first table after the centre cross aisle, on the other side of the aisle. Its stop comes after 15:20, when this route is back in 東1, but buy 『おかえり、彩葉』 (¥600) now if there is no line.":
@@ -1733,12 +1724,8 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
     "13:00 刚过，在 X 上查一下 上村なびあ 的中选号码。没有公布领取的截止时间，所以中了就马上回 ウ53a：走到 東1 只要三四分钟。",
   "At 13:30 three things happen at once. 夢月あき's sale is where you are standing. いとぅー's numbers go up on X and at テ09b, two islands on towards 東3, and winners choose in the order they come back. われためがね's go up on X, and a win is collected at ヘ54b in 東3 by 14:30, about three minutes beyond テ09b.":
     "13:30 同时有三件事。夢月あき 的开卖就在你站的地方。いとぅー 的中选号码在 X 和 テ09b 公布，テ09b 在往 東3 方向再过两个岛的地方，中选者按回到摊位的先后顺序挑色纸。われためがね 的结果在 X 上公布，中了要在 14:30 前到 東3 的 ヘ54b 领取，从 テ09b 再走 3 分钟左右。",
-  "ひよこねこ's line waits until the 13:30 errands are done. Join it only if you are at its end by about 13:40 and it looks shorter than 25 minutes: チバサ's results go up at 14:00, at タ55b and on X, and winners pay by 14:30. If you won at われためがね, collecting that takes those minutes, so skip the line.":
-    "ひよこねこ 的队要等 13:30 的几件事办完再排。只有在 13:40 左右能排到队尾、而且看起来不用排 25 分钟时才去排：チバサ 的结果 14:00 在 タ55b 和 X 上公布，中选者要在 14:30 前付款。如果 われためがね 中了，领取就要占掉这段时间，那就不要排了。",
   "If you are applying for のる's 色紙, leave for 西2 by 14:05: applications close there at 14:30 and the walk is about 15 minutes.":
     "如果要报名 のる 的色纸，最晚 14:05 出发去 西2：那边 14:30 截止报名，走过去大约要 15 分钟。",
-  "By the wait estimates this leg is full to the minute. If you run late, けんご and 空色しゅら can wait until after the 13:30 errands, in place of ひよこねこ's line.":
-    "按等待时间的估计，这一段排得刚刚好。如果晚了，けんご 和 空色しゅら 可以留到 13:30 的事办完之后再去，代替 ひよこねこ 的排队。",
   "のる (え40ab) comes first. Applications for the two ミニ色紙 close at 14:30: FANBOX supporters only, with the fan card. By this clock you arrive about ten minutes before that, so go straight to the table. The numbers that can buy go up on X at about 14:45, and a win is paid for and collected by 15:15.":
     "先去 のる（え40ab）。两张 ミニ色紙 的报名 14:30 截止：仅限 FANBOX 支援者，要出示粉丝卡。按这份时间表，你到的时候离截止只有 10 分钟左右，所以直接去摊位。可以购买的号码 14:45 左右在 X 上公布，中了要在 15:15 前付款领取。",
   "海月たく's numbers go up on X at about 14:30, and a win is collected at イ30b in 東1 by 15:15. If yours is there, leave 西2 by 14:55 and skip what is left here.":
@@ -1752,24 +1739,12 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
     "这五家正好排到 15:55 左右。16:00 之前摊位就开始收摊，限量的东西也早就没了，所以先去最想去的那一家。",
   "The 東1 tables of the outer-wall leg (メレ, ぎゅーひー and いとう, 西澤皓人, 藤枝雅, HIRO) are the other way to spend this half hour. There is not time for both sets.":
     "外墙那一段里在 東1 的摊位（メレ、ぎゅーひー 和 いとう、西澤皓人、藤枝雅、HIRO）是这半小时的另一种用法。两组都逛的时间是不够的。",
-  "東3 · left over: the far wall, ユ and ホ": "東3 · 排不进去的：最里面的墙边、ユ 岛和 ホ 岛",
-  "no time of its own · about 30 min": "没有单独的时间 · 约 30 分钟",
-  "By the wait estimates the day is full without these three. They are what is left of the old 東3 leg: the tables that are not near the ガレリア side.":
-    "按等待时间的估计，不算这三家，一天就已经排满了。它们是原来 東3 那一段剩下的部分：不靠 ガレリア 一侧的摊位。",
-  "The draw happens at the table and ends when the 色紙 run out. The one time this route passes it is on the walk to 東1, at about 11:00: the second leg says what stopping then costs. After 14:00 it is probably over.":
-    "抽签在摊位当场进行，色纸发完就结束。这条路线只有在走去 東1 的路上经过它一次，11:00 左右：那时停下来要付出什么，第二段里写了。14:00 之后大概已经结束。",
   "雨月 (ホ37ab) is on the ホ island too, on the other side from うっきー and near the outer-wall end. It is about two minutes from われためがね's table, so it fits the walk to 東1, or a pick-up there after 13:30.":
     "雨月（ホ37ab）也在 ホ 岛，在 うっきー 的另一侧、靠外墙的一端。从 われためがね 的摊位过去大约 2 分钟，所以可以在走去 東1 的路上顺便去，或者 13:30 之后去那里领取时顺便去。",
-  "東2 → 東1 · left over: along the outer wall": "東2 → 東1 · 排不进去的：沿着外墙走",
-  "no time of its own · about 65 min": "没有单独的时间 · 约 65 分钟",
-  "This leg takes about 65 minutes and the day has none left for it, so trade it for something. All six tables fit from 14:05 to about 15:15 in place of 西2. After 15:20 its 東1 tables can replace the sixth leg's, but not all five: they add up to about 55 minutes.":
-    "这一段大约要 65 分钟，而一天里已经没有时间留给它了，所以只能拿别的来换。六家全逛可以从 14:05 到 15:15 左右，代替 西2。15:20 之后也可以用它在 東1 的摊位代替第六段的，但五家逛不完：加起来大约要 55 分钟。",
   "松尾省吾 (テ31ab) is on the same island as いとぅー, at the other end and on the other side: about a minute from テ09b when you read the 13:30 result there.":
     "松尾省吾（テ31ab）和 いとぅー 在同一个岛，在另一端、另一侧：13:30 到 テ09b 看结果时，走过去大约 1 分钟。",
   "Winning numbers go up just after 13:00. This route is in 東2 then. No pick-up time is posted, so if you won, go back to ウ53a at once.":
     "13:00 刚过公布中选号码。这条路线那时在 東2。没有公布领取的截止时间，所以中了就马上回 ウ53a。",
-  "The one 色紙 goes on sale: first-come, and じゃんけん if several people want it. This route is in 東2 then and reaches 西2 at about 14:20, so it only works if you walk to 西2 straight from 東1 at about 12:35 and come back for 13:30.":
-    "唯一的色纸开卖：先到先得，如果有好几个人想要就猜拳（じゃんけん）。这条路线那时在 東2，14:20 左右才到 西2，所以只有在 12:35 左右从 東1 直接走去 西2、再赶回来办 13:30 的事才赶得上。",
   "Winning tickets go up on X. Collect at 東3 ヘ54b by 14:30: ¥300. This route is at テ09b in 東2 then, about three minutes away.":
     "中选号码在 X 上公布。14:30 前到 東3 ヘ54b 领取：¥300。这时这条路线正在 東2 的 テ09b，走过去大约 3 分钟。",
   "Unclaimed 色紙 go on first-come sale. This route has left for 西2 by then: stay for it only if you are not applying at のる's table.":
@@ -1780,8 +1755,6 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
     "公布可以购买的受付番号。请在 15:15 前到 え40ab 付款领取。",
   "Winning numbers. Collect at イ30b by 15:15. This route is in 西2 then, so leave there by 14:55 if you won.":
     "公布中选号码。请在 15:15 前到 イ30b 领取。这条路线那时在 西2，所以中了的话最晚 14:55 离开那里。",
-  "The walk starts at the 東7 tables at 10:30 and goes down the ガレリア once: past 東3 and 東2, where it takes what it passes, to 東1's イ and ウ islands. Then it turns back into 東2 for the 13:30 and 14:00 results, reaches 西2 by 14:20 and ends in 東1. Every 抽選券 is in your hand by about 12:55, before any cut-off: われためがね's and いとぅー's on the way, 上村なびあ's and 海月たく's in 東1, チバサ's as you come back into 東2. The one draw it leaves out is れぇ's, unless you stop for it on the way: it happens at the table and ends when the 色紙 run out.":
-    "10:30 从 東7 的摊位出发，沿 ガレリア 只走一趟：经过 東3 和 東2 时顺路把路过的拿了，一直走到 東1 的 イ、ウ 岛。然后折回 東2 等 13:30 和 14:00 的结果，14:20 前到 西2，最后在 東1 结束。这样到 12:55 左右所有抽選券就都到手了，早于任何截止时间：われためがね 和 いとぅー 的在路上拿，上村なびあ 和 海月たく 的在 東1 拿，チバサ 的在折回 東2 时拿。唯一没排进去的是 れぇ 的抽签，除非你在路上停下来去抽：它在摊位当场进行，色纸发完就结束。",
   "Clock times start at table K-32a in 東7 at 10:30. Each stop counts as the middle of its wait plus about two minutes to buy and move on, and 西2 as 15 minutes' walk each way. Counted that way the list is about an hour and a half longer than the day, so the last two legs have no time of their own. Waits are estimates, not published figures: go by the cut-off times, not by the windows.":
     "时间从 10:30 在 東7 的 K-32a 摊位出发算起。每一站按等待时间的中间值再加 2 分钟左右的购买和移动时间来算，西2 按单程步行 15 分钟算。这样算下来，整张清单比一天的时间长出一个半小时左右，所以最后两段没有单独的时间。等待时间是估计值，不是官方公布的数字：请以各个截止时间为准，不要以各段的时间为准。",
   "アーリー or 午前 ticket (in at the 東1 end)": "アーリー 或 午前 入场券（从 東1 一端入场）",
@@ -1789,40 +1762,68 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
     "从 東1 那一段开始，再按所列顺序去 東2。13:00 前继续走到 テ09b 拿 いとぅー 的抽選券，再到 東3 的 ホ 岛那个角落拿 われためがね 的。上面的时间是从 東7 出发算的，对你不适用，所以请以各个截止时间为准。東7 的摊位放到最后，来不及就算了。",
   "Go straight to 上村なびあ, then to いとぅー at テ09b in 東2, both before 13:00. Then 海月たく, and チバサ before 14:00. Everything else comes after those four.":
     "先直接去 上村なびあ，再去 東2 テ09b 的 いとぅー，两家都要赶在 13:00 前。然后是 海月たく，再在 14:00 前到 チバサ。其他的都排在这四家之后。",
-  "おにのき's ten 色紙 and 佐倉まさち's ミニ色紙 sets, about 16 of them: first-come from opening, and this route gets to ウ45b at about 11:40 and to ア09b at about 12:00.":
-    "おにのき 的十张色纸和 佐倉まさち 的 ミニ色紙 套组（约 16 套）：都是开场起先到先得，而这条路线 11:40 左右才到 ウ45b，12:00 左右才到 ア09b。",
-  "A low number at 上村なびあ's table: low numbers win more easily, and this route takes its 抽選券 at about 11:45.":
-    "上村なびあ 那里的小号码：号码越小越容易中，而这条路线 11:45 左右才拿到抽選券。",
-  "yuzuco's five 色紙, if they are sold from opening: this route gets to タ45b at about 12:55.":
-    "yuzuco 的五张色纸——如果是开场就卖的话：这条路线 12:55 左右才到 タ45b。",
-  "くまくま's ¥5,000 色紙 and 深青こいぬ's lots, 7 wins in about 50: this route gets to タ34 at about 13:05.":
-    "くまくま 的 ¥5,000 色纸和 深青こいぬ 的抽签（约 50 支签里 7 支中）：这条路线 13:05 左右才到 タ34。",
-  "フブキ's five mini 色紙 and けい。's two 豆色紙: first-come, and this route gets to セ38a at about 12:35 and to チ31b at about 13:15.":
-    "フブキ 的五张迷你色纸和 けい。 的两张 豆色紙：先到先得，而这条路线 12:35 左右才到 セ38a，13:15 左右才到 チ31b。",
-  "けんご's free postcards: only a few exist, and this route gets to タ19b at about 13:20.":
-    "けんご 的免费明信片：只有很少几张，而这条路线 13:20 左右才到 タ19b。",
-  "ひよこねこ's 新刊セット, if it sells out before about 13:40: the line waits until the 抽選券 and the 13:30 results are done.":
-    "ひよこねこ 的 新刊セット——如果在 13:40 左右之前就卖完的话：这条队要等抽選券和 13:30 的结果都办完才去排。",
-  "うっきー's three 色紙, ムラカミ's nine, 佐倉あいぐ。's four and あいすてぃー's 25 small ones, if they go in the first half hour: first-come as I read them, and this route passes them between 11:00 and 11:20.":
-    "うっきー 的三张色纸、ムラカミ 的九张、佐倉あいぐ。 的四张和 あいすてぃー 的 25 张小色纸——如果开场半小时内就卖完的话：按我的理解都是先到先得，而这条路线 11:00 到 11:20 之间才经过它们。",
-  "とり姉's CHEERS!グラス: few were made, and this route gets to モ01a at about 11:05. Mail order afterwards is being considered.":
-    "とり姉 的 CHEERS!グラス：做得很少，而这条路线 11:05 左右才到 モ01a。作者在考虑事后开通贩。",
-  "れぇ's draw, unless you stop for it on the walk to 東1: it has no time of its own, and it may be over by noon anyway.":
-    "れぇ 的抽签——除非在走去 東1 的路上停下来去抽：它没有单独的时间，而且到中午可能本来就结束了。",
   "Dr.MU's one 色紙 and けいき's watercolours: Dr.MU's goes on sale at 13:00 and けいき's are first-come as I read it, and this route reaches 西2 at about 14:20.":
     "Dr.MU 唯一的色纸和 けいき 的水彩色纸：Dr.MU 的 13:00 开卖，けいき 的按我的理解是先到先得，而这条路线 14:20 左右才到 西2。",
   "チバサ's first-come sale of unclaimed 色紙 at 14:30, if you apply at のる's table: its applications close at 14:30 too, in 西2.":
     "チバサ 14:30 开始的无人认领色纸的先到先得贩售——如果你要报名 のる 的色纸的话：那边的报名也是 14:30 截止，而且在 西2。",
-  "ひよこねこ's line, if you win at われためがね: the result comes at 13:30, and collecting at ヘ54b by 14:30 takes the minutes the line needed.":
-    "ひよこねこ 的排队——如果 われためがね 中了的话：结果 13:30 公布，14:30 前到 ヘ54b 领取会占掉排队所需的那段时间。",
   "HIRO's 限定版 and 雪子's limited set: 雪子's table comes after 15:20 and HIRO's has no time of its own, so expect both to be gone.":
     "HIRO 的 限定版 和 雪子 的限量套组：雪子 的摊位排在 15:20 之后，HIRO 的则没有单独的时间，所以估计两样都已经卖完。",
   "TAiGA's and KUMAI's new books, if they sell out before 15:20. The tips in the 東1 leg are the way around that.":
     "TAiGA 和 KUMAI 的新刊——如果在 15:20 之前就卖完的话。東1 那一段里的提示就是为了避开这种情况。",
-  "The last two legs, unless you trade another leg for them: 東3's far end (れぇ, sim, 雨月) and the outer wall (松尾省吾 to HIRO) add up to about 95 minutes that the day does not have.":
-    "最后两段——除非拿别的段来换：東3 最里面（れぇ、sim、雨月）和外墙（松尾省吾 到 HIRO）加起来大约 95 分钟，而一天里已经挤不出这些时间。",
   "Which door lets a ticket holder in. The note for ticket holders above assumes the 東1 end.":
     "持入场券的人从哪个门放行入场。上面给持券者的说明假设从 東1 一端进。",
   "How long the line at のる's table is at 14:20, and whether applying for the 色紙 means standing in it.":
     "14:20 时 のる 摊位的队有多长，以及报名色纸是否也要排这条队。",
+
+  // ── れぇ's draw added to the walk to 東1: the texts that moved with it ──
+  "The リンクスペース comes out beside 東3, the hall furthest from 東1, so the walk to 東1 passes 東3 and 東2 from end to end. These eight are れぇ's draw, the 抽選券 and the small first-come stocks near the ガレリア side, in the order you pass them: about an hour with the walking. Without the draw it is about 35 minutes, and taking only the two 抽選券, われためがね's and いとぅー's, gets you to 東1 by about 11:20.":
+    "リンクスペース 出来就是 東3，也就是离 東1 最远的展馆，所以走去 東1 的路上要从头到尾经过 東3 和 東2。这八家是 れぇ 的抽签、靠 ガレリア 一侧的抽選券和数量很少、先到先得的东西，按路过的顺序排列：连走路大约一个小时。不去抽签的话大约 35 分钟；如果只拿 われためがね 和 いとぅー 这两张抽選券，11:20 左右就能到 東1。",
+  "れぇ's wall table (ア82ab) is a little further up the wall aisle than 佐倉あいぐ。, so it comes before とり姉. The draw happens at the table and ends when the 色紙 run out. It is counted here as about 20 minutes: that is what moved 東1 to noon and took the time ひよこねこ's line had in 東2. If the line looks much longer than that when you get there, skipping it gives those 20 minutes back to 東1.":
+    "れぇ 的壁社摊位（ア82ab）沿墙边通道比 佐倉あいぐ。 再往上一点，所以排在 とり姉 之前。抽签在摊位当场进行，色纸发完就结束。这里按大约 20 分钟算：正因为如此，東1 推到了中午，東2 的 ひよこねこ 排队也让出了时间。如果到的时候队伍看起来要排久得多，不排的话这 20 分钟就还给 東1。",
+  "うっきー and ムラカミ sell their 響け！ 色紙 first-come from opening, three and nine of them. This walk gets there about an hour after opening, so some may already be gone.":
+    "うっきー 和 ムラカミ 的 響け！ 色纸都是开场起先到先得，分别只有三张和九张。这条路走到那里已是开场后一个小时左右，所以可能已经卖掉了一些。",
+  "いとぅー (テ09b) is in 東2, in the aisle between ツ and テ: the ninth table from the lower end, on the テ side. Take the 抽選券 now. The hand-out stops at 13:00, and this route is not back in 東2 until about 12:55.":
+    "いとぅー（テ09b）在 東2，位于 ツ 和 テ 之间的通道：テ 岛一侧从下端数起的第 9 张桌子。现在就拿抽選券。发到 13:00 为止，而这条路线要到 12:55 左右才回到 東2。",
+  "ひよこねこ's line no longer fits this leg: its stop is in the last leg below. After the 13:30 errands there is time for the four stops listed after 夢月あき (くまくま and 深青こいぬ, けい。, 空色しゅら, けんご) or for the line, not both. If the 新刊セット matters more to you, join the line at about 13:40 instead, provided it looks shorter than 25 minutes: チバサ's results go up at 14:00, at タ55b and on X, and winners pay by 14:30.":
+    "ひよこねこ 的排队已经排不进这一段了：它那一站放在下面的最后一段。13:30 的几件事办完之后，时间只够去 夢月あき 后面列出的四站（くまくま 和 深青こいぬ、けい。、空色しゅら、けんご），或者排这条队，两样不能都要。如果 新刊セット 对你更重要，就改为 13:40 左右去排队，前提是看起来不用排 25 分钟：チバサ 的结果 14:00 在 タ55b 和 X 上公布，中选者要在 14:30 前付款。",
+  "By the wait estimates this leg is full to the minute: フブキ, チバサ, ふたばめい and yuzuco come before 13:30 and the other four after it. Be back at タ55b at 14:00 whatever is left, and if you run late, leave out けんご. If you won at われためがね, collecting at ヘ54b takes about ten of those minutes, so leave out けい。 and 空色しゅら too.":
+    "按等待时间的估计，这一段排得刚刚好：フブキ、チバサ、ふたばめい 和 yuzuco 在 13:30 之前，另外四家在之后。不管还剩哪家没去，14:00 都要回到 タ55b；来不及的话就不去 けんご。如果 われためがね 中了，到 ヘ54b 领取要占掉其中 10 分钟左右，那就连 けい。 和 空色しゅら 也不去了。",
+  "東3 · left over: ユ and ホ": "東3 · 排不进去的：ユ 岛和 ホ 岛",
+  "no time of its own · about 10 min": "没有单独的时间 · 约 10 分钟",
+  "By the wait estimates the day is full without these two. They are what is left of the old 東3 leg, and the walk of the second leg is the one time this route is near them.":
+    "按等待时间的估计，不算这两家，一天就已经排满了。它们是原来 東3 那一段剩下的部分，这条路线只有在第二段的路上才会走到它们附近。",
+  "From れぇ's table sim is about a minute further up the wall aisle, so the time to ask about the 喜多 色紙 is straight after the draw: about 5 minutes.":
+    "从 れぇ 的摊位沿墙边通道再往上走 1 分钟左右就是 sim，所以要问 喜多 色纸的话，抽完签马上去最合适：大约 5 分钟。",
+  "東2 → 東1 · left over: ひよこねこ's line and the outer wall": "東2 → 東1 · 排不进去的：ひよこねこ 的排队和外墙",
+  "no time of its own · about 90 min": "没有单独的时间 · 约 90 分钟",
+  "ひよこねこ's line and the outer wall take about 90 minutes and the day has none left for them, so trade them for something. The line, 20 to 25 minutes, fits after the 13:30 errands in place of the 東2 leg's last four stops. All six outer-wall tables fit from 14:05 to about 15:15 in place of 西2. After 15:20 the 東1 ones can replace the sixth leg's, but not all five: they add up to about 55 minutes.":
+    "ひよこねこ 的排队和外墙加起来大约要 90 分钟，而一天里已经没有时间留给它们了，所以只能拿别的来换。排队要 20 到 25 分钟，可以放在 13:30 的事办完之后，代替 東2 那一段的最后四站。外墙的六家可以从 14:05 逛到 15:15 左右，代替 西2。15:20 之后也可以用其中在 東1 的摊位代替第六段的，但五家逛不完：加起来大约要 55 分钟。",
+  "The one 色紙 goes on sale: first-come, and じゃんけん if several people want it. This route is in 東2 then and reaches 西2 at about 14:20, so it only works if you leave 東1 for 西2 by about 12:40 and come back for 13:30.":
+    "唯一的色纸开卖：先到先得，如果有好几个人想要就猜拳（じゃんけん）。这条路线那时在 東2，14:20 左右才到 西2，所以只有在 12:40 左右就离开 東1 去 西2、再赶回来办 13:30 的事才赶得上。",
+  "The walk starts at the 東7 tables at 10:30 and goes down the ガレリア once: past 東3 and 東2, where it takes what it passes, to 東1's イ and ウ islands. Then it turns back into 東2 for the 13:30 and 14:00 results, reaches 西2 by about 14:20 and ends in 東1. れぇ's draw comes straight after 東7, at about 11:00, because it ends when the 色紙 run out. Every 抽選券 is in your hand by about 13:15, before any cut-off: われためがね's and いとぅー's on the way, 上村なびあ's and 海月たく's in 東1, チバサ's as you come back into 東2.":
+    "10:30 从 東7 的摊位出发，沿 ガレリア 只走一趟：经过 東3 和 東2 时顺路把路过的拿了，一直走到 東1 的 イ、ウ 岛。然后折回 東2 等 13:30 和 14:00 的结果，14:20 左右到 西2，最后在 東1 结束。れぇ 的抽签紧接在 東7 之后，11:00 左右，因为色纸发完它就结束。这样到 13:15 左右所有抽選券就都到手了，早于任何截止时间：われためがね 和 いとぅー 的在路上拿，上村なびあ 和 海月たく 的在 東1 拿，チバサ 的在折回 東2 时拿。",
+  "おにのき's ten 色紙 and 佐倉まさち's ミニ色紙 sets, about 16 of them: first-come from opening, and this route gets to ウ45b at about 12:00 and to ア09b at about 12:25.":
+    "おにのき 的十张色纸和 佐倉まさち 的 ミニ色紙 套组（约 16 套）：都是开场起先到先得，而这条路线 12:00 左右才到 ウ45b，12:25 左右才到 ア09b。",
+  "A low number at 上村なびあ's table: low numbers win more easily, and this route takes its 抽選券 at about 12:05.":
+    "上村なびあ 那里的小号码：号码越小越容易中，而这条路线 12:05 左右才拿到抽選券。",
+  "yuzuco's five 色紙, if they are sold from opening: this route gets to タ45b at about 13:20.":
+    "yuzuco 的五张色纸——如果是开场就卖的话：这条路线 13:20 左右才到 タ45b。",
+  "くまくま's ¥5,000 色紙 and 深青こいぬ's lots, 7 wins in about 50: this route gets to タ34 at about 13:40.":
+    "くまくま 的 ¥5,000 色纸和 深青こいぬ 的抽签（约 50 支签里 7 支中）：这条路线 13:40 左右才到 タ34。",
+  "フブキ's five mini 色紙 and けい。's two 豆色紙: first-come, and this route gets to セ38a at about 12:55 and to チ31b at about 13:50.":
+    "フブキ 的五张迷你色纸和 けい。 的两张 豆色紙：先到先得，而这条路线 12:55 左右才到 セ38a，13:50 左右才到 チ31b。",
+  "けんご's free postcards: only a few exist, and this route gets to タ19b at about 13:55.":
+    "けんご 的免费明信片：只有很少几张，而这条路线 13:55 左右才到 タ19b。",
+  "ひよこねこ's 新刊セット, unless you trade the 東2 leg's last four stops for the line: れぇ's draw took its place in the clock.":
+    "ひよこねこ 的 新刊セット——除非用 東2 那一段的最后四站来换这条队：它在时间表里的位置让给了 れぇ 的抽签。",
+  "うっきー's three 色紙, ムラカミ's nine, あいすてぃー's 25 small ones and 佐倉あいぐ。's four, if they go in the first hour: first-come as I read them, and this route gets to 佐倉あいぐ。 at about 11:00 and to the ホ corner at about 11:30.":
+    "うっきー 的三张色纸、ムラカミ 的九张、あいすてぃー 的 25 张小色纸和 佐倉あいぐ。 的四张——如果开场一小时内就卖完的话：按我的理解都是先到先得，而这条路线 11:00 左右才到 佐倉あいぐ。，11:30 左右才到 ホ 岛那个角落。",
+  "とり姉's CHEERS!グラス: few were made, and this route gets to モ01a at about 11:25. Mail order afterwards is being considered.":
+    "とり姉 的 CHEERS!グラス：做得很少，而这条路线 11:25 左右才到 モ01a。作者在考虑事后开通贩。",
+  "A win at れぇ's draw, if the wins have gone by 11:00: plenty of lots are promised, but the wins can come early in the line.":
+    "れぇ 抽签的中选——如果到 11:00 中签的已经被抽完的话：作者说签会准备很多，但中签的可能在队伍前面就被抽走。",
+  "けい。, 空色しゅら and けんご, if you win at われためがね: the result comes at 13:30, and collecting at ヘ54b by 14:30 takes the minutes they needed.":
+    "けい。、空色しゅら 和 けんご——如果 われためがね 中了的话：结果 13:30 公布，14:30 前到 ヘ54b 领取会占掉这三家所需的时间。",
+  "The last two legs, unless you trade another leg for them: sim and 雨月 in 東3, ひよこねこ's line and the outer wall (松尾省吾 to HIRO) add up to about 95 minutes that the day does not have.":
+    "最后两段——除非拿别的段来换：東3 的 sim 和 雨月、ひよこねこ 的排队以及外墙（松尾省吾 到 HIRO）加起来大约 95 分钟，而一天里已经挤不出这些时间。",
 };
