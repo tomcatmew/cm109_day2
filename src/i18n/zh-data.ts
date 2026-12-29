@@ -815,16 +815,25 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "The artist hopes to put a few copies of the book on BOOTH later.": "作者希望之后在 BOOTH 上架少量新刊。",
   "星街すいせい fan-art books and large acrylic goods. The hand-drawn mini 色紙 are for the artist's FANBOX supporters only, by application at the table.": "星街すいせい 同人画集和大尺寸亚克力周边。手绘迷你色纸只面向作者的 FANBOX 支援者，在摊位上报名。",
   "FANBOX supporters only": "仅限 FANBOX 支援者",
-  "FANBOX supporters only: apply at the table by 14:30, results on X at about 14:45, collect by 15:15.": "仅限 FANBOX 支援者：14:30 前在摊位报名，14:45 左右在 X 上公布结果，15:15 前领取。",
-  "Only the artist's FANBOX supporters can apply. The details are in a FANBOX post that I could not read.": "只有作者的 FANBOX 支援者可以报名。详情写在一篇 FANBOX 文章里，我没能读到。",
-  "Apply at the table by 14:30.": "14:30 前在摊位报名。",
-  "Results are announced on X (@nolc_00) at about 14:45.": "14:45 左右在 X（@nolc_00）上公布结果。",
-  "Collect by 15:15.": "15:15 前领取。",
-  "Two mini 色紙 were shown on Dec 29. The artist may also bring large ones if there is time.": "12月29日晒出了 2 张迷你色纸。来得及的话作者还会带大尺寸的。",
+  "FANBOX supporters only: show your fan card and pick No. 1 or No. 2 at the table by 14:30; results on X at about 14:45, pay and collect by 15:15.":
+    "仅限 FANBOX 支援者：14:30 前在摊位出示粉丝卡（ファンカード）并选 1 号或 2 号；14:45 左右在 X 上公布结果，15:15 前付款领取。",
+  "Two hand-drawn mini 色紙 of 星街すいせい (“すいちゃん”), ¥3,000 each, for the artist's FANBOX supporters only. The notice is a ¥500-plan FANBOX post of Dec 29.":
+    "2 张 星街すいせい（“すいちゃん”）手绘迷你色纸，每张 ¥3,000，只面向作者的 FANBOX 支援者。通知是 12月29日发的 FANBOX ¥500 档文章。",
+  "Apply at the table from the start of sales until 14:30: show your FANBOX fan card (ファンカード) and say which one you want, “1番” (left in the photo) or “2番” (right).":
+    "从开始贩售到 14:30 在摊位报名：出示 FANBOX 的粉丝卡（ファンカード），并说明想要照片里的“1番”（左）还是“2番”（右）。",
+  "One application per person, for one of the two. You are given a reception number (受付番号); nothing is paid when you apply.":
+    "每人只能报名 1 次，2 张里只能选 1 张。报名后会拿到受付番号（受理号码），报名时不用付款。",
+  "At about 14:45 the reception numbers that can buy are posted on X (@nolc_00). A draw is held only for a design that more than one person asked for. You do not have to be at the table for the announcement.":
+    "14:45 左右在 X（@nolc_00）上公布可以购买的受付番号。只有多人想要同一张时才抽选。公布结果时不需要到摊位集合。",
+  "If your number is posted, bring your 受付券 to the table by 15:15 and pay when the 色紙 is handed over.":
+    "号码被公布的话，15:15 前带着受付券到摊位，领取色纸时付款。",
+  "The artist may also bring large 色紙 if there is time; the FANBOX notice covers only these two.":
+    "来得及的话作者还会带大尺寸色纸；FANBOX 的通知只写了这 2 张。",
   "Applications close": "报名截止",
   "Results on X (planned)": "在 X 上公布结果（预定）",
   "Collection ends": "领取截止",
-  "The 色紙 are not open to everyone: FANBOX supporters only.": "色纸不是人人都能买：仅限 FANBOX 支援者。",
+  "The 色紙 are not open to everyone: FANBOX supporters only, and you show your fan card (ファンカード) when you apply. Have it open on your phone.":
+    "色纸不是人人都能买：仅限 FANBOX 支援者，报名时要出示粉丝卡（ファンカード）。请提前在手机上打开。",
   "New. 60mm × 60mm": "新品。60mm × 60mm",
   "New. はがきサイズ": "新品。はがきサイズ",
   "見本誌 (Dec 29)": "見本誌（12月29日）",
@@ -833,7 +842,7 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "Ask about the 色紙 lottery: only “by lottery” is posted. 『Pigment Memory...』 (¥1,500) collects the artist's past 色紙.": "问一下色纸抽选：目前只公布了“抽选”。『Pigment Memory...』（¥1,500）收录了作者以往的色纸。",
   "The other half of the same table. Buy 『CLASH』 (¥1,000) and draw a ミニ色紙くじ: 7 wins in about 50.": "同一张桌子的另一半。买『CLASH』（¥1,000）再抽一次 ミニ色紙くじ：约 50 支里 7 支中奖。",
   "Watercolour 色紙, 中 ¥1,000 or 小 ¥500, one per person. The 新刊 is ¥500.": "水彩色纸，中 ¥1,000 或 小 ¥500，每人限 1 张。新刊 ¥500。",
-  "『Interlude』 (¥1,000) or the set (¥3,000). The ミニ色紙 (¥3,000) are for FANBOX supporters: apply by 14:30.": "『Interlude』（¥1,000）或套装（¥3,000）。ミニ色紙（¥3,000）仅限 FANBOX 支援者：14:30 前报名。",
+  "『Interlude』 (¥1,000) or the set (¥3,000). The ミニ色紙 (¥3,000) are for FANBOX supporters: apply with your fan card by 14:30.": "『Interlude』（¥1,000）或套装（¥3,000）。ミニ色紙（¥3,000）仅限 FANBOX 支援者：14:30 前带粉丝卡报名。",
   "TV anime, 2022": "电视动画，2022年",
   "Virtual singer — not an anime": "虚拟歌手——不是动画",
   "VTuber — not an anime": "VTuber——不是动画",
@@ -851,8 +860,9 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "Watercolour originals · seven in one photo": "水彩原画 · 一张照片里 7 张",
   "The artist names nobody. The grey-haired girl under the umbrella looks like ヰ世界情緒 and the two pink-haired ones like 花譜; that is my reading. The artist says some are from 原神 (“原神が混ざってるのは、私が描きたくなっちゃって”): probably the blond ones and the green-haired one.": "作者没有写是谁。撑伞的灰发女孩看起来是 ヰ世界情緒，两个粉发的像 花譜；这是我自己的辨认。作者说里面混了 原神 的角色（“原神が混ざってるのは、私が描きたくなっちゃって”）：大概是金发的几张和绿发的那张。",
   "The artist hoped to paint more on Dec 29; no later photo.": "作者说12月29日还想再画几张；之后没有新照片。",
-  "Mini 色紙 · two": "迷你色纸 · 2 张",
-  "Posted as “キラギラにしてみた”, without a name. Everything else on the artist's menu is 星街すいせい, and the star and choker match.": "帖子只写了“キラギラにしてみた”，没有写名字。作者品书上其他东西全是 星街すいせい，星星和颈圈也对得上。",
+  "Mini 色紙 · No. 1 (left), No. 2 (right)": "迷你色纸 · 1 号（左）、2 号（右）",
+  "The X post only says “キラギラにしてみた”; the artist's FANBOX notice calls them “すいちゃんの直筆ミニ色紙”. The notice numbers them “1番（左）” and “2番（右）” in its own photo, which I have not seen: I take it to be this one.":
+    "X 的帖子只写了“キラギラにしてみた”；作者的 FANBOX 通知里称它们为“すいちゃんの直筆ミニ色紙”。通知按自己的照片编号为“1番（左）”和“2番（右）”，那张照片我没看到：我当作就是这一张。",
   "The artist may also bring large 色紙 if there is time.": "来得及的话作者还会带大尺寸色纸。",
 
   // ── Booths added on the night of Dec 29 (cards, 色紙 photos and route) ─────────────────────

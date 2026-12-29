@@ -587,7 +587,7 @@ export const ROUTE_LEGS: RouteLeg[] = [
         visits: [
           {
             id: "nol",
-            todo: "『Interlude』 (¥1,000) or the set (¥3,000). The ミニ色紙 (¥3,000) are for FANBOX supporters: apply by 14:30.",
+            todo: "『Interlude』 (¥1,000) or the set (¥3,000). The ミニ色紙 (¥3,000) are for FANBOX supporters: apply with your fan card by 14:30.",
             followers: "39K",
             bookmarks: 89,
           },

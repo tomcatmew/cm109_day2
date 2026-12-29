@@ -1359,7 +1359,7 @@ export const CIRCLES: Circle[] = [
       { kind: "goods", name: "アクリルスタンド (バニーセット / ベアブランド衣装セット)", price: "各 ¥2,500" },
       { kind: "goods", name: "タペストリー", price: "¥3,000" },
       { kind: "old", name: "既刊 イラスト本 (5種)", price: "¥700–¥1,000" },
-      { kind: "goods", name: "直筆ミニ色紙", price: "各 ¥3,000", limit: "FANBOX supporters only" },
+      { kind: "goods", name: "直筆ミニ色紙", price: "各 ¥3,000", detail: "全2点 / お一人さま1点まで", limit: "FANBOX supporters only" },
       {
         kind: "set",
         name: "C108セット",
@@ -1377,14 +1377,16 @@ export const CIRCLES: Circle[] = [
     ],
     shikishi: {
       mode: "lottery-buy",
-      headline: "FANBOX supporters only: apply at the table by 14:30, results on X at about 14:45, collect by 15:15.",
+      headline:
+        "FANBOX supporters only: show your fan card and pick No. 1 or No. 2 at the table by 14:30; results on X at about 14:45, pay and collect by 15:15.",
       price: "¥3,000 each",
       steps: [
-        "Only the artist's FANBOX supporters can apply. The details are in a FANBOX post that I could not read.",
-        "Apply at the table by 14:30.",
-        "Results are announced on X (@nolc_00) at about 14:45.",
-        "Collect by 15:15.",
-        "Two mini 色紙 were shown on Dec 29. The artist may also bring large ones if there is time.",
+        "Two hand-drawn mini 色紙 of 星街すいせい (“すいちゃん”), ¥3,000 each, for the artist's FANBOX supporters only. The notice is a ¥500-plan FANBOX post of Dec 29.",
+        "Apply at the table from the start of sales until 14:30: show your FANBOX fan card (ファンカード) and say which one you want, “1番” (left in the photo) or “2番” (right).",
+        "One application per person, for one of the two. You are given a reception number (受付番号); nothing is paid when you apply.",
+        "At about 14:45 the reception numbers that can buy are posted on X (@nolc_00). A draw is held only for a design that more than one person asked for. You do not have to be at the table for the announcement.",
+        "If your number is posted, bring your 受付券 to the table by 15:15 and pay when the 色紙 is handed over.",
+        "The artist may also bring large 色紙 if there is time; the FANBOX notice covers only these two.",
       ],
       times: [
         { at: "14:30", what: "Applications close" },
@@ -1392,11 +1394,14 @@ export const CIRCLES: Circle[] = [
         { at: "15:15", what: "Collection ends" },
       ],
       sources: [
+        { label: "The FANBOX article itself", url: "https://nolc00.fanbox.cc/posts/13183264" },
         { label: "Times and price (your link)", url: post("nolc_00", "2137872993082896783") },
         { label: "色紙 photo (your link)", url: post("nolc_00", "2137643940677640385") },
       ],
     },
-    alerts: ["The 色紙 are not open to everyone: FANBOX supporters only."],
+    alerts: [
+      "The 色紙 are not open to everyone: FANBOX supporters only, and you show your fan card (ファンカード) when you apply. Have it open on your phone.",
+    ],
     notes: [
       "The artist also brings two past sets found while sorting stock. Their picture labels the C108 set “新刊セット”: read it as the C108 set.",
     ],
