@@ -9,7 +9,7 @@
  *
  *   node scripts/x-scan.mjs scan                read every account, list what is new, move the bookmarks
  *   node scripts/x-scan.mjs images <post id>    download the pictures of a listed post, to look at them
- *   node scripts/x-scan.mjs check               check that src/data/updates.ts is well-formed
+ *   node scripts/x-scan.mjs check               check updates.ts, and that every new text has its Chinese
  *   node scripts/x-scan.mjs setup               in the project folder: create the job's own checkout
  *   node scripts/x-scan.mjs start               in the job checkout: take what is published, then scan
  *   node scripts/x-scan.mjs publish -m "<msg>"  in the job checkout: check, commit and push to main
@@ -48,7 +48,16 @@ const ALSO_WATCH = [{ handle: "mikanuji", id: "yukiko", why: "みかん氏 made 
 
 /** The only files a scan run may change. Anything else stops `publish`. */
 const HEARTBEAT_PATHS = ["src/data/scan.json", "scripts/x-scan.state.json"];
-const DATA_PATHS = ["src/data/updates.ts", "src/data/circles.ts", "src/data/recommendations.ts", "src/i18n/zh-data.ts"];
+const DATA_PATHS = [
+  "src/data/updates.ts",
+  "src/data/circles.ts",
+  "src/data/recommendations.ts",
+  "src/data/event.ts",
+  "src/data/route.ts",
+  "src/i18n/zh-data.ts",
+];
+/** Data files whose texts the page prints in Chinese through src/i18n/zh-data.ts. */
+const TRANSLATED_FILES = ["src/data/circles.ts", "src/data/recommendations.ts", "src/data/event.ts", "src/data/route.ts"];
 
 const SEARCH = "https://search.yahoo.co.jp/realtime";
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
@@ -392,6 +401,53 @@ async function images(args) {
 const KINDS = ["soldout", "low", "change", "result", "info"];
 
 /** Things the type checker cannot see in src/data/updates.ts: unknown ids, odd times, a post listed twice. */
+/** Every text in a data file's exports that the page looks up in the Chinese table. */
+function textsOf(module, verbatim) {
+  const out = new Set();
+  const walk = (value) => {
+    if (typeof value === "string") out.add(value);
+    else if (Array.isArray(value)) value.forEach(walk);
+    else if (value && Object.getPrototypeOf(value) === Object.prototype) {
+      for (const [key, inner] of Object.entries(value)) if (!verbatim.has(key)) walk(inner);
+    }
+  };
+  Object.values(module).forEach(walk);
+  return out;
+}
+
+/**
+ * Texts added to the data since origin/main that read as English and have no Chinese yet.
+ * The page is Chinese first: a sentence without an entry in zh-data.ts would show in English.
+ */
+async function untranslated() {
+  const load = (file) => import(pathToFileURL(file).href);
+  const { makeTranslator, VERBATIM_KEYS } = await load(join(ROOT, "src/i18n/translate.ts"));
+  const { ZH_DATA, ZH_RULES } = await load(join(ROOT, "src/i18n/zh-data.ts"));
+  const zh = makeTranslator(ZH_DATA, ZH_RULES);
+  const baseDir = join(OUT_DIR, "base");
+  mkdirSync(baseDir, { recursive: true });
+  const missing = [];
+  for (const file of TRANSLATED_FILES) {
+    const now = textsOf(await load(join(ROOT, file)), VERBATIM_KEYS);
+    let before = new Set();
+    const copy = join(baseDir, `${basename(file, ".ts")}-${process.pid}.ts`);
+    try {
+      writeFileSync(copy, execFileSync("git", ["show", `origin/main:${file}`], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }));
+      before = textsOf(await load(copy), VERBATIM_KEYS);
+    } catch {
+      // Not on origin/main yet: every text in the file counts as new.
+    }
+    rmSync(copy, { force: true });
+    for (const text of now) {
+      if (before.has(text)) continue;
+      // Two English words in a row make a sentence or a label; a title, a name or a price does not.
+      if (!/[A-Za-z]{3,}[ ,.:;—-]+[A-Za-z]{2,}/.test(text)) continue;
+      if (zh.text(text) === text) missing.push(`${file}: ${text}`);
+    }
+  }
+  return missing;
+}
+
 async function check() {
   let updates;
   let known;
@@ -421,7 +477,11 @@ async function check() {
     keys.add(key);
   });
   if (problems.length) fail(`src/data/updates.ts needs fixing:\n  ${problems.join("\n  ")}`);
-  console.log(`updates.ts: ${updates.length} entr${updates.length === 1 ? "y" : "ies"}, all well-formed.`);
+  const missing = await untranslated();
+  if (missing.length) {
+    fail(`these new texts have no Chinese yet. Add each to src/i18n/zh-data.ts, with the English text exactly as the key:\n  ${missing.join("\n  ")}`);
+  }
+  console.log(`updates.ts: ${updates.length} entr${updates.length === 1 ? "y" : "ies"}, all well-formed. Every new text has its Chinese.`);
 }
 
 // ── the job's own checkout ────────────────────────────────────────────────────
