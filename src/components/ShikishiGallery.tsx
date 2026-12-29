@@ -71,28 +71,35 @@ export function ShikishiGallery({
   title,
   shown,
   onImages,
+  fitBox,
 }: {
   /** Printed over an enlarged photo: the artist and the table. */
   title: string;
   shown: ShikishiShown;
   onImages: OpenPhotos;
+  /**
+   * Count the columns from the width of the box the gallery sits in, not from the window's.
+   * For the panel under the map, which is half a column wide on a large screen.
+   */
+  fitBox?: boolean;
 }) {
   const images = shown.photos.map((p) => ({ id: p.id, caption: photoLine(p) }));
+  const list = shown.photos.length > 0 && (
+    <ul className={`grid grid-cols-2 items-start gap-2 ${fitBox ? "@xl:grid-cols-3 @4xl:grid-cols-4" : "sm:grid-cols-3 lg:grid-cols-4"}`}>
+      {shown.photos.map((p, i) => (
+        <Photo key={p.id} p={p} fitBox={fitBox} onOpen={() => onImages(title, images, i)} />
+      ))}
+    </ul>
+  );
   return (
     <>
-      {shown.photos.length > 0 && (
-        <ul className="grid grid-cols-2 items-start gap-2 sm:grid-cols-3 lg:grid-cols-4">
-          {shown.photos.map((p, i) => (
-            <Photo key={p.id} p={p} onOpen={() => onImages(title, images, i)} />
-          ))}
-        </ul>
-      )}
+      {fitBox && list ? <div className="@container">{list}</div> : list}
       {shown.note && <p className={`text-xs leading-snug text-zinc-600 dark:text-zinc-300 ${shown.photos.length > 0 ? "mt-2" : ""}`}>{furi(shown.note)}</p>}
     </>
   );
 }
 
-function Photo({ p, onOpen }: { p: ShikishiPhoto; onOpen: () => void }) {
+function Photo({ p, fitBox, onOpen }: { p: ShikishiPhoto; fitBox?: boolean; onOpen: () => void }) {
   const t = useT();
   const ratio = p.ratio ?? 1;
   const wide = ratio > WIDE || (p.count ?? 1) > 1;
@@ -101,7 +108,7 @@ function Photo({ p, onOpen }: { p: ShikishiPhoto; onOpen: () => void }) {
     // A wide photo takes the whole row; from tablet width up its names sit beside it instead of under it.
     <li
       className={`min-w-0 overflow-hidden rounded-xl border border-zinc-200 bg-zinc-50 dark:border-white/10 dark:bg-white/5 ${
-        wide ? "col-span-full sm:flex sm:items-start" : ""
+        wide ? `col-span-full ${fitBox ? "@xl:flex @xl:items-start" : "sm:flex sm:items-start"}` : ""
       }`}
     >
       <button
@@ -109,7 +116,7 @@ function Photo({ p, onOpen }: { p: ShikishiPhoto; onOpen: () => void }) {
         onClick={onOpen}
         // A wide photo keeps its shape. The others share a square, so the names line up across a row.
         style={{ aspectRatio: wide ? String(Math.min(ratio, 1.8)) : "1" }}
-        className={`block w-full cursor-zoom-in bg-zinc-100 dark:bg-zinc-800 ${wide ? "sm:w-3/5 sm:shrink-0" : ""}`}
+        className={`block w-full cursor-zoom-in bg-zinc-100 dark:bg-zinc-800 ${wide ? (fitBox ? "@xl:w-3/5 @xl:shrink-0" : "sm:w-3/5 sm:shrink-0") : ""}`}
         aria-label={t.detail.openImage(line)}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -122,7 +129,7 @@ function Photo({ p, onOpen }: { p: ShikishiPhoto; onOpen: () => void }) {
           className={`size-full ${wide || ratio >= TALL ? "object-contain" : "object-cover"} ${p.away ? "opacity-60 grayscale" : ""}`}
         />
       </button>
-      <div className={`space-y-1.5 px-2 pt-1.5 pb-2 ${wide ? "sm:min-w-0 sm:flex-1 sm:px-3 sm:pt-2.5" : ""}`}>
+      <div className={`space-y-1.5 px-2 pt-1.5 pb-2 ${wide ? (fitBox ? "@xl:min-w-0 @xl:flex-1 @xl:px-3 @xl:pt-2.5" : "sm:min-w-0 sm:flex-1 sm:px-3 sm:pt-2.5") : ""}`}>
         <p className={`text-[11px] leading-snug font-semibold ${p.away ? "text-rose-600 dark:text-rose-300" : "text-zinc-500 dark:text-zinc-400"}`}>{furi(p.caption)}</p>
         {byWork(p.who).map((g) => (
           <div key={g.from}>

@@ -70,6 +70,7 @@ export function CircleInfo({
   onImages,
   bleed,
   roomy,
+  shikishiPhotos,
 }: {
   c: Circle;
   planState: PlanState;
@@ -78,6 +79,8 @@ export function CircleInfo({
   bleed: string;
   /** Larger pictures, and two columns of text once the nearest @container is wide enough. */
   roomy?: boolean;
+  /** The 色紙 the circle has shown, printed right above the rules for getting one. */
+  shikishiPhotos?: React.ReactNode;
 }) {
   const t = useT();
   const active = onDay2(c);
@@ -130,6 +133,7 @@ export function CircleInfo({
         )}
 
         <div className="grid min-w-0 gap-4">
+          {shikishiPhotos}
           {c.shikishi && <ShikishiBox s={c.shikishi} />}
 
           {c.alerts.length > 0 && (

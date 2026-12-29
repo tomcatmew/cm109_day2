@@ -3,18 +3,21 @@
 import { ExternalLink, MapPin, X } from "lucide-react";
 import { memo } from "react";
 import { useT } from "@/i18n";
+import { useData } from "@/i18n/data";
 import { describeSpot } from "@/lib/halls";
 import { plan, type PlanState } from "@/lib/store";
 import type { Circle, Recommendation } from "@/lib/types";
 import { onDay2, xProfile } from "@/lib/util";
 import { CircleInfo, CircleLead } from "./CircleDetail";
 import { NewsList } from "./News";
+import { ShikishiGallery, type OpenPhotos } from "./ShikishiGallery";
 import { BoothBadge, DoneButton, Ext, StarButton } from "./bits";
 import { furi } from "@/lib/furigana";
 
 /**
  * Everything known about the table picked on the map, shown right under it:
- * pictures, price list, 色紙 rules and cautions for my circles; the short reason for a suggestion.
+ * pictures, price list, 色紙 photos and rules, and cautions for my circles; the short reason for a
+ * suggestion, and its 色紙 photos.
  */
 export const BoothPanel = memo(function BoothPanel({
   circle,
@@ -22,17 +25,29 @@ export const BoothPanel = memo(function BoothPanel({
   planState,
   onClose,
   onImages,
+  onPhotos,
 }: {
   circle?: Circle;
   rec?: Recommendation;
   planState: PlanState;
   onClose: () => void;
   onImages: (c: Circle, index: number) => void;
+  /** Opens the 色紙 photos enlarged. */
+  onPhotos: OpenPhotos;
 }) {
   const t = useT();
+  const data = useData();
   const who = circle ?? rec;
   const booth = circle?.booth ?? rec?.booth;
   if (!who || !booth) return null;
+  /** The 色紙 this table has shown, when the photo file has an entry for it. */
+  const shown = data.shikishiShown[who.id];
+  const photos = shown && (
+    <section>
+      <h3 className="mb-1.5 text-sm font-bold">{t.shikishi.photosHeading}</h3>
+      <ShikishiGallery title={`${who.artist} — ${who.boothLabel}`} shown={shown} onImages={onPhotos} fitBox />
+    </section>
+  );
   const active = circle ? onDay2(circle) : true;
   const added = rec ? !!planState.added[rec.id] : false;
 
@@ -89,7 +104,7 @@ export const BoothPanel = memo(function BoothPanel({
         {circle && (
           <>
             <CircleLead c={circle} />
-            <CircleInfo c={circle} planState={planState} onImages={onImages} bleed="-mx-3 px-3 sm:-mx-4 sm:px-4" roomy />
+            <CircleInfo c={circle} planState={planState} onImages={onImages} bleed="-mx-3 px-3 sm:-mx-4 sm:px-4" roomy shikishiPhotos={photos} />
           </>
         )}
 
@@ -107,6 +122,7 @@ export const BoothPanel = memo(function BoothPanel({
                 {furi(rec.shikishi)}
               </p>
             )}
+            {photos}
             <div className="flex flex-wrap items-center gap-2">
               <button type="button" className={added ? "btn-ghost !py-1.5" : "btn-primary !py-1.5"} onClick={() => plan.toggleAdded(rec.id)}>
                 {added ? t.booth.remove : t.booth.keep}

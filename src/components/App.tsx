@@ -94,7 +94,7 @@ export function App() {
     setLightbox({ title: `${c.artist} — ${c.boothLabel}`, images: c.images, index });
   }, []);
 
-  /** Photos that do not belong to a circle's own picture strip: the 色紙 tab's. */
+  /** Photos that do not belong to a circle's own picture strip: the 色紙 photos, on their tab and under the map. */
   const openPhotos = useCallback((title: string, images: LightboxState["images"], index: number) => {
     setLightbox({ title, images, index });
   }, []);
@@ -157,6 +157,7 @@ export function App() {
             onSelect={setMapSel}
             planState={planState}
             onImages={openImages}
+            onPhotos={openPhotos}
           />
         )}
         {view === "similar" && <RecsView planState={planState} onMap={showOnMap} />}

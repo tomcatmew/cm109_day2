@@ -15,6 +15,7 @@ import type { Circle, HallId } from "@/lib/types";
 import { HALL_NAME, HALL_ORDER } from "@/lib/types";
 import { boothKey, shikishiAtTable } from "@/lib/util";
 import { BoothPanel } from "./BoothPanel";
+import type { OpenPhotos } from "./ShikishiGallery";
 import { HallMap, layoutHalls, type Marker } from "./HallMap";
 import { BOOKMARK_TEXT, HALL_TONE } from "./bits";
 
@@ -49,6 +50,7 @@ export function MapView({
   onSelect,
   planState,
   onImages,
+  onPhotos,
 }: {
   tab: MapTab;
   setTab: (t: MapTab) => void;
@@ -58,6 +60,7 @@ export function MapView({
   onSelect: (id: string | null) => void;
   planState: PlanState;
   onImages: (c: Circle, index: number) => void;
+  onPhotos: OpenPhotos;
 }) {
   const t = useT();
   const data = useData();
@@ -409,7 +412,7 @@ export function MapView({
           <div ref={panel}>
             {selMarker && (selCircle || selRec) && (
               <div className="mt-3">
-                <BoothPanel key={selMarker.id} circle={selCircle} rec={selRec} planState={planState} onClose={close} onImages={onImages} />
+                <BoothPanel key={selMarker.id} circle={selCircle} rec={selRec} planState={planState} onClose={close} onImages={onImages} onPhotos={onPhotos} />
               </div>
             )}
           </div>
