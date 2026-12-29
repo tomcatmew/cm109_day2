@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Moon, Star, Sun } from "lucide-react";
+import { Bookmark, Check, Moon, Star, Sun } from "lucide-react";
 import { useT } from "@/i18n";
 import { setLang, useLang } from "@/lib/lang";
 import type { HallId, ItemKind } from "@/lib/types";
@@ -71,6 +71,34 @@ export function StarButton({ on, onClick, size = "md" }: { on: boolean; onClick:
       }`}
     >
       <Star className="size-4" fill={on ? "currentColor" : "none"} />
+    </button>
+  );
+}
+
+/** Colour of a 色紙 bookmark, here and on the map. No hall and no kind of marker uses it. */
+export const BOOKMARK_TEXT = "text-fuchsia-600 dark:text-fuchsia-400";
+
+/** Bookmarks a 色紙 to go for. The table it is handed out at gets a flag on the map. */
+export function BookmarkButton({ on, onClick, size = "md" }: { on: boolean; onClick: () => void; size?: "sm" | "md" }) {
+  const t = useT();
+  const box = size === "sm" ? "size-8" : "size-9";
+  return (
+    <button
+      type="button"
+      onClick={(e) => {
+        e.stopPropagation();
+        onClick();
+      }}
+      aria-pressed={on}
+      aria-label={on ? t.buttons.bookmarkOn : t.buttons.bookmarkOff}
+      title={on ? t.buttons.bookmarkOnTitle : t.buttons.bookmarkOff}
+      className={`grid ${box} shrink-0 place-items-center rounded-xl border transition active:scale-95 ${
+        on
+          ? "border-fuchsia-600 bg-fuchsia-600 text-white shadow-sm shadow-fuchsia-600/30"
+          : "border-zinc-200 bg-white text-zinc-400 hover:text-fuchsia-600 dark:border-white/10 dark:bg-white/5"
+      }`}
+    >
+      <Bookmark className="size-4" fill={on ? "currentColor" : "none"} />
     </button>
   );
 }

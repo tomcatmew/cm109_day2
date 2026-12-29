@@ -27,9 +27,9 @@ export const en = {
   footer: {
     disclaimer:
       "A personal planner, not an official Comic Market page. Booths, prices and 色紙 rules were read from each artist's own X posts on 28–29 Dec 2026 and can change — the linked post is always the authority. お品書き images are loaded from X and belong to their artists.",
-    saved: "Stars, check marks and memos are saved in this browser only.",
+    saved: "Stars, check marks, 色紙 bookmarks and memos are saved in this browser only.",
     reset: "Reset my checklist",
-    resetConfirm: "Clear all stars, check marks, memos and added suggestions on this device?",
+    resetConfirm: "Clear all stars, check marks, 色紙 bookmarks, memos and added suggestions on this device?",
   },
   common: {
     details: "Details",
@@ -53,6 +53,9 @@ export const en = {
     doneOn: "Mark as not done",
     doneOff: "Mark as done",
     doneOnTitle: "Done",
+    bookmarkOn: "Remove 色紙 bookmark",
+    bookmarkOff: "Bookmark this 色紙 booth",
+    bookmarkOnTitle: "色紙 booth bookmarked",
   },
   /** Printed the way the artists' own menus label things. */
   kind: {
@@ -145,6 +148,9 @@ export const en = {
       "These 色紙 are handed out on another day of Comic Market 109, at the table named here. The artist's Day 2 table does not have them, so there is nothing to queue for on Day 2.",
     recHeading: "Also mentioning 色紙 — suggested circles",
     recIntro: "These nearby 超かぐや姫！ circles bring 色紙 too. None has posted full rules, so ask at the table. The 色紙 they have shown are pictured.",
+    /** Next to a bookmark icon, under the intro. */
+    bookmarkHelp: (n: number) =>
+      `Tap the bookmark on a 色紙 you mean to go for, and its table gets a flag on the map${n > 0 ? ` (${n} bookmarked).` : "."}`,
     /** Over one artist's 色紙 photos. */
     photosHeading: "The 色紙 shown so far",
     photosLegend:
@@ -198,6 +204,7 @@ export const en = {
     suggested: "Suggested",
     done: "Done",
     uncertain: "Uncertain",
+    bookmark: "色紙 bookmarked",
     helpEast: "東3 · 東2 · 東1 stand side by side in this order, with the outer shutter wall at the top and the Galleria (entrances) at the bottom. ",
     helpWest: "西2 wraps around the Atrium (lower left on this drawing). The 「き」 island is not used on Day 2. Each box is one table (a and b share it). ",
     helpHall: "Outer shutter wall at the top, Galleria side at the bottom. Each box is one table (a and b share it). ",

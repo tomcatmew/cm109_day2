@@ -17,6 +17,8 @@ export interface Marker {
   index: number;
   /** The booth posted something that has not been read in this browser yet. */
   fresh: boolean;
+  /** Its 色紙 is bookmarked on the 色紙 tab: the badge gets a ring and a ribbon. */
+  bookmark: boolean;
 }
 
 /** Part of each hall worth drawing: [x0, y0, x1, y1] in hall units. */
@@ -180,13 +182,17 @@ function placeLabels(badges: BadgePos[], named: Set<string>, placed: Placed[], r
   for (const b of badges) {
     if (!named.has(b.marker.id)) continue;
     const w = textWidth(b.marker.name, size);
-    const gap = r * 1.25;
+    // A bookmarked badge is wider by its ring, and its ribbon stands above it.
+    const ring = b.marker.bookmark ? r * (RING_OUTER - 1) : 0;
+    const gap = r * 1.25 + ring;
+    const edge = r + ring;
+    const top = b.marker.bookmark ? r * RIBBON_TOP : edge;
     const half = size * 0.6;
     const cands: { pos: LabelPos; rect: Rect }[] = [
       { pos: { x: b.x + gap, y: b.y, anchor: "start" }, rect: [b.x + gap, b.y - half, b.x + gap + w, b.y + half] },
       { pos: { x: b.x - gap, y: b.y, anchor: "end" }, rect: [b.x - gap - w, b.y - half, b.x - gap, b.y + half] },
-      { pos: { x: b.x, y: b.y - r - size * 0.75, anchor: "middle" }, rect: [b.x - w / 2, b.y - r - size * 1.35, b.x + w / 2, b.y - r - size * 0.15] },
-      { pos: { x: b.x, y: b.y + r + size * 0.75, anchor: "middle" }, rect: [b.x - w / 2, b.y + r + size * 0.15, b.x + w / 2, b.y + r + size * 1.35] },
+      { pos: { x: b.x, y: b.y - top - size * 0.75, anchor: "middle" }, rect: [b.x - w / 2, b.y - top - size * 1.35, b.x + w / 2, b.y - top - size * 0.15] },
+      { pos: { x: b.x, y: b.y + edge + size * 0.75, anchor: "middle" }, rect: [b.x - w / 2, b.y + edge + size * 0.15, b.x + w / 2, b.y + edge + size * 1.35] },
     ];
     const bd = bounds.get(b.marker.booth.hall);
     const inside = (c: Rect) => !bd || (c[0] >= bd[0] && c[2] <= bd[2] && c[1] >= bd[1] && c[3] <= bd[3]);
@@ -328,6 +334,21 @@ const KIND_FILL: Record<Marker["kind"], string> = {
 };
 const DONE_FILL = "#10b981";
 
+/** A bookmarked 色紙: a ring round the badge, from the edge of its white outline to this many radii out. */
+const RING_INNER = 1.08;
+const RING_OUTER = 1.32;
+/** The ribbon on the upper left of a bookmarked badge: its size, its centre and its top edge, in badge radii. */
+const RIBBON_W = 0.78;
+const RIBBON_H = 1.02;
+const RIBBON_X = -0.84;
+const RIBBON_Y = -0.9;
+const RIBBON_TOP = -RIBBON_Y + RIBBON_H / 2;
+
+/** A bookmark ribbon, w wide and h tall, centred on (x, y), with the notch cut into its foot. */
+function ribbonPath(x: number, y: number, w: number, h: number): string {
+  return `M${r1(x - w / 2)} ${r1(y - h / 2)}h${r1(w)}v${r1(h)}l${r1(-w / 2)} ${r1(-h * 0.32)}l${r1(-w / 2)} ${r1(h * 0.32)}z`;
+}
+
 export function HallMap({
   halls,
   markers,
@@ -429,7 +450,7 @@ export function HallMap({
               key={m.id}
               role="button"
               tabIndex={0}
-              aria-label={`${m.index}. ${m.boothLabel} ${m.name}`}
+              aria-label={`${m.index}. ${m.boothLabel} ${m.name}${m.bookmark ? ` · ${t.map.bookmark}` : ""}`}
               className="cursor-pointer outline-none"
               onClick={(e) => {
                 e.stopPropagation();
@@ -444,11 +465,30 @@ export function HallMap({
             >
               {b.moved && <line x1={b.cx + b.cw / 2} y1={b.cy + b.ch / 2} x2={b.x} y2={b.y} stroke={fill} strokeWidth={r * 0.18} />}
               {sel && <circle cx={b.x} cy={b.y} r={r * 1.9} fill={fill} fillOpacity={0.25} className="animate-pulse" />}
+              {m.bookmark && (
+                <circle
+                  cx={b.x}
+                  cy={b.y}
+                  r={(r * (RING_INNER + RING_OUTER)) / 2}
+                  fill="none"
+                  strokeWidth={r * (RING_OUTER - RING_INNER)}
+                  className="stroke-fuchsia-600 dark:stroke-fuchsia-400"
+                />
+              )}
               <circle cx={b.x} cy={b.y} r={r} fill={fill} stroke="#fff" strokeWidth={sel ? r * 0.3 : r * 0.16} />
               <text x={b.x} y={b.y + r * 0.38} fontSize={r * 1.05} fontWeight={800} textAnchor="middle" fill="#fff" className="pointer-events-none">
                 {m.done ? "✓" : m.index}
               </text>
               {m.fresh && <circle cx={b.x + r * 0.74} cy={b.y - r * 0.74} r={r * 0.38} fill="#e11d48" stroke="#fff" strokeWidth={r * 0.12} className="pointer-events-none" />}
+              {m.bookmark && (
+                <path
+                  d={ribbonPath(b.x + r * RIBBON_X, b.y + r * RIBBON_Y, r * RIBBON_W, r * RIBBON_H)}
+                  stroke="#fff"
+                  strokeWidth={r * 0.12}
+                  strokeLinejoin="round"
+                  className="pointer-events-none fill-fuchsia-600 dark:fill-fuchsia-500"
+                />
+              )}
               {label && (
                 <text
                   x={label.x}

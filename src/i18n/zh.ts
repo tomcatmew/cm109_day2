@@ -28,9 +28,9 @@ export const zh: Messages = {
   footer: {
     disclaimer:
       "这是个人用的行程页，不是 Comic Market 的官方页面。摊位、价格和色纸规则读取自各位作者本人在 2026年12月28–29日发的 X 帖子，随时可能变动——请以所附的原帖为准。品书（お品書き）图片直接从 X 加载，版权归各位作者所有。",
-    saved: "标星、打勾和备忘只保存在这个浏览器里。",
+    saved: "标星、打勾、色纸收藏和备忘只保存在这个浏览器里。",
     reset: "清空我的清单",
-    resetConfirm: "要清除这台设备上所有的标星、打勾、备忘和已添加的推荐吗？",
+    resetConfirm: "要清除这台设备上所有的标星、打勾、色纸收藏、备忘和已添加的推荐吗？",
   },
   common: {
     details: "详情",
@@ -53,6 +53,9 @@ export const zh: Messages = {
     doneOn: "标为未完成",
     doneOff: "标为已完成",
     doneOnTitle: "已完成",
+    bookmarkOn: "取消色纸收藏",
+    bookmarkOff: "收藏这个色纸摊位",
+    bookmarkOnTitle: "已收藏这个色纸摊位",
   },
   kind: {
     new: "新刊",
@@ -142,6 +145,7 @@ export const zh: Messages = {
     otherDayIntro: "这些色纸在 Comic Market 109 的其他日期、在这里写的摊位上发放。作者第2天的摊位上没有，所以第2天不用为它排队。",
     recHeading: "其他提到色纸的社团（推荐）",
     recIntro: "这些就在附近的 超かぐや姫！ 社团也会带色纸，但都没有完整说明规则，请到摊位上询问。已经晒出的色纸附了图。",
+    bookmarkHelp: (n) => `点书签按钮收藏想去拿的色纸，它的摊位会在地图上标出来${n > 0 ? `（已收藏 ${n} 个）。` : "。"}`,
     photosHeading: "目前晒出的色纸",
     photosLegend: "每张照片下面写着画的是谁、出自哪部作品。标记说明这个名字是谁说的。",
     namedBy: {
@@ -189,6 +193,7 @@ export const zh: Messages = {
     suggested: "推荐",
     done: "已完成",
     uncertain: "不确定",
+    bookmark: "已收藏的色纸",
     helpEast: "東3 · 東2 · 東1 按这个顺序并排，上方是外周卷帘门一侧的墙，下方是 Galleria（入口）一侧。",
     helpWest: "西2 围着 Atrium（图上的左下方）。「き」岛第2天不使用。每个格子是一张桌子（a 和 b 共用）。",
     helpHall: "上方是外周卷帘门一侧的墙，下方是 Galleria 一侧。每个格子是一张桌子（a 和 b 共用）。",

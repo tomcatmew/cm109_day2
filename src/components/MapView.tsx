@@ -1,6 +1,6 @@
 "use client";
 
-import { Maximize, Minus, Plus } from "lucide-react";
+import { Bookmark, Maximize, Minus, Plus } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { byId } from "@/data/circles";
 import { RECOMMENDATIONS } from "@/data/recommendations";
@@ -13,10 +13,10 @@ import { useIsUnread } from "@/lib/seen";
 import type { PlanState } from "@/lib/store";
 import type { Circle, HallId } from "@/lib/types";
 import { HALL_NAME, HALL_ORDER } from "@/lib/types";
-import { boothKey } from "@/lib/util";
+import { boothKey, shikishiAtTable } from "@/lib/util";
 import { BoothPanel } from "./BoothPanel";
 import { HallMap, layoutHalls, type Marker } from "./HallMap";
-import { HALL_TONE } from "./bits";
+import { BOOKMARK_TEXT, HALL_TONE } from "./bits";
 
 export type MapTab = "east" | HallId;
 /** "fit" = whole hall visible; "focus" = close enough to read table numbers. */
@@ -88,10 +88,14 @@ export function MapView({
         done: !!planState.done[c.id],
         star: !!planState.star[c.id],
         fresh: fresh(c.id),
+        // Only a 色紙 handed out at this table: a bookmark left on one that has since moved online says nothing here.
+        bookmark: shikishiAtTable(c) && !!planState.bookmark[c.id],
       });
     }
     for (const r of data.recs) {
-      if (!allRecs && !planState.added[r.id] && r.id !== selected) continue;
+      // A suggestion whose 色紙 is bookmarked is on the map too, or there would be nothing to flag.
+      const bookmark = !!r.shikishi && !!planState.bookmark[r.id];
+      if (!allRecs && !planState.added[r.id] && !bookmark && r.id !== selected) continue;
       list.push({
         id: r.id,
         booth: r.booth,
@@ -101,6 +105,7 @@ export function MapView({
         done: !!planState.done[r.id],
         star: !!planState.star[r.id],
         fresh: fresh(r.id),
+        bookmark,
       });
     }
     list.sort((a, b) => boothKey(a.booth).localeCompare(boothKey(b.booth), "ja"));
@@ -389,6 +394,10 @@ export function MapView({
               <Legend color="#0ea5e9" label={t.map.suggested} />
               <Legend color="#10b981" label={t.map.done} />
               <Legend color="#a1a1aa" label={t.map.uncertain} dashed />
+              <span className="inline-flex items-center gap-1">
+                <Bookmark className={`size-3.5 ${BOOKMARK_TEXT}`} fill="currentColor" aria-hidden />
+                {t.map.bookmark}
+              </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="size-2.5 rounded-full bg-rose-600" />
                 {t.news.legend}
@@ -445,6 +454,7 @@ export function MapView({
                           <span className="w-[5.5rem] shrink-0 font-semibold tabular-nums">{m.boothLabel.replace(/^東\d |^西\d /, "").replace(/\s*[(（][^)）]*[)）]$/, "")}</span>
                           <span className={`min-w-0 flex-1 truncate ${m.done ? "text-zinc-400 line-through" : ""}`}>{m.name}</span>
                           {m.fresh && <span className="size-2 shrink-0 rounded-full bg-rose-600" aria-label={t.news.legend} />}
+                          {m.bookmark && <Bookmark className={`size-4 shrink-0 ${BOOKMARK_TEXT}`} fill="currentColor" role="img" aria-label={t.map.bookmark} />}
                           {m.star && <span className="text-amber-500">★</span>}
                         </button>
                       </li>
