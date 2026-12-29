@@ -45,6 +45,23 @@ The circle, route, suggestion and event data are written once, in English. `src/
 - The **My table** guide follows what the Comic Market Committee had published by 29 Dec 2026: コミケットアピール109 and its venue sheets, the サークル受付 page, the 東7 layout sheet, and the committee's guide for first-time circles, all linked at the bottom of that tab. Lines marked "My advice", the arrival times and which half of the table is "a" are my own estimates. The papers mailed with the pass and the staff on the day are the authority.
 - This is a fan-made personal page with no connection to the Comic Market Committee or to any circle listed.
 
+## Updates from X
+
+A scheduled job reads the public X posts of every circle and suggestion on the page every 30 minutes and puts what changed on the page.
+
+- **On the page.** The Circles tab opens with "New from the circles' X": one row per piece of news, newest first, each linked to its post. A booth with news carries an "Updated" mark with the time on its card, its route stop, its suggestion card and the map. The mark stays coloured until you open that circle (remembered per browser), and the other tabs show a one-line banner while anything is unread. Items reported sold out or running low are tagged in the price lists.
+- **What counts as news.** A post that changes what to buy, when or where: sold out, running low, a new or dropped item, a price, a limit, 色紙 rules, a lottery result, a table or a time. Thanks, small talk and reposted menus are left out.
+- **How it works.** `scripts/x-scan.mjs` lists each account's new posts through Yahoo!リアルタイム検索, so it needs no X login and never calls X's API. Claude reads the list, adds entries to `src/data/updates.ts` in Chinese and English, corrects the card in `src/data/circles.ts` or `src/data/recommendations.ts` when a fact changed, and pushes to `main`, which redeploys the site. `src/data/scan.json` records when the accounts were last read, and the page says so when that is more than 80 minutes ago. `scripts/x-scan.state.json` remembers the last post seen per account.
+- **Limits.** The summaries are written by an AI and nobody checks them before they go live, so the linked post is the authority. Yahoo's index trails X by a few minutes and does not carry reposts. Pictures are opened only when a post's text points at them. The job is a scheduled task of the Claude desktop app: it runs only while that app is open and the computer is awake and online.
+
+```bash
+node scripts/x-scan.mjs setup   # create the job's own checkout in .x-scan-job/
+npm run scan -- --dry           # list new posts without moving the bookmarks
+npm run scan:check              # check that src/data/updates.ts is well-formed
+```
+
+The job works in `.x-scan-job/`, a git worktree that it resets to `origin/main` at the start of every run, so it never touches work in progress in this folder. Because it pushes to `main` every 30 minutes, pull before you push: `git pull --rebase --autostash`.
+
 ## Run it locally
 
 ```bash

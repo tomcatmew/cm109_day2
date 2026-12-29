@@ -36,9 +36,15 @@ export const CIRCLES: Circle[] = [
     alerts: [
       "Set and tapestry are sold only while stocks last. FANBOX supporters could reserve the set in advance, so the open stock may go quickly.",
     ],
-    notes: ["No 色紙 announced."],
+    notes: [
+      "No 色紙 announced.",
+      "The tarot deck is, for now, only sold inside the 新刊セット (the artist's reply on Dec 28).",
+    ],
     images: [{ id: "HZ-TA3ZawAAES2L", caption: "お品書き", ratio: 0.71 }],
-    sources: [{ label: "お品書き (your link)", url: post("HiyokoNeko0726", "2134587617882919239") }],
+    sources: [
+      { label: "お品書き (your link)", url: post("HiyokoNeko0726", "2134587617882919239") },
+      { label: "Tarot only in the set", url: post("HiyokoNeko0726", "2137518989274488858") },
+    ],
   },
   {
     id: "tibasa",
@@ -235,9 +241,14 @@ export const CIRCLES: Circle[] = [
       },
     ],
     alerts: ["The first 100 buyers of the new book get the 3-postcard set free — an early stop pays off."],
-    notes: [],
+    notes: [
+      "Mail order will probably follow later (“おそらく後日通販も行う予定です”); nothing was set up yet on Dec 29.",
+    ],
     images: [{ id: "Han2mLzasAIScAd", caption: "お品書き", ratio: 0.76 }],
-    sources: [{ label: "お品書き (your link)", url: post("shogo_matsuo", "2137510644626952678") }],
+    sources: [
+      { label: "お品書き (your link)", url: post("shogo_matsuo", "2137510644626952678") },
+      { label: "Mail order reply", url: post("shogo_matsuo", "2137669900793741420") },
+    ],
   },
   {
     id: "hiro",
@@ -420,11 +431,18 @@ export const CIRCLES: Circle[] = [
       },
       { kind: "new", name: "『かくして月は恋を知る ～竹取恋絵巻～』のみ", price: "¥1,000", detail: "B5 / 66P" },
     ],
-    alerts: ["The set with the OMAKE copy book is limited in number."],
-    notes: [],
+    alerts: [
+      "The set with the OMAKE copy book is limited in number.",
+      "At most 5 copies (or 5 sets) per person.",
+    ],
+    notes: [
+      "Autographs: only on the authors' commercially published 単行本, one per person, and not while there is a line. They call you on X when it is ready, so follow the account.",
+      "No 色紙 or sketchbook requests, and please no food gifts: the table is small.",
+    ],
     images: [{ id: "Hai0PkmaQAA1jxO", caption: "お品書き", ratio: 0.71 }],
     sources: [
       { label: "お品書き (your link)", url: post("aoiyukiko", "2137157391900967017") },
+      { label: "Rules for Dec 30", url: post("aoiyukiko", "2137763207632794032") },
       { label: "みかん氏's post", url: post("mikanuji", "2137157949344899463") },
     ],
   },
@@ -773,12 +791,17 @@ export const CIRCLES: Circle[] = [
       { kind: "free", name: "購入感謝特典 メッセージ入りポストカード", limit: "First-come" },
     ],
     alerts: ["The thank-you message postcard is first-come."],
-    notes: [],
+    notes: [
+      "Printing fault found on Dec 29: in 『1×1= vol.3』 one two-page spread of illustrations is in the wrong order.",
+    ],
     images: [
       { id: "HamKqRNacAAUvtp", caption: "お品書き 1", ratio: 0.83 },
       { id: "HamKqRTbsAAp71q", caption: "お品書き 2", ratio: 0.24 },
     ],
-    sources: [{ label: "お品書き (your link)", url: post("mele_ck", "2137391960906408402") }],
+    sources: [
+      { label: "お品書き (your link)", url: post("mele_ck", "2137391960906408402") },
+      { label: "Printing fault", url: post("mele_ck", "2137712404226338970") },
+    ],
   },
   {
     id: "ree",
@@ -820,7 +843,10 @@ export const CIRCLES: Circle[] = [
       ],
     },
     alerts: ["Wall circle on the far left wall of 東3 — expect a line."],
-    notes: ["The books are also consigned to Melonbooks mail order."],
+    notes: [
+      "The books are also consigned to Melonbooks mail order.",
+      "The artist may hold back a little of the venue stock of the 超かぐや姫！ book for mail order (“会場分少し分けて通販に回すかも”).",
+    ],
     images: [
       { id: "Han_9ihagAA03ZZ", caption: "お品書き 1 (色紙 rule)", ratio: 0.75 },
       { id: "Han__2PaAAAnwKC", caption: "お品書き 2 (既刊)", ratio: 0.75 },
@@ -829,6 +855,7 @@ export const CIRCLES: Circle[] = [
     sources: [
       { label: "新刊 post (your link)", url: post("ree_kkr", "2135742827015582193") },
       { label: "お品書き", url: post("ree_kkr", "2137521751970271583") },
+      { label: "Venue stock note", url: post("ree_kkr", "2137525549283369367") },
     ],
   },
   {
@@ -1010,7 +1037,12 @@ export const CIRCLES: Circle[] = [
       { kind: "goods", name: "アクリルスタンド", price: "¥2,000 (event menu)" },
       { kind: "goods", name: "チェキ風カード", price: "¥300 (event menu)" },
       { kind: "goods", name: "タペストリー", price: "¥5,000 (event menu)" },
-      { kind: "goods", name: "キャンバスボード", price: "¥3,000 (event menu)" },
+      {
+        kind: "goods",
+        name: "キャンバスボード",
+        price: "¥3,000 (event menu)",
+        detail: "Sold out quickly on BOOTH and restocked twice, about 10 each time. The batch added on Dec 29 ships from Jan 7.",
+      },
       {
         kind: "goods",
         name: "色紙 No. 1–8 (hand-drawn)",
@@ -1069,6 +1101,7 @@ export const CIRCLES: Circle[] = [
       { label: "“当日販売できないかも”", url: post("natsukiyou1", "2136080777825882490") },
       { label: "“当日も行かない可能性が濃厚”", url: post("natsukiyou1", "2137545892861473181") },
       { label: "Planned お品書き", url: post("natsukiyou1", "2133748065685348377") },
+      { label: "キャンバスボード restock", url: post("natsukiyou1", "2137784753910858087") },
     ],
   },
   {

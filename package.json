@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "scan": "node scripts/x-scan.mjs scan",
+    "scan:check": "node scripts/x-scan.mjs check"
   },
   "dependencies": {
     "lucide-react": "^1.94.0",

@@ -86,6 +86,9 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "新刊 post": "新刊帖",
 
   // ── ひよこねこ ───────────────────────────────────────────────────────────
+  "The tarot deck is, for now, only sold inside the 新刊セット (the artist's reply on Dec 28).":
+    "塔罗牌目前只随 新刊セット 贩售（作者 12 月 28 日的回复）。",
+  "Tarot only in the set": "塔罗牌只在套组里",
   "名探偵プリキュア！ (キュアアルカナ / アルカナ・シャドウ) illustrations. The headline item is a 32-piece set built around a full 22-card major-arcana tarot deck.":
     "名探偵プリキュア！（キュアアルカナ / アルカナ・シャドウ）的插画。主打是一套 32 件的套组，核心是完整的 22 张大阿尔卡那塔罗牌。",
   "Set and tapestry are sold only while stocks last. FANBOX supporters could reserve the set in advance, so the open stock may go quickly.":
@@ -151,6 +154,9 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "Please speak up": "请说话大声一点",
 
   // ── 松尾省吾 ─────────────────────────────────────────────────────────────
+  "Mail order will probably follow later (“おそらく後日通販も行う予定です”); nothing was set up yet on Dec 29.":
+    "之后大概也会开通贩（“おそらく後日通販も行う予定です”）；12 月 29 日时还没有准备好。",
+  "Mail order reply": "关于通贩的回复",
   "Lead character designer of NieR Re[in]carnation, at Comiket for the first time in 7 years with a Chainsaw Man artbook.":
     "NieR Re[in]carnation 的主角色设计师，时隔 7 年再次参加 Comiket，带来 Chainsaw Man 画集。",
   "The first 100 copies of the new book come with the 3 postcards free.": "新刊的前 100 本免费附送那 3 张明信片。",
@@ -226,6 +232,12 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "Mail order": "通贩",
 
   // ── 雪子 ─────────────────────────────────────────────────────────────────
+  "At most 5 copies (or 5 sets) per person.": "每人限购 5 本（或 5 套）。",
+  "Autographs: only on the authors' commercially published 単行本, one per person, and not while there is a line. They call you on X when it is ready, so follow the account.":
+    "签名：仅限作者的商业单行本，每人 1 本，有人排队时不受理。签好后会在 X 上通知来取，所以请先关注账号。",
+  "No 色紙 or sketchbook requests, and please no food gifts: the table is small.":
+    "不接受色纸和速写本委托，也请不要送食品：摊位空间有限。",
+  "Rules for Dec 30": "30 日的注意事项",
   "いろかぐ (彩葉×かぐや) anthology made together with みかん氏 (@mikanuji), who shares the table.":
     "与 みかん氏（@mikanuji）合作的 いろかぐ（彩葉×かぐや）合同志，两人共用一个摊位。",
   "The set with the OMAKE copy book is limited in number.": "附 OMAKE 复印本的套组数量有限。",
@@ -341,6 +353,9 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "Novelty stickers": "赠品贴纸",
 
   // ── メレ ─────────────────────────────────────────────────────────────────
+  "Printing fault found on Dec 29: in 『1×1= vol.3』 one two-page spread of illustrations is in the wrong order.":
+    "12 月 29 日发现印刷问题：『1×1= vol.3』里有一个跨页的插图页序被调换了。",
+  "Printing fault": "印刷问题",
   "Third volume of the “pairs only” fan-art book series, covering 超かぐや姫！, さよならララ and more.":
     "“只画二人组”同人插画本系列的第 3 弹，收录 超かぐや姫！、さよならララ 等。",
   "『2人組縛り』FA本 第3弾。B5 / フルカラー / 32P。超かぐや姫！・さよならララ・きみが死ぬまで恋をしたい・GROTESQQQUE・GQuuuuuuX・エウレカセブン ほか。Guests: ZABI, 彩莉わらび":
@@ -348,6 +363,9 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "The thank-you message postcard is first-come.": "购买感谢特典的留言明信片先到先得。",
 
   // ── れぇ ─────────────────────────────────────────────────────────────────
+  "The artist may hold back a little of the venue stock of the 超かぐや姫！ book for mail order (“会場分少し分けて通販に回すかも”).":
+    "作者可能会把 超かぐや姫！本的会场份留出一点转去通贩（“会場分少し分けて通販に回すかも”）。",
+  "Venue stock note": "关于会场数量",
   "Wall circle with a 超かぐや姫！ illustration collection and a ぼっち・ざ・ろっく！ manga. 色紙 can be bought only by lottery winners.":
     "壁社，带来 超かぐや姫！ 插画集和 ぼっち・ざ・ろっく！ 漫画。色纸只有抽中的人才能购买。",
   "A5 / モノクロ。Other back issues in small numbers.": "A5 / モノクロ。其他既刊少量。",
@@ -424,6 +442,9 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "西2 is in the West building — pair this stop with 混沌の女神様 (あ02ab).": "西2 在西展示栋——这一站和 混沌の女神様（あ02ab）一起逛。",
 
   // ── 夏木洋 ───────────────────────────────────────────────────────────────
+  "Sold out quickly on BOOTH and restocked twice, about 10 each time. The batch added on Dec 29 ships from Jan 7.":
+    "在 BOOTH 上很快售罄，之后两次各补约 10 个。12 月 29 日补的这批 1 月 7 日以后发货。",
+  "キャンバスボード restock": "キャンバスボード 补货",
   "Probably no table on the day. On Dec 18 the artist wrote that the committee had taken the circle for a company (the circle name is also a corporation's name) and that on-site sales might not be possible. On Dec 28 the items “planned for C109” went on sale on BOOTH instead, and the artist said they will most likely not come on the day: BOOTH sales only.":
     "当天很可能没有摊位。12月18日作者写道，准备会把这个社团当成了企业（社团名同时也是一家法人的名字），可能无法在现场贩售。12月28日“原定在 C109 贩售”的东西改在 BOOTH 上开售，作者说当天很可能也不会去：只在 BOOTH 贩售。",
   "東1 ケ02ab (planned)": "東1 ケ02ab（原定）",

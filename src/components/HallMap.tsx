@@ -15,6 +15,8 @@ export interface Marker {
   star: boolean;
   /** Number printed on the badge and in the list under the map: the Route stop for my circles. */
   index: number;
+  /** The booth posted something that has not been read in this browser yet. */
+  fresh: boolean;
 }
 
 /** Part of each hall worth drawing: [x0, y0, x1, y1] in hall units. */
@@ -446,6 +448,7 @@ export function HallMap({
               <text x={b.x} y={b.y + r * 0.38} fontSize={r * 1.05} fontWeight={800} textAnchor="middle" fill="#fff" className="pointer-events-none">
                 {m.done ? "✓" : m.index}
               </text>
+              {m.fresh && <circle cx={b.x + r * 0.74} cy={b.y - r * 0.74} r={r * 0.38} fill="#e11d48" stroke="#fff" strokeWidth={r * 0.12} className="pointer-events-none" />}
               {label && (
                 <text
                   x={label.x}

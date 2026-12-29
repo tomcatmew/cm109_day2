@@ -7,6 +7,7 @@ import { describeSpot } from "@/lib/halls";
 import { plan, type PlanState } from "@/lib/store";
 import type { Circle, Shikishi } from "@/lib/types";
 import { SHIKISHI_TONE, onDay2, shikishiTitle, xImg } from "@/lib/util";
+import { NewsList, StockTag, stockName } from "./News";
 import { BoothBadge, DoneButton, Ext, KindTag, StarButton } from "./bits";
 
 export function ShikishiBox({ s }: { s: Shikishi }) {
@@ -43,11 +44,12 @@ export function ShikishiBox({ s }: { s: Shikishi }) {
   );
 }
 
-/** The user's own note, any "not on Day 2" warning, and the short description. */
+/** What the circle posted since the card was written, the user's own note, any "not on Day 2" warning, and the short description. */
 export function CircleLead({ c }: { c: Circle }) {
   const t = useT();
   return (
     <>
+      <NewsList id={c.id} />
       {c.myNote && (
         <p className="rounded-xl bg-amber-100 px-3 py-2 text-sm font-semibold text-amber-900 dark:bg-amber-400/15 dark:text-amber-200">{t.common.yourNote(c.myNote)}</p>
       )}
@@ -112,11 +114,14 @@ export function CircleInfo({
                     <KindTag kind={it.kind} />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm leading-snug font-semibold">{it.name}</p>
+                    <p className="text-sm leading-snug font-semibold">
+                      <span className={stockName(it.stock)}>{it.name}</span>
+                      {it.stock && <StockTag stock={it.stock} />}
+                    </p>
                     {it.detail && <p className="mt-0.5 text-xs leading-snug text-zinc-600 dark:text-zinc-300">{it.detail}</p>}
                     {it.limit && <p className="mt-0.5 text-xs font-semibold text-rose-600 dark:text-rose-300">{it.limit}</p>}
                   </div>
-                  {it.price && <span className="max-w-[45%] shrink-0 text-right text-sm font-bold tabular-nums">{it.price}</span>}
+                  {it.price && <span className={`max-w-[45%] shrink-0 text-right text-sm font-bold tabular-nums ${stockName(it.stock)}`}>{it.price}</span>}
                 </li>
               ))}
             </ul>

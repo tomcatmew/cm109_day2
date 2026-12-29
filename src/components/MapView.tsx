@@ -8,6 +8,8 @@ import { STOP_COUNT, STOP_NUMBER } from "@/data/route";
 import { useT } from "@/i18n";
 import { useData } from "@/i18n/data";
 import { EAST_ROW, findCell } from "@/lib/halls";
+import { useNews } from "@/lib/news";
+import { useIsUnread } from "@/lib/seen";
 import type { PlanState } from "@/lib/store";
 import type { Circle, HallId } from "@/lib/types";
 import { HALL_NAME, HALL_ORDER } from "@/lib/types";
@@ -59,6 +61,8 @@ export function MapView({
 }) {
   const t = useT();
   const data = useData();
+  const news = useNews();
+  const isUnread = useIsUnread();
   const [allRecs, setAllRecs] = useState(false);
   const [box, setBox] = useState({ w: 0, h: 0 });
   const scroller = useRef<HTMLDivElement>(null);
@@ -72,6 +76,7 @@ export function MapView({
    */
   const allMarkers = useMemo<Marker[]>(() => {
     const list: Omit<Marker, "index">[] = [];
+    const fresh = (id: string) => (news.byId.get(id) ?? []).some((n) => isUnread(n.key));
     for (const c of data.circles) {
       if (!c.booth || (c.status !== "day2" && c.status !== "online")) continue;
       list.push({
@@ -82,6 +87,7 @@ export function MapView({
         kind: c.status === "day2" ? "mine" : "uncertain",
         done: !!planState.done[c.id],
         star: !!planState.star[c.id],
+        fresh: fresh(c.id),
       });
     }
     for (const r of data.recs) {
@@ -94,12 +100,13 @@ export function MapView({
         kind: "rec",
         done: !!planState.done[r.id],
         star: !!planState.star[r.id],
+        fresh: fresh(r.id),
       });
     }
     list.sort((a, b) => boothKey(a.booth).localeCompare(boothKey(b.booth), "ja"));
     let extra = STOP_COUNT;
     return list.map((m) => ({ ...m, index: STOP_NUMBER.get(m.id) ?? ++extra })).sort((a, b) => a.index - b.index);
-  }, [data, planState, allRecs, selected]);
+  }, [data, planState, allRecs, selected, news, isUnread]);
 
   const markers = useMemo(() => allMarkers.filter((m) => halls.includes(m.booth.hall)), [allMarkers, halls]);
   const layout = useMemo(() => layoutHalls(halls), [halls]);
@@ -382,6 +389,10 @@ export function MapView({
               <Legend color="#0ea5e9" label={t.map.suggested} />
               <Legend color="#10b981" label={t.map.done} />
               <Legend color="#a1a1aa" label={t.map.uncertain} dashed />
+              <span className="inline-flex items-center gap-1.5">
+                <span className="size-2.5 rounded-full bg-rose-600" />
+                {t.news.legend}
+              </span>
             </div>
           </div>
 
@@ -433,6 +444,7 @@ export function MapView({
                           </span>
                           <span className="w-[5.5rem] shrink-0 font-semibold tabular-nums">{m.boothLabel.replace(/^東\d |^西\d /, "").replace(/\s*[(（][^)）]*[)）]$/, "")}</span>
                           <span className={`min-w-0 flex-1 truncate ${m.done ? "text-zinc-400 line-through" : ""}`}>{m.name}</span>
+                          {m.fresh && <span className="size-2 shrink-0 rounded-full bg-rose-600" aria-label={t.news.legend} />}
                           {m.star && <span className="text-amber-500">★</span>}
                         </button>
                       </li>

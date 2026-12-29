@@ -13,6 +13,7 @@ import { CirclesView } from "./CirclesView";
 import { ExhibitorView } from "./ExhibitorView";
 import { Lightbox, type LightboxState } from "./Lightbox";
 import { MapView, type MapTab, type MapZoom } from "./MapView";
+import { NewsBar } from "./News";
 import { RecsView } from "./RecsView";
 import { RouteView } from "./RouteView";
 import { ShikishiView } from "./ShikishiView";
@@ -67,6 +68,13 @@ export function App() {
   const go = useCallback((v: View) => {
     window.location.hash = v;
     window.scrollTo({ top: 0 });
+  }, []);
+
+  /** Go to the list of updates, which is near the top of the Circles tab. */
+  const showNews = useCallback(() => {
+    window.location.hash = "circles";
+    // The tab changes on the hash event, so the list is not on screen yet.
+    window.setTimeout(() => document.getElementById("news")?.scrollIntoView({ block: "start" }), 80);
   }, []);
 
   const showOnMap = useCallback(
@@ -128,6 +136,7 @@ export function App() {
       </header>
 
       <main className="flex-1 pb-24 md:pb-10">
+        {view !== "circles" && view !== "exhibit" && <NewsBar onShow={showNews} />}
         {view === "circles" && (
           <CirclesView planState={planState} onOpen={setOpenId} onMap={showOnMap} onImages={openImages} onShikishi={() => go("shikishi")} />
         )}

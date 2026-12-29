@@ -42,3 +42,7 @@ next-env.d.ts
 
 # local tooling
 /.claude/
+
+# X scan: scratch output, and the scheduled job's own checkout
+/.x-scan/
+/.x-scan-job/

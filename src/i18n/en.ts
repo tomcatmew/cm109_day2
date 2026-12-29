@@ -238,6 +238,43 @@ export const en = {
     means: "Means",
     readOn: "Sources (read on 29 Dec 2026)",
   },
+  /** What the circles posted on X after their cards were written (src/data/updates.ts). */
+  news: {
+    heading: "New from the circles' X",
+    /** What kind of news a post is. */
+    kind: {
+      soldout: "Sold out",
+      low: "Running low",
+      change: "Change",
+      result: "Lottery result",
+      info: "News",
+    },
+    /** On one line of a price list. */
+    stock: {
+      soldout: "Sold out",
+      low: "Few left",
+    },
+    /** On a card: when its newest update was posted. */
+    updated: (time: string) => `Updated ${time}`,
+    unread: (n: number) => `${n} new`,
+    newTag: "NEW",
+    empty: "Nothing new since the cards were written.",
+    checked: (time: string, accounts: number) => `${accounts} accounts read at ${time} · every 30 min`,
+    notRead: (n: number) => `${n} could not be read`,
+    stale: (time: string) => `The scan last ran at ${time} and may have stopped. Look at the circles' X yourself.`,
+    ago: (minutes: number) =>
+      minutes < 1 ? "just now" : minutes < 60 ? `${minutes} min ago` : minutes < 1440 ? `${Math.floor(minutes / 60)} h ago` : `${Math.floor(minutes / 1440)} d ago`,
+    markAll: "Mark all read",
+    showAll: (n: number) => `Show all ${n}`,
+    showFewer: "Show fewer",
+    more: (n: number) => `+${n} more`,
+    how: "An automatic scan reads each circle's public posts every 30 minutes, and Claude writes these summaries and corrects the cards. Nobody checks them first, so the linked post is the authority. Times are Japan time.",
+    filter: (n: number) => `Updated ${n}`,
+    bar: (n: number) => `${n} new update${n === 1 ? "" : "s"} from the circles`,
+    show: "Show",
+    suggestion: "Suggested",
+    legend: "Unread update",
+  },
 };
 
 export type Messages = typeof en;

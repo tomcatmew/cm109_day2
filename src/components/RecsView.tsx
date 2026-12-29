@@ -5,6 +5,7 @@ import { useT } from "@/i18n";
 import { useData } from "@/i18n/data";
 import { plan, type PlanState } from "@/lib/store";
 import { boothKey } from "@/lib/util";
+import { NewsMark, NewsNote } from "./News";
 import { BoothBadge, DoneButton, Ext } from "./bits";
 
 export function RecsView({ planState, onMap }: { planState: PlanState; onMap: (id: string) => void }) {
@@ -33,7 +34,10 @@ export function RecsView({ planState, onMap }: { planState: PlanState; onMap: (i
                   <article key={r.id} className={`card-surface flex flex-col p-3 ${added ? "ring-2 ring-sky-400/60" : ""} ${done ? "opacity-60" : ""}`}>
                     <div className="flex items-start gap-2">
                       <div className="min-w-0 flex-1">
-                        <BoothBadge hall={r.booth.hall} label={r.boothLabel} />
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <BoothBadge hall={r.booth.hall} label={r.boothLabel} />
+                          <NewsMark id={r.id} />
+                        </div>
                         <h3 className="mt-1.5 text-base leading-tight font-bold">{r.artist}</h3>
                         <p className="truncate text-xs text-zinc-500 dark:text-zinc-400">
                           {r.circle ? `${r.circle} · ` : ""}
@@ -44,6 +48,7 @@ export function RecsView({ planState, onMap }: { planState: PlanState; onMap: (i
                       </div>
                       {added && <DoneButton size="sm" on={done} onClick={() => plan.toggleDone(r.id)} />}
                     </div>
+                    <NewsNote id={r.id} max={2} onMore={() => onMap(r.id)} className="mt-2" />
                     <p className="mt-2 text-[13px] leading-snug">{r.what}</p>
                     <p className="mt-1.5 text-xs leading-snug text-zinc-600 dark:text-zinc-300">
                       <span className="font-semibold text-brand-600 dark:text-brand-300">{t.common.why}</span>

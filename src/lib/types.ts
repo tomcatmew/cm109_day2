@@ -31,6 +31,8 @@ export interface Item {
   detail?: string;
   /** Purchase limit or stock note stated by the artist. */
   limit?: string;
+  /** Set when the artist posts that it is gone ("soldout") or nearly gone ("low"). */
+  stock?: "soldout" | "low";
 }
 
 /** How a 色紙 reaches you. */
@@ -155,4 +157,25 @@ export interface Recommendation {
   why: string;
   shikishi?: string;
   source: Link;
+}
+
+/** What kind of news a post is. The first three change what can be bought. */
+export type UpdateKind =
+  | "soldout" // something is sold out, or a hand-out has ended
+  | "low" // something is running low
+  | "change" // what is sold changed: an item, a price, a limit, the 色紙 rules, the table, a time
+  | "result" // a lottery result is out
+  | "info"; // other news worth knowing before you queue
+
+/** One piece of news a circle posted on X after its card was written. */
+export interface Update {
+  /** Circle id from circles.ts, or suggestion id from recommendations.ts. */
+  id: string;
+  /** When the artist posted it: ISO time with the +09:00 offset. */
+  at: string;
+  kind: UpdateKind;
+  /** What the post says, in one or two sentences, in each language of the page. */
+  text: { zh: string; en: string };
+  /** The post it comes from. */
+  url: string;
 }

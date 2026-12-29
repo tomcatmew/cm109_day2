@@ -5,11 +5,13 @@ import { useMemo, useState } from "react";
 import { EVENT, clockMs } from "@/data/event";
 import { useT, type Messages } from "@/i18n";
 import { useData, type SiteData } from "@/i18n/data";
+import { useNews } from "@/lib/news";
 import { plan, type PlanState } from "@/lib/store";
 import type { Circle, HallId } from "@/lib/types";
 import { HALL_NAME, HALL_ORDER } from "@/lib/types";
 import { useNow } from "@/lib/useMounted";
 import { SHIKISHI_TONE, boothKey, onDay2, shikishiTitle, xImg } from "@/lib/util";
+import { NewsFeed, NewsMark, NewsNote, StockTag, stockName } from "./News";
 import { BoothBadge, DoneButton, Ext, HALL_TONE, KindTag, StarButton } from "./bits";
 
 const TAGS = ["超かぐや姫！", "プリキュア", "上伊那ぼたん", "アニメーター", "イラスト本", "グッズ"];
@@ -60,8 +62,10 @@ export function CirclesView({
   const [onlyShikishi, setOnlyShikishi] = useState(false);
   const [onlyStar, setOnlyStar] = useState(false);
   const [hideDone, setHideDone] = useState(false);
+  const [onlyNews, setOnlyNews] = useState(false);
   const [q, setQ] = useState("");
   const now = useNow();
+  const news = useNews();
 
   const list = useMemo(() => {
     const needle = q.trim().toLowerCase();
@@ -72,13 +76,15 @@ export function CirclesView({
         if (onlyShikishi && !c.shikishi) return false;
         if (onlyStar && !planState.star[c.id]) return false;
         if (hideDone && planState.done[c.id]) return false;
+        if (onlyNews && !news.byId.has(c.id)) return false;
         if (needle && !haystack(c, t).includes(needle)) return false;
         return true;
       })
       .sort((a, b) => boothKey(a.booth).localeCompare(boothKey(b.booth), "ja"));
-  }, [day2, t, hall, tag, onlyShikishi, onlyStar, hideDone, q, planState]);
+  }, [day2, t, hall, tag, onlyShikishi, onlyStar, hideDone, onlyNews, news, q, planState]);
 
   const doneCount = day2.filter((c) => planState.done[c.id]).length;
+  const newsCount = day2.filter((c) => news.byId.has(c.id)).length;
   const shikishiCount = day2.filter((c) => c.shikishi).length;
   const eventDay = now !== null && now > clockMs("06:00") && now < clockMs("18:00");
   const nextIdx = eventDay ? clock.findIndex((r) => clockMs(r.at) > (now ?? 0)) : -1;
@@ -107,6 +113,9 @@ export function CirclesView({
           <Stat big={`${doneCount} / ${day2.length}`} label={t.circles.statDone} />
         </div>
       </section>
+
+      {/* what the circles posted since their cards were written */}
+      <NewsFeed onOpen={onOpen} onMap={onMap} />
 
       {/* clock */}
       <section className="mt-4">
@@ -190,6 +199,12 @@ export function CirclesView({
             </button>
           ))}
           <span className="mx-1 w-px shrink-0 self-stretch bg-zinc-200 dark:bg-white/10" />
+          {(newsCount > 0 || onlyNews) && (
+            <button type="button" className={`chip shrink-0 ${onlyNews ? "chip-on" : "chip-off"}`} onClick={() => setOnlyNews(!onlyNews)}>
+              <span className={`size-2 rounded-full ${onlyNews ? "bg-white" : "bg-rose-500"}`} />
+              {t.news.filter(newsCount)}
+            </button>
+          )}
           <button type="button" className={`chip shrink-0 ${onlyShikishi ? "chip-on" : "chip-off"}`} onClick={() => setOnlyShikishi(!onlyShikishi)}>
             {t.common.shikishi}
           </button>
@@ -299,6 +314,7 @@ export function CircleCard({
                 {t.status[c.status]}
               </span>
             )}
+            <NewsMark id={c.id} />
           </div>
           <h3 className="mt-1.5 text-base leading-tight font-bold">
             <button type="button" className="text-left hover:text-brand-600" onClick={() => onOpen(c.id)}>
@@ -328,6 +344,7 @@ export function CircleCard({
       {c.statusNote && (
         <p className="mx-3 mb-2 rounded-lg bg-rose-50 px-2.5 py-1.5 text-xs leading-snug text-rose-800 dark:bg-rose-500/10 dark:text-rose-200">{c.statusNote}</p>
       )}
+      <NewsNote id={c.id} max={2} onMore={() => onOpen(c.id)} className="mx-3 mb-2" />
 
       <div className={`grid gap-x-3 px-3 ${frame}`}>
         {thumb && (
@@ -371,10 +388,11 @@ export function CircleCard({
                   <KindTag kind={it.kind} />
                 </span>
                 <span className="min-w-0 flex-1">
-                  {it.name}
+                  <span className={stockName(it.stock)}>{it.name}</span>
+                  {it.stock && <StockTag stock={it.stock} />}
                   {it.limit && <span className="ml-1 text-[11px] font-semibold text-rose-600 dark:text-rose-300">· {it.limit}</span>}
                 </span>
-                {it.price && <span className="shrink-0 font-semibold tabular-nums">{it.price}</span>}
+                {it.price && <span className={`shrink-0 font-semibold tabular-nums ${stockName(it.stock)}`}>{it.price}</span>}
               </li>
             ))}
           </ul>

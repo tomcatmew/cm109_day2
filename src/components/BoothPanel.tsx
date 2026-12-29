@@ -8,6 +8,7 @@ import { plan, type PlanState } from "@/lib/store";
 import type { Circle, Recommendation } from "@/lib/types";
 import { onDay2, xProfile } from "@/lib/util";
 import { CircleInfo, CircleLead } from "./CircleDetail";
+import { NewsList } from "./News";
 import { BoothBadge, DoneButton, Ext, StarButton } from "./bits";
 
 /**
@@ -93,6 +94,7 @@ export const BoothPanel = memo(function BoothPanel({
 
         {rec && (
           <>
+            <NewsList id={rec.id} />
             <p className="text-sm leading-relaxed">{rec.what}</p>
             <p className="text-[13px] leading-snug text-zinc-600 dark:text-zinc-300">
               <span className="font-semibold text-brand-600 dark:text-brand-300">{t.common.why}</span>

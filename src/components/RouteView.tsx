@@ -10,6 +10,7 @@ import { plan, type PlanState } from "@/lib/store";
 import type { RouteCheck, RouteStop } from "@/lib/types";
 import { useNow } from "@/lib/useMounted";
 import { SHIKISHI_TONE } from "@/lib/util";
+import { NewsNote } from "./News";
 import { BoothBadge, DoneButton } from "./bits";
 
 interface Numbered {
@@ -254,6 +255,7 @@ function StopRow({
                     {i === 0 && isNext && <span className="text-[10px] font-bold text-brand-600 uppercase dark:text-brand-300">{t.common.next}</span>}
                   </div>
                   <p className="mt-1 text-[13px] leading-snug text-zinc-700 dark:text-zinc-200">{v.todo}</p>
+                  <NewsNote id={v.id} max={1} onMore={() => onOpen(c.id)} className="mt-1.5" />
                   <p className="mt-0.5 text-[11px] leading-snug text-zinc-500 dark:text-zinc-400">
                     {t.route.reach(v.followers, v.bookmarks)}
                   </p>
