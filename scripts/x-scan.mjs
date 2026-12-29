@@ -67,6 +67,8 @@ const MAX_PAGES = 3;
 /** An account seen for the first time is read back this far. */
 const FIRST_LOOK_MS = 24 * 3600_000;
 const JST_MS = 9 * 3600_000;
+/** The scheduled job stops after this moment: the end of Day 3, the last day of Comic Market 109. */
+const JOB_ENDS = "2027-01-01T00:00:00+09:00";
 
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 
@@ -283,7 +285,7 @@ function renderReport({ now, accounts, results, failed, quiet, renamed, cutShort
     lines.push(`## ${describe(r.account)}`);
     r.posts.forEach((p, i) => {
       const kind = p.type === "reply" ? `reply to ${p.replyTo.users.map((u) => `@${u}`).join(" ") || "someone"}` : p.type === "thread" ? "follow-up in their own thread" : "post";
-      lines.push(`[${i + 1}] ${p.when} JST · ${kind} · ${p.url}`);
+      lines.push(`[${i + 1}] ${p.when} JST (${p.at}) · ${kind} · ${p.url}`);
       lines.push(`    ${p.text || "(no text)"}`);
       if (p.quoted) lines.push(`    quoting @${p.quoted.handle}: ${p.quoted.text} (${p.quoted.url})`);
       if (p.images.length) lines.push(`    ${p.images.length} picture${p.images.length === 1 ? "" : "s"}: node scripts/x-scan.mjs images ${p.id}`);
@@ -526,6 +528,10 @@ function requireJobCheckout(command) {
 
 function start(argv) {
   requireJobCheckout("start");
+  if (Date.now() >= Date.parse(JOB_ENDS)) {
+    console.log(`THE EVENT IS OVER (${JOB_ENDS} has passed). Nothing was scanned: pause this scheduled task.`);
+    process.exit(3);
+  }
   mkdirSync(OUT_DIR, { recursive: true });
   const running = readJson(RUN_FILE, null);
   if (running && Date.now() - new Date(running.startedAt).getTime() < 20 * 60_000) {
