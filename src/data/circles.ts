@@ -923,7 +923,7 @@ export const CIRCLES: Circle[] = [
         name: "『上伊那ぼたん、酔へる姿は百合の花 聖地巡礼ガイド アニメ第1期完全版』",
         price: "¥3,000",
         detail: "100+ spots from all 12 episodes with photos; 32 pages more than the August edition.",
-        limit: "¥1,000 off if you bring the earlier edition",
+        limit: "¥1,000 off if you show the earlier edition or your post about buying it",
       },
       { kind: "old", name: "『東西南北のトラペジウム 映画館ガイド 増補版』", price: "¥2,500" },
       { kind: "old", name: "同 抜粋版", price: "¥1,000" },
@@ -939,6 +939,7 @@ export const CIRCLES: Circle[] = [
     sources: [
       { label: "上伊那ぼたん guide (your link)", url: post("udk91", "2137181142222803202") },
       { label: "Day-2 お品書き", url: post("udk91", "2137391371338322266") },
+      { label: "Discount: how to get it", url: post("udk91", "2137895613660553552") },
     ],
   },
   {

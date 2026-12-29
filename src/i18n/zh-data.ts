@@ -411,7 +411,8 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "118 pages": "118 页",
   "100+ spots from all 12 episodes with photos; 32 pages more than the August edition.":
     "收录全 12 集的 100 多处取景地并附照片；比 8月版多 32 页。",
-  "¥1,000 off if you bring the earlier edition": "带旧版来可减 ¥1,000",
+  "¥1,000 off if you show the earlier edition or your post about buying it": "出示旧版或购买旧版的推文可减 ¥1,000",
+  "Discount: how to get it": "优惠的领取方法",
   "The artist mentioned trouble at the printer: a book that is not delivered in time will be sold on Day 3 only. Check X before you go.":
     "作者提到印刷厂出了状况：赶不上交货的本子只会在第3天贩售。出发前请看一下 X。",
   "The 上伊那ぼたん guide is also on BOOTH: yurilab.booth.pm/items/9540038": "上伊那ぼたん 指南在 BOOTH 上也有：yurilab.booth.pm/items/9540038",

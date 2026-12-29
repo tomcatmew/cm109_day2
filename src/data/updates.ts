@@ -18,6 +18,27 @@ const post = (handle: string, id: string) => `https://x.com/${handle}/status/${i
  * of the page; Japanese titles, product names and the artist's own key words stay in Japanese.
  */
 export const UPDATES: Update[] = [
+  // ── Dec 29 · 22:42 scan (posts from 21:43 to 22:42) ──
+  {
+    id: "ugetsu",
+    at: "2026-12-29T21:56:49+09:00",
+    kind: "info",
+    text: {
+      zh: "上伊那ぼたん 圣地巡礼指南的 ¥1,000 优惠：在会场出示旧版（既刊）实物，或出示当时购买既刊的推文，都可以减 ¥1,000（“既刊を会場で見せてくれるか、既刊の購入ポストを見せてくれたら1,000引き”）。",
+      en: "The ¥1,000 discount on the 上伊那ぼたん guide: show the earlier edition at the table, or show your post about buying it, and you get ¥1,000 off (“既刊を会場で見せてくれるか、既刊の購入ポストを見せてくれたら1,000引き”).",
+    },
+    url: post("udk91", "2137895613660553552"),
+  },
+  {
+    id: "kumakuma",
+    at: "2026-12-29T21:54:54+09:00",
+    kind: "info",
+    text: {
+      zh: "晒出了 キュアアンサー 色纸的照片：之前说还在画的这一张，照片里已经上色并签名。",
+      en: "Posted a photo of the キュアアンサー 色紙: the one that was still being drawn earlier is coloured and signed in the picture.",
+    },
+    url: post("kuuma25_kuma", "2137895131768644057"),
+  },
   // ── Dec 29 · 21:43 scan (posts from 16:52 to 21:43) ──
   {
     id: "kumakuma",
