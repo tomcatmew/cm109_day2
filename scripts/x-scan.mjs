@@ -542,10 +542,17 @@ function start(argv) {
 }
 
 function changedPaths() {
-  return git(["status", "--porcelain", "--untracked-files=all"])
-    .split("\n")
-    .filter(Boolean)
-    .map((line) => line.slice(3).replace(/^"|"$/g, ""));
+  // -z keeps the two status columns intact (a leading space matters) and never quotes a path.
+  const entries = execFileSync("git", ["status", "--porcelain", "--untracked-files=all", "-z"], { cwd: ROOT, encoding: "utf8" })
+    .split("\0")
+    .filter(Boolean);
+  const paths = [];
+  for (let i = 0; i < entries.length; i++) {
+    paths.push(entries[i].slice(3));
+    // A rename or copy is followed by the path it came from.
+    if (/^[RC]/.test(entries[i])) paths.push(entries[++i]);
+  }
+  return paths;
 }
 
 async function publish(args) {
