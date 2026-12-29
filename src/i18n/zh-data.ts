@@ -208,8 +208,8 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "Released in October. Pictures and text; 『ソノワノナカニ』 follows the same format.": "10月发行。图文本；『ソノワノナカニ』沿用同样的形式。",
   "Released in September.": "9月发行。",
   "Released at 夏コミ.": "夏コミ 发行。",
-  "Stock may be short. By 12:56 on Dec 29 only a third of a print run had reached the artist; the rest was late, apparently because of the weather. Their photo shows 『超ROKAROKA！』. Check X in the morning.":
-    "库存可能不足。截至 12月29日 12:56，一次印量只有三分之一送到作者手上；其余延误，似乎是天气原因。照片上的是『超ROKAROKA！』。早上请看一下 X。",
+  "The delayed print run arrived in full on Dec 29: a third by midday, and at 15:54 the artist wrote that the remaining two-thirds had come (“残り３分の２も届きました”).":
+    "延误的那批印刷品已于 12 月 29 日全部到齐：中午前到了三分之一，15:54 作者说剩下的三分之二也到了（“残り３分の２も届きました”）。",
   "Asking for “新刊下さい” gets you both new books (¥1,500 together). Name the title if you want only one.":
     "说“新刊下さい”会拿到两本新刊（合计 ¥1,500）。只想要其中一本的话请说书名。",
   "No 色紙 at Comiket. On Nov 28, after the ヤオヨロー3 event, the artist wrote that the 芦花 色紙 shown there went home with them and will get another chance at an only-event, adding “コミケはないです”. Neither December menu lists a 色紙.":
@@ -228,6 +228,7 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "お品書き (revised)": "品书（修订版）",
   "『ソノワノナカニ』 at ¥500": "『ソノワノナカニ』定价 ¥500",
   "Delivery delay": "到货延误",
+  "The rest arrived": "剩下的也到了",
   "色紙: “コミケはないです”": "色纸：“コミケはないです”",
   "Mail order": "通贩",
 
@@ -601,8 +602,6 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
     "HIRO 的 限定版 和 雪子 的限量套组：等你走到时可能已经卖完。",
   "TAiGA's new book, if it sells out before the last leg. That is what the detour in the first leg is for.":
     "TAiGA 的新刊——如果它在最后一段之前就卖完的话。第一段里的绕路就是为了这个。",
-  "藤枝雅's 『超ROKAROKA！』, if the late part of its print run does not reach the venue: a third had arrived by 12:56 on 29 Dec. The first leg has a detour for this too, and the book is due in shops and mail order later.":
-    "藤枝雅 的『超ROKAROKA！』——如果延误的那部分印量没能送到会场的话：截至 12月29日 12:56 只到了三分之一。第一段里也为它留了绕路，而且这本书之后会在书店和通贩上架。",
   "れぇ's draw: it may be over by noon.": "れぇ 的抽签：可能中午前就结束了。",
   "How many 色紙 くまくま, ちぜ and れぇ bring. ちぜ has not posted how the 大吉色紙 are sold.":
     "くまくま、ちぜ 和 れぇ 各带多少张色纸。ちぜ 还没有公布 大吉色紙 怎么卖。",

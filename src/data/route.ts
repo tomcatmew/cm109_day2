@@ -352,7 +352,6 @@ export const ROUTE_GIVES_UP: string[] = [
   "とり姉's CHEERS!グラス: few were made, and this route gets to モ01a just after noon. Mail order afterwards is being considered.",
   "HIRO's 限定版 and 雪子's limited set: may be gone by the time you reach them.",
   "TAiGA's new book, if it sells out before the last leg. That is what the detour in the first leg is for.",
-  "藤枝雅's 『超ROKAROKA！』, if the late part of its print run does not reach the venue: a third had arrived by 12:56 on 29 Dec. The first leg has a detour for this too, and the book is due in shops and mail order later.",
   "れぇ's draw: it may be over by noon.",
 ];
 

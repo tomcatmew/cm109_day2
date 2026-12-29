@@ -384,11 +384,11 @@ export const CIRCLES: Circle[] = [
       { kind: "old", name: "『はぴはぴ☆ぱんけーき』", price: "¥1,000", detail: "Released at 夏コミ." },
     ],
     alerts: [
-      "Stock may be short. By 12:56 on Dec 29 only a third of a print run had reached the artist; the rest was late, apparently because of the weather. Their photo shows 『超ROKAROKA！』. Check X in the morning.",
       "Asking for “新刊下さい” gets you both new books (¥1,500 together). Name the title if you want only one.",
       "Wall circle — expect a line.",
     ],
     notes: [
+      "The delayed print run arrived in full on Dec 29: a third by midday, and at 15:54 the artist wrote that the remaining two-thirds had come (“残り３分の２も届きました”).",
       "No 色紙 at Comiket. On Nov 28, after the ヤオヨロー3 event, the artist wrote that the 芦花 色紙 shown there went home with them and will get another chance at an only-event, adding “コミケはないです”. Neither December menu lists a 色紙.",
       "Not venue-only: 『超ROKAROKA！』 will also go to shops and mail order, and the artist says mail order of the 超かぐや姫！ new books is now certain. The circle's own mail-order shop is closed for now and due to reopen on Dec 30.",
       "The pages newly coloured for 『超ROKAROKA！』 were all posted on X on Dec 26, for readers who already own 『ROKAROKA』.",
@@ -407,6 +407,7 @@ export const CIRCLES: Circle[] = [
       { label: "『超ROKAROKA！』", url: post("miyabi_fujieda", "2136675368631415199") },
       { label: "『ソノワノナカニ』 at ¥500", url: post("miyabi_fujieda", "2137745402761994272") },
       { label: "Delivery delay", url: post("miyabi_fujieda", "2137759544629764582") },
+      { label: "The rest arrived", url: post("miyabi_fujieda", "2137804497359602086") },
       { label: "色紙: “コミケはないです”", url: post("miyabi_fujieda", "2126586501010174152") },
       { label: "Mail order", url: post("miyabi_fujieda", "2134224718320615480") },
     ],

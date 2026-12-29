@@ -17,6 +17,38 @@ const post = (handle: string, id: string) => `https://x.com/${handle}/status/${i
  * of the page; Japanese titles, product names and the artist's own key words stay in Japanese.
  */
 export const UPDATES: Update[] = [
+  // ── Dec 29 · 15:56 scan ──
+  {
+    id: "fujieda",
+    at: "2026-12-29T15:54:45+09:00",
+    kind: "info",
+    text: {
+      zh: "延误的那批印刷品，剩下的三分之二也到了（“残り３分の２も届きました”）。之前担心的库存不足已经解除。",
+      en: "The rest of the delayed print run has arrived (“残り３分の２も届きました”), so the worry about short stock is over.",
+    },
+    url: post("miyabi_fujieda", "2137804497359602086"),
+  },
+  {
+    id: "rec-mimomi",
+    at: "2026-12-29T15:47:39+09:00",
+    kind: "soldout",
+    text: {
+      zh: "作者在回复里说，售货员（売り子）的新刊已经没有库存：“売り子の新刊在庫無くなって、明日朝から閉会まで謝罪が確定”，预计第2天要从早道歉到闭会。没有写书名；之前的帖子说 pho 的『全部一緒がいいのに。』第1天的份已售完。",
+      en: "In a reply: the helper's (売り子) new book is out of stock — “売り子の新刊在庫無くなって、明日朝から閉会まで謝罪が確定” — so they expect to be apologising for it all through Day 2. The title is not named; the earlier post said pho's 『全部一緒がいいのに。』 had sold out its Day-1 share.",
+    },
+    url: post("Hongo_mimomi", "2137802711458574625"),
+  },
+  {
+    id: "rec-ritora",
+    at: "2026-12-29T15:40:07+09:00",
+    kind: "info",
+    text: {
+      zh: "还在画キュアアルカナ的色纸（“キュアアルカナの色紙も描いてます”），是之前那张アルカナ・シャドウ之外的。",
+      en: "Also drawing a キュアアルカナ 色紙 (“キュアアルカナの色紙も描いてます”), besides the アルカナ・シャドウ one.",
+    },
+    url: post("psy_soda", "2137800813817004189"),
+  },
+
   // ── Dec 29 · first scan (posts from the evening of Dec 28 to 15:37 on Dec 29) ──
   {
     id: "rec-mimomi",
