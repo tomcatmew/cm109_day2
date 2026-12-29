@@ -31,9 +31,6 @@ export const SPACE = {
   label: "東7 K-32a",
   island: "K",
   table: 32,
-  /** The table behind mine, and the one across the aisle. */
-  behind: "K17",
-  opposite: "L17",
 };
 
 export const INTRO = b(

@@ -1,7 +1,9 @@
 # C109 Day 2 — my circle list
 
 A personal planner for **Comic Market 109, Day 2 (Wed 30 Dec 2026, 10:30–16:00, Tokyo Big Sight)**.
-It is not a catalogue of the whole event — it only tracks the circles on my own list.
+It is not a catalogue of the whole event — it only tracks the circles on my own list, plus a guide to running my own table.
+
+The page opens in **Chinese (简体中文)**. The button at the top right switches to English, and the choice is remembered in the browser.
 
 ## What is on the page
 
@@ -12,8 +14,9 @@ It is not a catalogue of the whole event — it only tracks the circles on my ow
 | **色紙** | For every circle that brings 色紙: whether it is first-come, a lottery for the right to buy, or a free lottery; the price; the steps; the clock times; and the X post each rule came from. A lottery held online instead of at the table is listed separately. |
 | **Map** | A schematic of 東1 / 東2 / 東3 / 西2 with one box per table. My circles are highlighted and carry their stop number from the Route tab; tap a number (or its coloured table) and that circle's pictures, price list and 色紙 rules open right under the map. Zoom with the mouse wheel or **+** / **−** to read table numbers, drag to move. "Show on map" on any card jumps straight to that table. |
 | **Similar** | Other Day 2 circles drawing the same series, mostly in the islands I am already walking through. "Add" pins one on the map. |
+| **My table** (出摊) | How to run my own table, 東7 K-32a, as a circle participant: where the table is (two drawings), a packing list to tick off, the day by the clock, getting in, setting up, サークル受付 and which goods need a sample, what may not be sold, selling (with a Japanese phrase card), closing and shipping, and where to get help. Every line is marked either **Official** (it repeats the committee's documents) or **My advice**. |
 
-Stars, check marks, memos and added suggestions are stored in the browser (`localStorage`), so they stay on the device they were made on.
+Stars, check marks, memos, added suggestions, packing-list ticks and the language are stored in the browser (`localStorage`), so they stay on the device they were made on.
 
 ## Where the data lives
 
@@ -23,15 +26,23 @@ Stars, check marks, memos and added suggestions are stored in the browser (`loca
 | `src/data/route.ts` | The visiting order: legs, stops, estimated waits, result times |
 | `src/data/recommendations.ts` | Suggested similar circles |
 | `src/data/event.ts` | Hours, entry times, official links |
+| `src/data/exhibitor.ts` | The exhibitor guide, written in both languages side by side |
 | `src/lib/halls.ts` | Hall layout generator (islands, wall tables, numbering) used by the map |
+| `src/i18n/en.ts`, `src/i18n/zh.ts` | Every label, button and heading of the page, in English and in Chinese |
+| `src/i18n/zh-data.ts` | The Chinese for the circle, route, suggestion and event data, keyed by the English text |
 
 To change something on the day (a sold-out item, a new lottery time), edit the entry in `src/data/circles.ts` and push — Vercel redeploys on every push to `main`.
+
+### The two languages
+
+The circle, route, suggestion and event data are written once, in English. `src/i18n/zh-data.ts` holds the Chinese for each of those sentences, looked up by the exact English text, so a sentence that is new or reworded shows in English on the Chinese page until its entry is added or updated there. Japanese names, titles and quoted wording are left as they are in both languages. A new label or heading goes into both `src/i18n/en.ts` and `src/i18n/zh.ts`; the type checker reports a key that is missing from the Chinese file.
 
 ## Sources and accuracy
 
 - Booths, items, prices and 色紙 rules were read from each artist's own X posts on 28–29 Dec 2026. Every card links to the posts it was built from. Artists change details on the day; the linked post is the authority.
 - お品書き images are loaded directly from X and belong to their artists.
 - The map is a redrawn schematic. Table layout and numbering follow the official Comic Market 109 circle-space map published by the Comic Market Committee, cross-checked against the unofficial イベここマップ. It is **not** an official map — follow the signs in the hall.
+- The **My table** guide follows what the Comic Market Committee had published by 29 Dec 2026: コミケットアピール109 and its venue sheets, the サークル受付 page, the 東7 layout sheet, and the committee's guide for first-time circles, all linked at the bottom of that tab. Lines marked "My advice", the arrival times and which half of the table is "a" are my own estimates. The papers mailed with the pass and the staff on the day are the authority.
 - This is a fan-made personal page with no connection to the Comic Market Committee or to any circle listed.
 
 ## Run it locally
