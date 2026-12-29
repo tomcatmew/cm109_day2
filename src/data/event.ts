@@ -64,4 +64,7 @@ export const GO_EARLY: { id: string; why: string }[] = [
   { id: "sorashina", why: "豆色紙 — only 2, one of them per person" },
   { id: "ankocha", why: "色紙 抽選券 — the hand-out stops at 13:00" },
   { id: "drmu", why: "色紙 — only 1, on sale from 13:00 and not before" },
+  { id: "fubuki", why: "Mini 色紙 — only 5, first-come" },
+  { id: "aigu", why: "色紙 — only 4, 1 per person" },
+  { id: "sorairo", why: "色紙 — 13 in three sizes, only 1 large" },
 ];
