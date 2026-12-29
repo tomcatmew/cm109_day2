@@ -17,6 +17,28 @@ const post = (handle: string, id: string) => `https://x.com/${handle}/status/${i
  * of the page; Japanese titles, product names and the artist's own key words stay in Japanese.
  */
 export const UPDATES: Update[] = [
+  // ── Dec 29 · 16:10 scan ──
+  {
+    id: "rec-index",
+    at: "2026-12-29T16:10:07+09:00",
+    kind: "info",
+    text: {
+      zh: "30日本摊位还会委托贩售 国王大剣 的『全斗煥閣下かるた』（“明日当部でも委託頒布いたします”）。价格没有写。",
+      en: "On Dec 30 this table also sells 国王大剣's 『全斗煥閣下かるた』 on consignment (“明日当部でも委託頒布いたします”). No price given.",
+    },
+    url: post("index_unyobu", "2137808363857780995"),
+  },
+  {
+    id: "rec-kei",
+    at: "2026-12-29T16:01:39+09:00",
+    kind: "info",
+    text: {
+      zh: "作者说身体已经恢复，正在做“名刺スクラッチ”（刮刮名片）：用总集篇封面插画做的名片，发完为止（“無くなり次第終了”）。帖子引用了 C108 的做法：买新刊的人按本数免费拿，刮出字的有奖。这次的发放条件没有写。",
+      en: "The artist says they have recovered and is making 名刺スクラッチ (scratch name cards) with the cover art of the 総集編, handed out until they run out (“無くなり次第終了”). The post quotes how it worked at C108: free to buyers of the new book, one per copy, and a card with writing won something. This time's conditions are not stated.",
+    },
+    url: post("Kei_Megumi_", "2137806233793155232"),
+  },
+
   // ── Dec 29 · 15:56 scan ──
   {
     id: "fujieda",
