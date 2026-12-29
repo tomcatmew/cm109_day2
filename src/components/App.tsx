@@ -1,6 +1,6 @@
 "use client";
 
-import { LayoutGrid, Map as MapIcon, Palette, Sparkles } from "lucide-react";
+import { LayoutGrid, Map as MapIcon, Palette, Route as RouteIcon, Sparkles } from "lucide-react";
 import { useCallback, useState } from "react";
 import { CIRCLES, byId } from "@/data/circles";
 import { EVENT, OFFICIAL_LINKS } from "@/data/event";
@@ -13,11 +13,13 @@ import { CirclesView } from "./CirclesView";
 import { Lightbox, type LightboxState } from "./Lightbox";
 import { MapView, type MapTab, type MapZoom } from "./MapView";
 import { RecsView } from "./RecsView";
+import { RouteView } from "./RouteView";
 import { ShikishiView } from "./ShikishiView";
 import { Ext, ThemeToggle } from "./bits";
 
 const VIEWS = [
   { id: "circles", label: "Circles", icon: LayoutGrid },
+  { id: "route", label: "Route", icon: RouteIcon },
   { id: "shikishi", label: "色紙", icon: Palette },
   { id: "map", label: "Map", icon: MapIcon },
   { id: "similar", label: "Similar", icon: Sparkles },
@@ -106,6 +108,7 @@ export function App() {
         {view === "circles" && (
           <CirclesView planState={planState} onOpen={setOpenId} onMap={showOnMap} onImages={openImages} onShikishi={() => go("shikishi")} />
         )}
+        {view === "route" && <RouteView planState={planState} onOpen={setOpenId} onMap={showOnMap} />}
         {view === "shikishi" && <ShikishiView planState={planState} onOpen={setOpenId} onMap={showOnMap} />}
         {view === "map" && (
           <MapView
@@ -151,7 +154,7 @@ export function App() {
       </main>
 
       <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-zinc-200/80 bg-[var(--bg)]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden dark:border-white/10" aria-label="Sections">
-        <div className="grid grid-cols-4">
+        <div className="grid grid-cols-5">
           {VIEWS.map((v) => (
             <button
               key={v.id}

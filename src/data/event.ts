@@ -12,6 +12,11 @@ export const EVENT = {
   closes: "2026-12-30T16:00:00+09:00",
 };
 
+/** A clock time on the event day, such as "14:30" or "13:00+", as a timestamp (JST). */
+export function clockMs(at: string): number {
+  return new Date(`${EVENT.dateIso}T${at.slice(0, 5)}:00+09:00`).getTime();
+}
+
 export const ENTRY = [
   { at: "10:30", what: "アーリー入場 (early ticket) goes in" },
   { at: "11:00", what: "午前入場 wristband goes in" },

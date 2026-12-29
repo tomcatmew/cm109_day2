@@ -12,7 +12,7 @@ export interface Marker {
   kind: "mine" | "rec" | "uncertain";
   done: boolean;
   star: boolean;
-  /** Number printed on the badge; matches the list under the map. */
+  /** Number printed on the badge and in the list under the map: the Route stop for my circles. */
   index: number;
 }
 

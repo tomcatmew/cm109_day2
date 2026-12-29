@@ -3,7 +3,7 @@
 import { ExternalLink, MapPin, Search, TriangleAlert, Zap } from "lucide-react";
 import { useMemo, useState } from "react";
 import { CIRCLES, byId } from "@/data/circles";
-import { ENTRY, EVENT, GO_EARLY } from "@/data/event";
+import { ENTRY, EVENT, GO_EARLY, clockMs } from "@/data/event";
 import { plan, type PlanState } from "@/lib/store";
 import type { Circle, HallId } from "@/lib/types";
 import { HALL_NAME, HALL_ORDER } from "@/lib/types";
@@ -29,10 +29,6 @@ const CLOCK: ClockRow[] = [
   ...ENTRY.map((e) => ({ at: e.at, what: e.what })),
   ...CIRCLES.filter((c) => onDay2(c) || c.shikishi?.online).flatMap((c) => (c.shikishi?.times ?? []).map((t) => ({ at: t.at, what: t.what, who: c }))),
 ].sort((a, b) => a.at.localeCompare(b.at));
-
-function clockMs(at: string): number {
-  return new Date(`${EVENT.dateIso}T${at.slice(0, 5)}:00+09:00`).getTime();
-}
 
 function haystack(c: Circle): string {
   return [c.artist, c.handle, c.circle ?? "", c.boothLabel, ...c.tags, c.summary, ...c.items.map((i) => `${i.name} ${i.detail ?? ""}`)]

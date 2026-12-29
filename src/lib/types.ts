@@ -92,6 +92,57 @@ export interface Circle {
   sources: Link[];
 }
 
+/** What a stop on the route does for the 色紙 hunt. */
+export type RouteGoal =
+  | "ticket" // pick up a lottery ticket (抽選券)
+  | "draw" // draw a lot at the table
+  | "first-come" // buy a 色紙 while there are any
+  | "ask"; // method not announced: ask at the table
+
+export interface RouteVisit {
+  /** Circle id from circles.ts. */
+  id: string;
+  /** What to do at the table. */
+  todo: string;
+  /** X followers and post bookmarks the wait was guessed from, as read on 29 Dec. */
+  followers: string;
+  bookmarks: number;
+}
+
+export interface RouteStop {
+  /** One circle, or two when they share a table. */
+  visits: RouteVisit[];
+  goal?: RouteGoal;
+  /** Estimated queue at the time this route reaches the table. */
+  wait: string;
+}
+
+export interface RouteLeg {
+  id: string;
+  title: string;
+  /** Planned clock window. */
+  window: string;
+  tips: string[];
+  stops: RouteStop[];
+}
+
+/** A lottery result or deadline to look out for while walking the route. */
+export interface RouteCheck {
+  /** Clock time, "13:00". */
+  at: string;
+  /** How to print the time when it is not exact, e.g. "13:00+". */
+  label?: string;
+  /** "result": something to act on from this time. "deadline": too late after it. */
+  kind: "result" | "deadline";
+  /** For a result: the pay-by or collect-by time, after which it is too late. */
+  until?: string;
+  /** Circle id from circles.ts. */
+  id: string;
+  /** Where the news appears. */
+  where: string;
+  todo: string;
+}
+
 export interface Recommendation {
   id: string;
   artist: string;

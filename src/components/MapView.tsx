@@ -5,6 +5,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { CIRCLES, byId } from "@/data/circles";
 import { MAP_CREDIT } from "@/data/event";
 import { RECOMMENDATIONS } from "@/data/recommendations";
+import { STOP_COUNT, STOP_NUMBER } from "@/data/route";
 import { EAST_ROW, findCell } from "@/lib/halls";
 import type { PlanState } from "@/lib/store";
 import type { Circle, HallId } from "@/lib/types";
@@ -60,7 +61,10 @@ export function MapView({
 
   const halls = useMemo<HallId[]>(() => (tab === "east" ? EAST_ROW : [tab]), [tab]);
 
-  /** Every marker with a stable number; the map shows the ones in the open hall(s). */
+  /**
+   * Every marker with its number; the map shows the ones in the open hall(s).
+   * My circles carry their stop number from the Route tab. Everything else follows on, in booth order.
+   */
   const allMarkers = useMemo<Marker[]>(() => {
     const list: Omit<Marker, "index">[] = [];
     for (const c of CIRCLES) {
@@ -88,7 +92,8 @@ export function MapView({
       });
     }
     list.sort((a, b) => boothKey(a.booth).localeCompare(boothKey(b.booth), "ja"));
-    return list.map((m, i) => ({ ...m, index: i + 1 }));
+    let extra = STOP_COUNT;
+    return list.map((m) => ({ ...m, index: STOP_NUMBER.get(m.id) ?? ++extra })).sort((a, b) => a.index - b.index);
   }, [planState, allRecs, selected]);
 
   const markers = useMemo(() => allMarkers.filter((m) => halls.includes(m.booth.hall)), [allMarkers, halls]);
@@ -390,7 +395,7 @@ export function MapView({
               : tab === "W2"
                 ? "西2 wraps around the Atrium (lower left on this drawing). The 「き」 island is not used on Day 2. Each box is one table (a and b share it). "
                 : "Outer shutter wall at the top, Galleria side at the bottom. Each box is one table (a and b share it). "}
-            Tap a number or a coloured table and what that circle sells opens under the map. Zoom with the mouse wheel or + and − (table numbers appear as you
+            The numbers on my circles are their stops on the Route tab. Tap a number or a coloured table and what that circle sells opens under the map. Zoom with the mouse wheel or + and − (table numbers appear as you
             zoom in), and drag the map to move it.{tab === "east" ? " Open one hall with the buttons above the map." : ""}
           </p>
         </div>
@@ -406,7 +411,7 @@ export function MapView({
                   <h3 className="mb-2 flex items-center gap-2 text-sm font-bold">
                     <span className={`size-2.5 rounded-full ${HALL_TONE[h]}`} />
                     {HALL_NAME[h]}
-                    <span className="font-normal text-zinc-500">{list.length} stops</span>
+                    <span className="font-normal text-zinc-500">{list.length} circles</span>
                   </h3>
                   {list.length === 0 && <p className="text-sm text-zinc-500">Nothing marked in this hall.</p>}
                   <ol className="space-y-1">

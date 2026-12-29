@@ -786,7 +786,7 @@ export const CIRCLES: Circle[] = [
       "西2 is in the West building, a long walk from the East halls.",
     ],
     notes: [
-      "A web sale also runs Dec 23 21:00 – Jan 11 23:59 at mschaosgoddess.booth.pm. I did not confirm whether the card set is listed there.",
+      "A web sale also runs Dec 23 21:00 – Jan 11 23:59 at mschaosgoddess.booth.pm. On Dec 29 I did not find the card set there: not in the newest 54 listings, nor on the first page of the dice, marker and card category. I did not go through all 18 pages.",
     ],
     images: [
       { id: "HaicT5hbIAAJWpE", caption: "キュアアルカナ card set", ratio: 1.76 },
