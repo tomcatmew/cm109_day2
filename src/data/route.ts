@@ -51,7 +51,7 @@ export const ROUTE_LEGS: RouteLeg[] = [
     title: "東7 · M island, before the walk to 東1",
     window: "10:30–10:55",
     tips: [
-      "All four are on the M island of 東7: the island beside the left wall on the official sheet, two islands from K. This site's map does not draw 東7, so these stops have no pin.",
+      "All four are on the M island of 東7: the island beside the left wall, two islands from K. Each has its pin on the 東7 map.",
       "By the numbering rule on the My table tab, まにゃ (M07b) is on the side of M that faces L, the sixth table below the cross aisle, with かめえぇ〜！ (M09b) two tables above it, and mof (M-19ab) is on the same side, the seventh table above the cross aisle. 蝶夜 (M-25ab) is around the top end of the island, the first table on the wall side: its own map says to look for the toilets.",
       "The clock starts here, at K-32a at 10:30, and counts all four tables: about 25 minutes. Skipping mof or 蝶夜 brings everything after it forward by about 10 minutes each, and either of the other two by 3 to 5, so decide before opening which of the four you want.",
       "まにゃ's and かめえぇ〜！'s 色紙 are first-come and 蝶夜's 抽選券 are limited, so those three cannot wait. No cut-off is posted for mof's 抽選券, only the result at 14:00.",

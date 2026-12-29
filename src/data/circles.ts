@@ -1719,6 +1719,7 @@ export const CIRCLES: Circle[] = [
     handle: "manya_sora",
     circle: "YELLOW JELLY",
     status: "day2",
+    booth: { hall: "E7", block: "M", num: 7, ab: "b" },
     boothLabel: "東7 M07b",
     tags: ["初音ミク", "イラスト本", "グッズ", "色紙"],
     summary:
@@ -1753,7 +1754,6 @@ export const CIRCLES: Circle[] = [
       ],
     },
     alerts: [
-      "東7 is not drawn on this site's map. M07b is on the M island, next to the left wall as the official sheet draws it, two islands from K.",
       "Large notes may be refused just after opening: bring ¥1,000 notes and coins.",
     ],
     notes: [
@@ -1777,6 +1777,7 @@ export const CIRCLES: Circle[] = [
     handle: "Chouyax_x",
     circle: "Luce_Farfalla",
     status: "day2",
+    booth: { hall: "E7", block: "M", num: 25, ab: "ab" },
     boothLabel: "東7 M-25ab",
     tags: ["初音ミク", "イラスト本", "グッズ", "色紙"],
     summary:
@@ -1822,7 +1823,7 @@ export const CIRCLES: Circle[] = [
       ],
     },
     alerts: [
-      "東7 is not drawn on this site's map. M-25ab is the top corner of the M island, by the left wall: the artist says to look for the toilets.",
+      "M-25ab is the top corner of the M island, by the left wall: the artist says to look for the toilets.",
       "Check your change and your items at the table: a shortage cannot be put right later.",
       "Large notes are welcome only from the afternoon, so bring small money in the morning.",
     ],
@@ -2097,6 +2098,7 @@ export const CIRCLES: Circle[] = [
     handle: "mofmama",
     circle: "alfalfa（ヒナギさんのスペース）",
     status: "day2",
+    booth: { hall: "E7", block: "M", num: 19, ab: "ab" },
     boothLabel: "東7 M-19ab",
     tags: ["初音ミク", "イラスト本", "グッズ", "色紙"],
     summary:
@@ -2144,7 +2146,6 @@ export const CIRCLES: Circle[] = [
       ],
     },
     alerts: [
-      "東7 is not drawn on this site's map. M-19ab is on the M island, on the side that faces L.",
       "Just after opening only the set, the book and the tapestry are sold. Single goods come out in the afternoon, a few of each, announced on X.",
       "mof's checkout is separate from ヒナギ's, whose table it is.",
     ],
@@ -2371,6 +2372,7 @@ export const CIRCLES: Circle[] = [
     handle: "kameee__39",
     circle: "亀の箱庭",
     status: "day2",
+    booth: { hall: "E7", block: "M", num: 9, ab: "b" },
     boothLabel: "東7 M09b",
     tags: ["初音ミク", "足立レイ", "イラスト本", "グッズ", "色紙"],
     summary:

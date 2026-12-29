@@ -10,6 +10,7 @@ export const HALL_TONE: Record<HallId, string> = {
   E1: "bg-orange-500",
   E2: "bg-pink-500",
   E3: "bg-violet-500",
+  E7: "bg-blue-500",
   W2: "bg-teal-500",
 };
 
@@ -17,6 +18,7 @@ export const HALL_TEXT: Record<HallId, string> = {
   E1: "text-orange-600 dark:text-orange-300",
   E2: "text-pink-600 dark:text-pink-300",
   E3: "text-violet-600 dark:text-violet-300",
+  E7: "text-blue-600 dark:text-blue-300",
   W2: "text-teal-600 dark:text-teal-300",
 };
 

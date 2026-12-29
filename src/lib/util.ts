@@ -9,7 +9,7 @@ export function xImg(id: string, size: "small" | "medium" | "large" = "small"): 
 
 export const xProfile = (handle: string) => `https://x.com/${handle}`;
 
-/** Sort key that walks 東1 → 東2 → 東3 → 西2, block by block. */
+/** Sort key that walks 東1 → 東2 → 東3 → 東7 → 西2, block by block. */
 export function boothKey(b?: Booth): string {
   if (!b) return "9";
   return `${HALL_ORDER.indexOf(b.hall)}-${b.block}-${String(b.num).padStart(2, "0")}-${b.ab}`;

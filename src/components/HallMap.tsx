@@ -1,8 +1,9 @@
 "use client";
 
+import { Store } from "lucide-react";
 import { memo, useMemo } from "react";
 import { useT } from "@/i18n";
-import { HALLS, findCell, type Cell, type Hall } from "@/lib/halls";
+import { EAST_ROW, HALLS, findCell, isWall, type Cell, type Hall } from "@/lib/halls";
 import type { Booth, HallId } from "@/lib/types";
 
 export interface Marker {
@@ -10,7 +11,8 @@ export interface Marker {
   booth: Booth;
   name: string;
   boothLabel: string;
-  kind: "mine" | "rec" | "uncertain";
+  /** "home" is my own table as a circle participant: it carries the My table icon, not a number. */
+  kind: "mine" | "rec" | "uncertain" | "home";
   done: boolean;
   star: boolean;
   /** Number printed on the badge and in the list under the map: the Route stop for my circles. */
@@ -26,6 +28,7 @@ const VIEW: Record<HallId, [number, number, number, number]> = {
   E1: [-20, 330, 3120, 4300],
   E2: [-20, 330, 3610, 4300],
   E3: [100, 330, 3560, 4300],
+  E7: [50, 90, 5290, 5310],
   W2: [280, 60, 4780, 6660],
 };
 
@@ -37,6 +40,7 @@ const NEIGHBOUR: Record<HallId, { left?: string; right?: string }> = {
   E1: { left: "東2" },
   E2: { left: "東3", right: "東1" },
   E3: { right: "東2" },
+  E7: {},
   W2: {},
 };
 
@@ -61,8 +65,21 @@ export function layoutHalls(halls: HallId[]): { placed: Placed[]; w: number; h: 
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
 
+/** Outline of one table. A turned table is drawn from its four corners. */
+function cellPath(c: Cell): string {
+  if (!c.rot) return `M${r1(c.x)} ${r1(c.y)}h${r1(c.w)}v${r1(c.h)}h${-r1(c.w)}z`;
+  const a = (c.rot * Math.PI) / 180;
+  const cx = c.x + c.w / 2;
+  const cy = c.y + c.h / 2;
+  const ux = (Math.cos(a) * c.w) / 2;
+  const uy = (Math.sin(a) * c.w) / 2;
+  const vx = (-Math.sin(a) * c.h) / 2;
+  const vy = (Math.cos(a) * c.h) / 2;
+  return `M${r1(cx - ux - vx)} ${r1(cy - uy - vy)}L${r1(cx + ux - vx)} ${r1(cy + uy - vy)}L${r1(cx + ux + vx)} ${r1(cy + uy + vy)}L${r1(cx - ux + vx)} ${r1(cy - uy + vy)}z`;
+}
+
 function rectPath(cells: Cell[]): string {
-  return cells.map((c) => `M${r1(c.x)} ${r1(c.y)}h${r1(c.w)}v${r1(c.h)}h${-r1(c.w)}z`).join("");
+  return cells.map(cellPath).join("");
 }
 
 const PATHS = new Map<HallId, { used: string; unused: string; leftCol: Set<string> }>();
@@ -94,6 +111,8 @@ export interface BadgePos {
   cy: number;
   cw: number;
   ch: number;
+  /** Degrees the table is turned about its centre, when it is. */
+  rot?: number;
   moved: boolean;
 }
 
@@ -122,7 +141,7 @@ export function placeBadges(markers: Marker[], placed: Placed[], r: number): Bad
     const hall = HALLS[m.booth.hall];
     const [vx0, vy0, vx1, vy1] = VIEW[m.booth.hall];
     const left = hallPaths(hall).leftCol.has(`${m.booth.block}-${m.booth.num}`);
-    const wall = m.booth.block === "ア" || m.booth.block === "あ";
+    const wall = isWall(m.booth);
     const cx = cell.x + off.ox;
     const cy = cell.y + off.oy;
     const x0 = cx + cell.w / 2;
@@ -147,7 +166,7 @@ export function placeBadges(markers: Marker[], placed: Placed[], r: number): Bad
         }
       }
     }
-    out.push({ marker: m, x, y, cx, cy, cw: cell.w, ch: cell.h, moved });
+    out.push({ marker: m, x, y, cx, cy, cw: cell.w, ch: cell.h, rot: cell.rot, moved });
   }
   return out;
 }
@@ -214,6 +233,12 @@ const HallLayer = memo(function HallLayer({ id, ox, oy, showNumbers, multi }: { 
   const [x0, y0, x1, y1] = VIEW[id];
   const paths = hallPaths(hall);
   const numSize = id === "W2" ? 44 : 36;
+  /** 東1–3 share one sheet: shutters along the top, the ガレリア along the bottom. */
+  const east = EAST_ROW.includes(id);
+  const topNote = east ? t.map.outerWall : id === "E7" ? `▲ ${t.exhibit.far}` : null;
+  const note = "pointer-events-none fill-zinc-400 dark:fill-zinc-500";
+  /** 東7 is the widest drawing: its small print is set larger, to stay readable with the whole hall on screen. */
+  const small = id === "E7" ? 1.4 : 1;
   return (
     <g transform={`translate(${ox} ${oy})`}>
       <rect
@@ -228,11 +253,12 @@ const HallLayer = memo(function HallLayer({ id, ox, oy, showNumbers, multi }: { 
       <text x={x0 + 30} y={y0 - 60} fontSize={170} fontWeight={800} className="pointer-events-none fill-zinc-800 dark:fill-zinc-100">
         {hall.name}
       </text>
-      {id !== "W2" && (
-        <text x={x1 - 30} y={y0 - 70} fontSize={multi ? 84 : 64} textAnchor="end" className="pointer-events-none fill-zinc-400 dark:fill-zinc-500">
-          {t.map.outerWall}
+      {topNote && (
+        <text x={x1 - 30} y={y0 - 70} fontSize={(multi ? 84 : 64) * small} textAnchor="end" className={note}>
+          {topNote}
         </text>
       )}
+      {hall.outside && <path d={hall.outside} className="pointer-events-none fill-zinc-200 stroke-zinc-300 dark:fill-zinc-950 dark:stroke-zinc-700" strokeWidth={10} />}
       <path d={paths.used} className="pointer-events-none fill-zinc-50 stroke-zinc-400 dark:fill-zinc-800 dark:stroke-zinc-500" strokeWidth={5} />
       {paths.unused && (
         <path
@@ -299,7 +325,7 @@ const HallLayer = memo(function HallLayer({ id, ox, oy, showNumbers, multi }: { 
             key={i}
             x={l.x}
             y={l.y + 25}
-            fontSize={l.kind === "wc" ? 74 : 70}
+            fontSize={(l.kind === "wc" ? 74 : 70) * small}
             fontWeight={600}
             textAnchor="middle"
             className="pointer-events-none fill-zinc-400 dark:fill-zinc-500"
@@ -308,9 +334,14 @@ const HallLayer = memo(function HallLayer({ id, ox, oy, showNumbers, multi }: { 
           </text>
         );
       })}
-      {id !== "W2" && (
-        <text x={(x0 + x1) / 2} y={y1 - 45} fontSize={multi ? 84 : 64} textAnchor="middle" className="pointer-events-none fill-zinc-400 dark:fill-zinc-500">
+      {east && (
+        <text x={(x0 + x1) / 2} y={y1 - 45} fontSize={multi ? 84 : 64} textAnchor="middle" className={note}>
           {t.map.galleria}
+        </text>
+      )}
+      {id === "E7" && (
+        <text x={x0 + 50} y={y1 - 45} fontSize={64 * small} className={note}>
+          ▲ {t.exhibit.entrance}
         </text>
       )}
       {!multi && NEIGHBOUR[id].left && (
@@ -327,12 +358,13 @@ const HallLayer = memo(function HallLayer({ id, ox, oy, showNumbers, multi }: { 
   );
 });
 
-const KIND_FILL: Record<Marker["kind"], string> = {
+export const KIND_FILL: Record<Marker["kind"], string> = {
   mine: "#f97316",
   rec: "#0ea5e9",
   uncertain: "#a1a1aa",
+  home: "#4f46e5",
 };
-const DONE_FILL = "#10b981";
+export const DONE_FILL = "#10b981";
 
 /** A bookmarked 色紙: a ring round the badge, from the edge of its white outline to this many radii out. */
 const RING_INNER = 1.08;
@@ -410,6 +442,7 @@ export function HallMap({
             stroke={fill}
             strokeWidth={8}
             strokeDasharray={b.marker.kind === "uncertain" ? "16 10" : undefined}
+            transform={b.rot ? `rotate(${b.rot} ${r1(b.cx + b.cw / 2)} ${r1(b.cy + b.ch / 2)})` : undefined}
             className="cursor-pointer"
             onClick={(e) => {
               e.stopPropagation();
@@ -450,7 +483,7 @@ export function HallMap({
               key={m.id}
               role="button"
               tabIndex={0}
-              aria-label={`${m.index}. ${m.boothLabel} ${m.name}${m.bookmark ? ` · ${t.map.bookmark}` : ""}`}
+              aria-label={`${m.kind === "home" ? "" : `${m.index}. `}${m.boothLabel} ${m.name}${m.bookmark ? ` · ${t.map.bookmark}` : ""}`}
               className="cursor-pointer outline-none"
               onClick={(e) => {
                 e.stopPropagation();
@@ -476,9 +509,13 @@ export function HallMap({
                 />
               )}
               <circle cx={b.x} cy={b.y} r={r} fill={fill} stroke="#fff" strokeWidth={sel ? r * 0.3 : r * 0.16} />
-              <text x={b.x} y={b.y + r * 0.38} fontSize={r * 1.05} fontWeight={800} textAnchor="middle" fill="#fff" className="pointer-events-none">
-                {m.done ? "✓" : m.index}
-              </text>
+              {m.kind === "home" ? (
+                <Store x={b.x - r * 0.62} y={b.y - r * 0.62} width={r * 1.24} height={r * 1.24} color="#fff" strokeWidth={2.4} className="pointer-events-none" aria-hidden />
+              ) : (
+                <text x={b.x} y={b.y + r * 0.38} fontSize={r * 1.05} fontWeight={800} textAnchor="middle" fill="#fff" className="pointer-events-none">
+                  {m.done ? "✓" : m.index}
+                </text>
+              )}
               {m.fresh && <circle cx={b.x + r * 0.74} cy={b.y - r * 0.74} r={r * 0.38} fill="#e11d48" stroke="#fff" strokeWidth={r * 0.12} className="pointer-events-none" />}
               {m.bookmark && (
                 <path

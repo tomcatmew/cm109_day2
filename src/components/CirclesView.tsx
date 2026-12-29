@@ -112,6 +112,7 @@ export function CirclesView({
           <Stat
             big={HALL_ORDER.map((h) => day2.filter((c) => c.booth?.hall === h).length).join(" · ")}
             label={HALL_ORDER.map((h) => HALL_NAME[h]).join(" · ")}
+            dense
           />
           <Stat big={String(shikishiCount)} label={t.circles.statShikishi} onClick={onShikishi} />
           <Stat big={`${doneCount} / ${day2.length}`} label={t.circles.statDone} />
@@ -249,10 +250,11 @@ export function CirclesView({
   );
 }
 
-function Stat({ big, label, onClick }: { big: string; label: string; onClick?: () => void }) {
+/** `dense` sets the figure a size smaller: five hall counts in a row would not fit half a phone screen otherwise. */
+function Stat({ big, label, onClick, dense }: { big: string; label: string; onClick?: () => void; dense?: boolean }) {
   const body = (
     <>
-      <p className="text-xl font-extrabold tracking-tight tabular-nums">{big}</p>
+      <p className={`${dense ? "text-lg" : "text-xl"} font-extrabold tracking-tight tabular-nums`}>{big}</p>
       <p className="text-[11px] text-zinc-500 dark:text-zinc-400">{label}</p>
     </>
   );

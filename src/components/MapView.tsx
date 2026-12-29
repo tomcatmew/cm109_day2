@@ -1,22 +1,23 @@
 "use client";
 
-import { Bookmark, Maximize, Minus, Plus } from "lucide-react";
+import { Bookmark, Maximize, Minus, Plus, Store } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { byId } from "@/data/circles";
+import { SPACE } from "@/data/exhibitor";
 import { RECOMMENDATIONS } from "@/data/recommendations";
 import { STOP_COUNT, STOP_NUMBER } from "@/data/route";
 import { useT } from "@/i18n";
 import { useData } from "@/i18n/data";
-import { EAST_ROW, findCell } from "@/lib/halls";
+import { EAST_ROW, describeSpot, findCell } from "@/lib/halls";
 import { useNews } from "@/lib/news";
 import { useIsUnread } from "@/lib/seen";
 import type { PlanState } from "@/lib/store";
-import type { Circle, HallId } from "@/lib/types";
+import type { Booth, Circle, HallId } from "@/lib/types";
 import { HALL_NAME, HALL_ORDER } from "@/lib/types";
 import { boothKey, shikishiAtTable } from "@/lib/util";
 import { BoothPanel } from "./BoothPanel";
 import type { OpenPhotos } from "./ShikishiGallery";
-import { HallMap, layoutHalls, type Marker } from "./HallMap";
+import { DONE_FILL, HallMap, KIND_FILL, layoutHalls, type Marker } from "./HallMap";
 import { BOOKMARK_TEXT, HALL_TONE } from "./bits";
 
 export type MapTab = "east" | HallId;
@@ -28,8 +29,11 @@ const ZOOMS = [1, 1.5, 2, 3, 4, 6];
 const MIN_ZOOM = ZOOMS[0];
 const MAX_ZOOM = ZOOMS[ZOOMS.length - 1];
 const recBooths = new Map(RECOMMENDATIONS.map((r) => [r.id, r.booth]));
+/** My own table as a circle participant. It is on the map as a landmark, not as a stop. */
+const HOME_ID = "my-table";
+const HOME_BOOTH: Booth = { hall: "E7", block: SPACE.island, num: SPACE.table, ab: "a" };
 /** Where a circle or a suggestion sits. A table is the same in every language, so this reads the data as written. */
-const boothOf = (id: string) => byId.get(id)?.booth ?? recBooths.get(id);
+const boothOf = (id: string) => (id === HOME_ID ? HOME_BOOTH : (byId.get(id)?.booth ?? recBooths.get(id)));
 
 /** A point of the drawing (map units) pinned to a spot inside the scroller (px), kept still while the zoom changes. */
 interface Pin {
@@ -113,15 +117,17 @@ export function MapView({
     }
     list.sort((a, b) => boothKey(a.booth).localeCompare(boothKey(b.booth), "ja"));
     let extra = STOP_COUNT;
-    return list.map((m) => ({ ...m, index: STOP_NUMBER.get(m.id) ?? ++extra })).sort((a, b) => a.index - b.index);
-  }, [data, planState, allRecs, selected, news, isUnread]);
+    const numbered = list.map((m) => ({ ...m, index: STOP_NUMBER.get(m.id) ?? ++extra })).sort((a, b) => a.index - b.index);
+    const home: Marker = { id: HOME_ID, booth: HOME_BOOTH, name: t.map.myTable, boothLabel: SPACE.label, kind: "home", done: false, star: false, fresh: false, bookmark: false, index: 0 };
+    return [home, ...numbered];
+  }, [data, planState, allRecs, selected, news, isUnread, t]);
 
   const markers = useMemo(() => allMarkers.filter((m) => halls.includes(m.booth.hall)), [allMarkers, halls]);
   const layout = useMemo(() => layoutHalls(halls), [halls]);
 
   // Zoom 1 shows the whole drawing inside the box; other values multiply that.
   const fitW = box.w ? Math.min(box.w, box.h * (layout.w / layout.h)) : 0;
-  const cellUnits = tab === "W2" ? 88.6 : 76.4;
+  const cellUnits = tab === "W2" ? 88.6 : tab === "E7" ? 78 : 76.4;
   const fitZoom = tab === "east" && box.w > 0 && box.w < 640 ? 2 : 1;
   const focusZoom = ZOOMS.find((z) => (fitW / layout.w) * z * cellUnits >= 22) ?? MAX_ZOOM;
   const z = typeof zoom === "number" ? zoom : zoom === "focus" ? focusZoom : fitZoom;
@@ -310,7 +316,8 @@ export function MapView({
   const selCircle = selected ? data.byId.get(selected) : undefined;
   const selRec = selected ? data.recById.get(selected) : undefined;
   const selMarker = allMarkers.find((m) => m.id === selected);
-  const count = (h: HallId) => allMarkers.filter((m) => m.booth.hall === h).length;
+  /** Circles marked in a hall. My own table is a landmark there, not one of them. */
+  const count = (h: HallId) => allMarkers.filter((m) => m.booth.hall === h && m.kind !== "home").length;
   const single = tab !== "east";
   const close = useCallback(() => onSelect(null), [onSelect]);
   const switchTab = (next: MapTab) => {
@@ -397,6 +404,7 @@ export function MapView({
               <Legend color="#0ea5e9" label={t.map.suggested} />
               <Legend color="#10b981" label={t.map.done} />
               <Legend color="#a1a1aa" label={t.map.uncertain} dashed />
+              {markers.some((m) => m.kind === "home") && <Legend color={KIND_FILL.home} label={t.map.myTable} />}
               <span className="inline-flex items-center gap-1">
                 <Bookmark className={`size-3.5 ${BOOKMARK_TEXT}`} fill="currentColor" aria-hidden />
                 {t.map.bookmark}
@@ -415,10 +423,24 @@ export function MapView({
                 <BoothPanel key={selMarker.id} circle={selCircle} rec={selRec} planState={planState} onClose={close} onImages={onImages} onPhotos={onPhotos} />
               </div>
             )}
+            {selMarker?.kind === "home" && (
+              <section className="card-surface animate-fade-up mt-3 flex items-center gap-3 border-indigo-300 p-3 shadow-md dark:border-indigo-400/40">
+                <Store className="size-5 shrink-0 text-indigo-600 dark:text-indigo-300" aria-hidden />
+                <div className="min-w-0 flex-1 text-sm">
+                  <p className="font-semibold">
+                    {t.map.myTable} · {SPACE.label}
+                  </p>
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400">{describeSpot(HOME_BOOTH, t)}</p>
+                </div>
+                <a href="#exhibit" className="btn-primary !py-1.5">
+                  {t.map.myTableOpen}
+                </a>
+              </section>
+            )}
           </div>
 
           <p className="mt-2 text-[11px] leading-snug text-zinc-500 dark:text-zinc-400">
-            {tab === "east" ? t.map.helpEast : tab === "W2" ? t.map.helpWest : t.map.helpHall}
+            {tab === "east" ? t.map.helpEast : tab === "W2" ? t.map.helpWest : tab === "E7" ? t.map.helpE7 : t.map.helpHall}
             {t.map.help}
             {tab === "east" ? t.map.helpOpenHall : ""}
           </p>
@@ -430,14 +452,15 @@ export function MapView({
             .sort((a, b) => HALL_ORDER.indexOf(a) - HALL_ORDER.indexOf(b))
             .map((h) => {
               const list = markers.filter((m) => m.booth.hall === h);
+              const circles = list.filter((m) => m.kind !== "home").length;
               return (
                 <section key={h} className="card-surface p-3">
                   <h3 className="mb-2 flex items-center gap-2 text-sm font-bold">
                     <span className={`size-2.5 rounded-full ${HALL_TONE[h]}`} />
                     {HALL_NAME[h]}
-                    <span className="font-normal text-zinc-500">{t.map.count(list.length)}</span>
+                    <span className="font-normal text-zinc-500">{t.map.count(circles)}</span>
                   </h3>
-                  {list.length === 0 && <p className="text-sm text-zinc-500">{t.map.empty}</p>}
+                  {circles === 0 && <p className="text-sm text-zinc-500">{t.map.empty}</p>}
                   <ol className="space-y-1">
                     {list.map((m) => (
                       <li key={m.id}>
@@ -450,9 +473,9 @@ export function MapView({
                         >
                           <span
                             className="grid size-6 shrink-0 place-items-center rounded-full text-[11px] font-bold text-white"
-                            style={{ background: m.done ? "#10b981" : m.kind === "mine" ? "#f97316" : m.kind === "rec" ? "#0ea5e9" : "#a1a1aa" }}
+                            style={{ background: m.done ? DONE_FILL : KIND_FILL[m.kind] }}
                           >
-                            {m.done ? "✓" : m.index}
+                            {m.kind === "home" ? <Store className="size-3.5" aria-hidden /> : m.done ? "✓" : m.index}
                           </span>
                           <span className="w-[5.5rem] shrink-0 font-semibold tabular-nums">{m.boothLabel.replace(/^東\d |^西\d /, "").replace(/\s*[(（][^)）]*[)）]$/, "")}</span>
                           <span className={`min-w-0 flex-1 truncate ${m.done ? "text-zinc-400 line-through" : ""}`}>{m.name}</span>

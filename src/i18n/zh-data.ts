@@ -980,8 +980,6 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "The one-per-person limit on 雪ミク 色紙 ends": "雪ミク 色纸每人限 1 张的限制结束",
   "お品書き, with the 色紙 price and limit": "品书（含色纸价格和限购）",
   "No limit on the other 色紙; a friend's small 色紙": "其他色纸不限购；朋友的小色纸",
-  "東7 is not drawn on this site's map. M07b is on the M island, next to the left wall as the official sheet draws it, two islands from K.":
-    "本站的地图没有画 東7。M07b 在 M 岛上，按官方配置图的画法紧挨左侧的墙，是从 K 岛数过去的第二个岛。",
   "Large notes may be refused just after opening: bring ¥1,000 notes and coins.":
     "刚开场时可能不收大额纸币：请带 ¥1,000 纸币和硬币。",
   "The table's poster is the third image of the menu post: look for it.": "摊位上的海报就是品书帖里的第三张图：认准它。",
@@ -1007,8 +1005,8 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "Written bids for the 幕張ちゃん 色紙 close": "幕張ちゃん 色纸的书面出价截止",
   "色紙 rules on FANBOX": "FANBOX 上的色纸规则",
   "The FANBOX article itself": "FANBOX 文章原文",
-  "東7 is not drawn on this site's map. M-25ab is the top corner of the M island, by the left wall: the artist says to look for the toilets.":
-    "本站的地图没有画 東7。M-25ab 在 M 岛最上方的角上，靠左侧的墙：作者说以洗手间为记号。",
+  "M-25ab is the top corner of the M island, by the left wall: the artist says to look for the toilets.":
+    "M-25ab 在 M 岛最上方的角上，靠左侧的墙：作者说以洗手间为记号。",
   "Check your change and your items at the table: a shortage cannot be put right later.":
     "请在摊位上核对找零和物品：事后发现少了无法处理。",
   "Large notes are welcome only from the afternoon, so bring small money in the morning.":
@@ -1135,8 +1133,6 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "The three lottery 色紙": "三张抽选色纸",
   "Sending a win, and the redraw": "寄送和重新抽选",
   "The lottery opens with the hall": "抽选从开场起受理",
-  "東7 is not drawn on this site's map. M-19ab is on the M island, on the side that faces L.":
-    "本站的地图没有画 東7。M-19ab 在 M 岛上，面向 L 岛的那一侧。",
   "Just after opening only the set, the book and the tapestry are sold. Single goods come out in the afternoon, a few of each, announced on X.":
     "刚开场时只卖套组、新刊和挂画。周边单品下午才卖，每种只有少量，会在 X 上通知。",
   "mof's checkout is separate from ヒナギ's, whose table it is.": "这是 ヒナギ 的摊位，mof 和 ヒナギ 分开结账。",
@@ -1589,8 +1585,8 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
     "粉丝数和书签数是 12月29日 04:00 左右在 X 上读取的。后来才加入清单的社团则是当天晚些时候读取的：shimada 和 藤枝雅 是 14:00 左右，けんご 是 15:30 左右——那时它的品书发布还不到两小时，KUMAI 是 16:30 左右，よしまさ、yuzuco、夢月あき、うっきー、ムラカミ 和 ちゃむ 是 23:30 左右。まにゃ、mof、蝶夜、佐倉まさち、けい。、いとぅー、Anna、Dr.MU、フブキ、空色しゅら、ふたばめい 和 佐倉あいぐ。 是 12月30日 00:30 左右读取的；Anna 那一站用的是 生地 品书帖的书签数，ふたばめい 那一站用的是 ふたばみい 品书帖的书签数。かめえぇ〜！、才谷屋龍一、あいすてぃー、われためがね 和 sim 是 12月30日 01:00 左右读取的；才谷屋龍一 没有发布品书，所以那一站用的是你给的那条色纸帖的书签数。书签数取自各社团的品书帖（藤枝雅 取的是 12月28日的第一版品书）；おにのき、チバサ 和 とり姉 取的是色纸或周边的帖子。等待时间是根据这些数字推测的，因为没有人公布排队的长度。",
   "Keep ¥7,000 aside for wins: チバサ ¥6,000 for both sizes, れぇ ¥1,000. 上村なびあ's and 海月たく's 色紙 are free. Add ¥2,000 for いとぅー's and ¥5,000 or ¥10,000 for 蝶夜's if you take their tickets. A われためがね win is ¥300. mof's price is not posted.":
     "为中选预留 ¥7,000：チバサ 大小两张共 ¥6,000，れぇ ¥1,000。上村なびあ 和 海月たく 的色纸是免费的。如果拿了 いとぅー 和 蝶夜 的抽選券，再分别加 ¥2,000 和 ¥5,000 或 ¥10,000。われためがね 中选是 ¥300。mof 的价格没有公布。",
-  "All four are on the M island of 東7: the island beside the left wall on the official sheet, two islands from K. This site's map does not draw 東7, so these stops have no pin.":
-    "四家都在 東7 的 M 岛：按官方配置图是紧挨左侧墙的那个岛，从 K 岛数过去第二个。本站的地图没有画 東7，所以这几站在地图上没有标记。",
+  "All four are on the M island of 東7: the island beside the left wall, two islands from K. Each has its pin on the 東7 map.":
+    "四家都在 東7 的 M 岛：紧挨左侧墙的那个岛，从 K 岛数过去第二个。地图的 東7 页上都有它们的标记。",
   "By the numbering rule on the My table tab, まにゃ (M07b) is on the side of M that faces L, the sixth table below the cross aisle, with かめえぇ〜！ (M09b) two tables above it, and mof (M-19ab) is on the same side, the seventh table above the cross aisle. 蝶夜 (M-25ab) is around the top end of the island, the first table on the wall side: its own map says to look for the toilets.":
     "按「出摊」页里的编号规则，まにゃ（M07b）在 M 岛面向 L 岛的一侧，是横向通道下方的第 6 张桌子，かめえぇ〜！（M09b）在它往上数的第 2 张桌子；mof（M-19ab）在同一侧，是横向通道上方的第 7 张桌子。蝶夜（M-25ab）要绕过岛的上端，是靠墙一侧的第一张桌子：它自己的地图说以洗手间为记号。",
   "まにゃ's and かめえぇ〜！'s 色紙 are first-come and 蝶夜's 抽選券 are limited, so those three cannot wait. No cut-off is posted for mof's 抽選券, only the result at 14:00.":

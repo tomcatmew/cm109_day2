@@ -1,13 +1,14 @@
-export type HallId = "E1" | "E2" | "E3" | "W2";
+export type HallId = "E1" | "E2" | "E3" | "E7" | "W2";
 
 export const HALL_NAME: Record<HallId, string> = {
   E1: "東1",
   E2: "東2",
   E3: "東3",
+  E7: "東7",
   W2: "西2",
 };
 
-export const HALL_ORDER: HallId[] = ["E1", "E2", "E3", "W2"];
+export const HALL_ORDER: HallId[] = ["E1", "E2", "E3", "E7", "W2"];
 
 /** One circle space: hall + block letter + table number + which half of the table. */
 export interface Booth {

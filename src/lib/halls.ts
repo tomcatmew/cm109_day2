@@ -2,7 +2,7 @@ import type { Messages } from "@/i18n/en";
 import type { Booth, HallId } from "./types";
 
 /**
- * Day 2 table layout of the four halls this page needs.
+ * Day 2 table layout of the five halls this page needs.
  *
  * The arrangement (which blocks stand where, how many tables each has, how the numbers run and where
  * the aisles cut the islands) follows the official Comic Market 109 circle-space map published by the
@@ -12,7 +12,8 @@ import type { Booth, HallId } from "./types";
  *
  * Units are arbitrary map units (one table is roughly 94 x 76 in the East halls).
  * Orientation matches the official sheets: the outer (shutter) wall is at the top, the Galleria /
- * Atrium side with the entrances is at the bottom (East) or lower left (West 2).
+ * Atrium side with the entrances is at the bottom (East) or lower left (West 2). 東7 has its own
+ * sheet: the way in is at the bottom left, and the slanted wall is on the right.
  */
 
 export interface Cell {
@@ -22,6 +23,8 @@ export interface Cell {
   y: number;
   w: number;
   h: number;
+  /** Degrees the table is turned about its centre, for the row along 東7's slanted wall. */
+  rot?: number;
 }
 
 export interface MapLabel {
@@ -40,6 +43,8 @@ export interface Hall {
   labels: MapLabel[];
   /** Blocks drawn but not used on Day 2. */
   unused: string[];
+  /** Part of the drawing that lies beyond a wall, as an SVG path: the corner 東7's slanted wall cuts off. */
+  outside?: string;
 }
 
 const key = (block: string, num: number) => `${block}-${num}`;
@@ -72,21 +77,29 @@ const EAST_SEGMENTS: Record<60 | 52 | 48, [number, number][]> = {
 };
 
 /**
- * East-hall island. `xr` is the x of the right-hand column.
- * Numbers run 1 → N/2 up the right column (bottom to top), then N/2+1 → N down the left column.
+ * An island of tables, two columns back to back. `xr` is the x of the right-hand column, `segs` are
+ * the [top y, rows] of the parts the cross aisles cut it into, from top to bottom.
+ * Numbers run 1 → N/2 up the right column (bottom to top), then N/2+1 → N down the left column:
+ * the same rule in every hall drawn here.
  */
-function eastIsland(block: string, xr: number, size: 60 | 52 | 48): Cell[] {
+function island(block: string, xr: number, segs: [number, number][], w: number, row: number): Cell[] {
+  const size = segs.reduce((n, [, rows]) => n + rows, 0) * 2;
   const cells: Cell[] = [];
   let right = size / 2;
   let left = size / 2 + 1;
-  for (const [top, rows] of EAST_SEGMENTS[size]) {
+  for (const [top, rows] of segs) {
     for (let r = 0; r < rows; r++) {
-      const y = top + r * E_ROW;
-      cells.push({ block, num: right--, x: xr, y, w: E_W, h: E_ROW });
-      cells.push({ block, num: left++, x: xr - E_W, y, w: E_W, h: E_ROW });
+      const y = top + r * row;
+      cells.push({ block, num: right--, x: xr, y, w, h: row });
+      cells.push({ block, num: left++, x: xr - w, y, w, h: row });
     }
   }
   return cells;
+}
+
+/** East-hall island of 60, 52 or 48 tables. */
+function eastIsland(block: string, xr: number, size: 60 | 52 | 48): Cell[] {
+  return island(block, xr, EAST_SEGMENTS[size], E_W, E_ROW);
 }
 
 /** A straight run of wall tables: numbers n0..n1 placed evenly from (x0,y0) to (x1,y1). */
@@ -260,28 +273,136 @@ const E3: Hall = {
   ],
 };
 
+/* ---------------------------------------------------------------- East 7 */
+
+const S_W = 93;
+const S_ROW = 78;
+
+/** The upper half (B–M) and the lower half (N–W) of 東7, either side of the central aisle. */
+const S_UPPER: [number, number][] = [
+  [534, 12],
+  [1691, 12],
+];
+const S_LOWER_48: [number, number][] = [
+  [2868, 12],
+  [3986, 12],
+];
+const S_LOWER_46: [number, number][] = [
+  [2868, 12],
+  [3986, 11],
+];
+const S_LOWER_24: [number, number][] = [[2868, 12]];
+const S_LOWER_12: [number, number][] = [[2868, 6]];
+
+const E7_UPPER: [string, number][] = [
+  ["M", 566],
+  ["L", 854],
+  ["K", 1137],
+  ["J", 1415],
+  ["I", 1786],
+  ["H", 2069],
+  ["G", 2338],
+  ["F", 2723],
+  ["E", 2993],
+  ["D", 3266],
+  ["C", 3526],
+  ["B", 3790],
+];
+const E7_LOWER: [string, number, [number, number][]][] = [
+  ["W", 566, S_LOWER_48],
+  ["V", 854, S_LOWER_48],
+  ["U", 1137, S_LOWER_48],
+  ["T", 1415, S_LOWER_48],
+  ["S", 1786, S_LOWER_46],
+  ["R", 2076, S_LOWER_46],
+  ["Q", 2354, S_LOWER_46],
+  ["P", 2717, S_LOWER_24],
+  ["O", 2993, S_LOWER_24],
+  ["N", 3265, S_LOWER_12],
+];
+
+/** Tables along 東7's slanted wall stand at this angle, and are this long and this deep. */
+const SLANT_ROT = -57.6;
+const SLANT_W = 104;
+const SLANT_H = 68;
+
+/** A run of turned wall tables: numbers n0..n1 with their centres placed evenly from (x0,y0) to (x1,y1). */
+type Slant = [n0: number, n1: number, x0: number, y0: number, x1: number, y1: number];
+
+function slantRuns(block: string, runs: Slant[]): Cell[] {
+  const cells: Cell[] = [];
+  for (const [n0, n1, x0, y0, x1, y1] of runs) {
+    const count = n1 - n0;
+    for (let i = 0; i <= count; i++) {
+      const t = count === 0 ? 0 : i / count;
+      cells.push({
+        block,
+        num: n0 + i,
+        x: x0 + (x1 - x0) * t - SLANT_W / 2,
+        y: y0 + (y1 - y0) * t - SLANT_H / 2,
+        w: SLANT_W,
+        h: SLANT_H,
+        rot: SLANT_ROT,
+      });
+    }
+  }
+  return cells;
+}
+
+/** 東7's walls: the frame of its drawing, and the two ends of the slanted wall on the right. */
+const E7_BOX = { x0: 50, y0: 90, x1: 5290, y1: 5310 };
+const E7_SLANT = { top: 1068, bottom: 2653 };
+
+const E7: Hall = {
+  id: "E7",
+  name: "東7",
+  w: 5340,
+  h: 5400,
+  // Printed on the official sheet: 「N・O」ブロック3日目はありません. Day 2 uses every block.
+  unused: [],
+  outside: `M${E7_BOX.x1} ${E7_SLANT.top}V${E7_BOX.y1 - 60}a60 60 0 0 1 -60 60H${E7_SLANT.bottom}z`,
+  cells: [
+    ...slantRuns("A", [
+      [1, 4, 2696, 4931, 2864, 4666],
+      [5, 8, 2951, 4535, 3119, 4271],
+      [9, 11, 3337, 3928, 3449, 3751],
+      [12, 15, 3577, 3558, 3746, 3291],
+      [16, 18, 3851, 3122, 3963, 2945],
+    ]),
+    ...wallRuns("A", [
+      [19, 22, 2795, 232, 2435, 232, 120, 74],
+      [23, 26, 1631, 230, 1267, 230, 121, 74],
+      [27, 30, 1056, 230, 703, 230, 118, 74],
+      [31, 34, 506, 230, 155, 230, 117, 74],
+      [35, 38, 122, 3215, 122, 3534, 79, 106],
+      [39, 42, 121, 3683, 121, 4003, 79, 106],
+      [43, 44, 122, 4154, 122, 4260, 79, 107],
+      [45, 48, 120, 4565, 120, 4884, 79, 106],
+    ]),
+    ...E7_UPPER.flatMap(([b, xr]) => island(b, xr, S_UPPER, S_W, S_ROW)),
+    ...E7_LOWER.flatMap(([b, xr, segs]) => island(b, xr, segs, S_W, S_ROW)),
+  ],
+  labels: [
+    ...E7_UPPER.map(([b, xr]) => ({ text: b, x: xr, y: 1579, kind: "block" as const })),
+    ...E7_LOWER.map(([b, xr, segs]) => ({ text: b, x: xr, y: segs === S_LOWER_12 ? 3445 : 3894, kind: "block" as const })),
+    { text: "A", x: 2093, y: 266, kind: "wall" },
+    { text: "A", x: 300, y: 4464, kind: "wall" },
+    { text: "A", x: 2800, y: 4496, kind: "wall" },
+    { text: "WC", x: 265, y: 1000, kind: "wc" },
+    { text: "地区本部・販売", x: 430, y: 5095, kind: "place" },
+    { text: "サークル窓口・インフォメーション", x: 1900, y: 5095, kind: "place" },
+    { text: "ゆうパック", x: 4700, y: 400, kind: "place" },
+  ],
+};
+
 /* ---------------------------------------------------------------- West 2 */
 
 const W_W = 123;
 const W_ROW = 88.6;
 
-/**
- * West-hall island: `segs` are [top y, rows] from top to bottom.
- * Numbers run 1 → N/2 up the right column, then N/2+1 → N down the left column (same rule as East).
- */
+/** West-hall island: `segs` are [top y, rows] from top to bottom. */
 function westIsland(block: string, xr: number, segs: [number, number][]): Cell[] {
-  const size = segs.reduce((n, [, rows]) => n + rows, 0) * 2;
-  const cells: Cell[] = [];
-  let right = size / 2;
-  let left = size / 2 + 1;
-  for (const [top, rows] of segs) {
-    for (let r = 0; r < rows; r++) {
-      const y = top + r * W_ROW;
-      cells.push({ block, num: right--, x: xr, y, w: W_W, h: W_ROW });
-      cells.push({ block, num: left++, x: xr - W_W, y, w: W_W, h: W_ROW });
-    }
-  }
-  return cells;
+  return island(block, xr, segs, W_W, W_ROW);
 }
 
 const W_LOWER: [number, number][] = [
@@ -377,13 +498,16 @@ const W2: Hall = {
   ],
 };
 
-export const HALLS: Record<HallId, Hall> = { E1, E2, E3, W2 };
+export const HALLS: Record<HallId, Hall> = { E1, E2, E3, E7, W2 };
+
+const index = (hall: Hall) => new Map(hall.cells.map((c) => [key(c.block, c.num), c]));
 
 const INDEX: Record<HallId, Map<string, Cell>> = {
-  E1: new Map(E1.cells.map((c) => [key(c.block, c.num), c])),
-  E2: new Map(E2.cells.map((c) => [key(c.block, c.num), c])),
-  E3: new Map(E3.cells.map((c) => [key(c.block, c.num), c])),
-  W2: new Map(W2.cells.map((c) => [key(c.block, c.num), c])),
+  E1: index(E1),
+  E2: index(E2),
+  E3: index(E3),
+  E7: index(E7),
+  W2: index(W2),
 };
 
 export function findCell(booth: Booth): Cell | undefined {
@@ -393,14 +517,18 @@ export function findCell(booth: Booth): Cell | undefined {
 /** Left-to-right order of the East halls as they stand in the building (and on the official sheet). */
 export const EAST_ROW: HallId[] = ["E3", "E2", "E1"];
 
+/** The block that lines the walls: ア in 東1–3, あ in 西2, A in 東7. */
+export const isWall = (booth: Booth) => booth.block === "ア" || booth.block === "あ" || booth.block === "A";
+
 /** Where a booth sits, in words: wall or island, which side, how far along. */
 export function describeSpot(booth: Booth, t: Messages): string {
   const hall = HALLS[booth.hall];
   const cell = findCell(booth);
   if (!cell) return "";
-  const wall = booth.block === "ア" || booth.block === "あ";
   const vertical = cell.h > cell.w;
-  if (wall) {
+  if (isWall(booth)) {
+    // Only the tables along 東7's slanted wall are turned, and that wall is the right-hand one.
+    if (cell.rot) return t.spot.wallRight;
     if (!vertical) return cell.y < hall.h / 2 ? t.spot.wallTop : t.spot.wallBottom;
     return cell.x < hall.w / 2 ? t.spot.wallLeft : t.spot.wallRight;
   }
