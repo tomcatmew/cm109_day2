@@ -1,28 +1,31 @@
 "use client";
 
-import { LayoutGrid, Map as MapIcon, Palette, Route as RouteIcon, Sparkles } from "lucide-react";
-import { useCallback, useState } from "react";
-import { CIRCLES, byId } from "@/data/circles";
-import { EVENT, OFFICIAL_LINKS } from "@/data/event";
-import { RECOMMENDATIONS } from "@/data/recommendations";
+import { LayoutGrid, Map as MapIcon, Palette, Route as RouteIcon, Sparkles, Store } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { useT } from "@/i18n";
+import { useData } from "@/i18n/data";
+import { HTML_LANG, storedLang, useLang } from "@/lib/lang";
 import { plan, usePlan } from "@/lib/store";
 import type { Circle } from "@/lib/types";
 import { useHash } from "@/lib/useMounted";
 import { CircleDetail } from "./CircleDetail";
 import { CirclesView } from "./CirclesView";
+import { ExhibitorView } from "./ExhibitorView";
 import { Lightbox, type LightboxState } from "./Lightbox";
 import { MapView, type MapTab, type MapZoom } from "./MapView";
 import { RecsView } from "./RecsView";
 import { RouteView } from "./RouteView";
 import { ShikishiView } from "./ShikishiView";
-import { Ext, ThemeToggle } from "./bits";
+import { Ext, LangToggle, ThemeToggle } from "./bits";
 
+/** The tabs. Their names are in the message catalogs, under `nav`. */
 const VIEWS = [
-  { id: "circles", label: "Circles", icon: LayoutGrid },
-  { id: "route", label: "Route", icon: RouteIcon },
-  { id: "shikishi", label: "色紙", icon: Palette },
-  { id: "map", label: "Map", icon: MapIcon },
-  { id: "similar", label: "Similar", icon: Sparkles },
+  { id: "circles", icon: LayoutGrid },
+  { id: "route", icon: RouteIcon },
+  { id: "shikishi", icon: Palette },
+  { id: "map", icon: MapIcon },
+  { id: "similar", icon: Sparkles },
+  { id: "exhibit", icon: Store },
 ] as const;
 
 type View = (typeof VIEWS)[number]["id"];
@@ -33,6 +36,27 @@ export function App() {
   const hash = useHash();
   const view: View = isView(hash) ? hash : "circles";
   const planState = usePlan();
+  const lang = useLang();
+  const t = useT();
+  const data = useData();
+
+  // The server always sends Chinese. Once the text on screen is in the visitor's language, say so
+  // on <html> and in the tab title, and show the page if the boot script was holding it back.
+  useEffect(() => {
+    const root = document.documentElement;
+    root.lang = HTML_LANG[lang];
+    if (lang === storedLang()) root.classList.remove("lang-wait");
+    // Next.js puts back the <title> it rendered on the server (the Chinese one) when its metadata
+    // settles after hydration, so the title is written again whenever something else changes it.
+    const title = t.meta.title;
+    const keep = () => {
+      if (document.title !== title) document.title = title;
+    };
+    keep();
+    const watcher = new MutationObserver(keep);
+    watcher.observe(document.head, { childList: true, subtree: true, characterData: true });
+    return () => watcher.disconnect();
+  }, [lang, t]);
 
   const [openId, setOpenId] = useState<string | null>(null);
   const [lightbox, setLightbox] = useState<LightboxState | null>(null);
@@ -47,7 +71,7 @@ export function App() {
 
   const showOnMap = useCallback(
     (id: string) => {
-      const booth = byId.get(id)?.booth ?? RECOMMENDATIONS.find((r) => r.id === id)?.booth;
+      const booth = data.byId.get(id)?.booth ?? data.recById.get(id)?.booth;
       if (!booth) return;
       setMapTab(booth.hall);
       setMapZoom("focus");
@@ -55,7 +79,7 @@ export function App() {
       setOpenId(null);
       go("map");
     },
-    [go],
+    [go, data],
   );
 
   const openImages = useCallback((c: Circle, index: number) => {
@@ -66,8 +90,8 @@ export function App() {
   const closeLightbox = useCallback(() => setLightbox(null), []);
   const setLightboxIndex = useCallback((i: number) => setLightbox((s) => (s ? { ...s, index: i } : s)), []);
 
-  const open = openId ? byId.get(openId) : undefined;
-  const day2 = CIRCLES.filter((c) => c.status === "day2").length;
+  const open = openId ? data.byId.get(openId) : undefined;
+  const day2 = data.circles.filter((c) => c.status === "day2").length;
 
   return (
     <>
@@ -76,29 +100,28 @@ export function App() {
           <button type="button" onClick={() => go("circles")} className="flex items-center gap-2 text-left">
             <span className="grid size-8 place-items-center rounded-xl bg-brand-500 text-sm font-black text-white shadow-sm shadow-brand-500/30">C</span>
             <span className="leading-tight">
-              <span className="block text-sm font-extrabold tracking-tight">C109 Day 2</span>
-              <span className="block text-[11px] text-zinc-500 dark:text-zinc-400">
-                {EVENT.dateLabel} · {day2} circles
-              </span>
+              <span className="block text-sm font-extrabold tracking-tight">{t.header.brand}</span>
+              <span className="block text-[11px] text-zinc-500 dark:text-zinc-400">{t.header.sub(data.event.dateLabel, day2)}</span>
             </span>
           </button>
-          <nav className="ml-auto hidden items-center gap-1 md:flex" aria-label="Sections">
+          <nav className="ml-auto hidden items-center gap-0.5 md:flex lg:gap-1" aria-label={t.nav.label}>
             {VIEWS.map((v) => (
               <button
                 key={v.id}
                 type="button"
                 onClick={() => go(v.id)}
                 aria-current={view === v.id ? "page" : undefined}
-                className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-sm font-semibold transition ${
+                className={`inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-sm font-semibold whitespace-nowrap transition lg:px-3 ${
                   view === v.id ? "bg-brand-500 text-white shadow-sm shadow-brand-500/30" : "text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-white/10"
                 }`}
               >
                 <v.icon className="size-4" />
-                {v.label}
+                {t.nav[v.id]}
               </button>
             ))}
           </nav>
-          <div className="ml-auto md:ml-1">
+          <div className="ml-auto flex items-center md:ml-1">
+            <LangToggle />
             <ThemeToggle />
           </div>
         </div>
@@ -123,38 +146,36 @@ export function App() {
           />
         )}
         {view === "similar" && <RecsView planState={planState} onMap={showOnMap} />}
+        {view === "exhibit" && <ExhibitorView />}
 
         <footer className="mx-auto mt-10 max-w-6xl px-3 text-xs leading-relaxed text-zinc-500 sm:px-4 dark:text-zinc-400">
           <div className="border-t border-zinc-200/80 pt-4 dark:border-white/10">
-            <p>
-              A personal planner, not an official Comic Market page. Booths, prices and 色紙 rules were read from each artist&apos;s own X posts on 28–29 Dec 2026
-              and can change — the linked post is always the authority. お品書き images are loaded from X and belong to their artists.
-            </p>
+            <p>{t.footer.disclaimer}</p>
             <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
-              {OFFICIAL_LINKS.map((l) => (
+              {data.officialLinks.map((l) => (
                 <Ext key={l.url} href={l.url} className="font-semibold text-zinc-600 underline underline-offset-2 hover:text-brand-600 dark:text-zinc-300">
                   {l.label}
                 </Ext>
               ))}
             </p>
             <p className="mt-2">
-              Stars, check marks and memos are saved in this browser only.{" "}
+              {t.footer.saved}{" "}
               <button
                 type="button"
                 className="font-semibold underline underline-offset-2 hover:text-rose-600"
                 onClick={() => {
-                  if (window.confirm("Clear all stars, check marks, memos and added suggestions on this device?")) plan.reset();
+                  if (window.confirm(t.footer.resetConfirm)) plan.reset();
                 }}
               >
-                Reset my checklist
+                {t.footer.reset}
               </button>
             </p>
           </div>
         </footer>
       </main>
 
-      <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-zinc-200/80 bg-[var(--bg)]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden dark:border-white/10" aria-label="Sections">
-        <div className="grid grid-cols-5">
+      <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-zinc-200/80 bg-[var(--bg)]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden dark:border-white/10" aria-label={t.nav.label}>
+        <div className="grid grid-cols-6">
           {VIEWS.map((v) => (
             <button
               key={v.id}
@@ -164,7 +185,7 @@ export function App() {
               className={`flex flex-col items-center gap-0.5 py-2 text-[11px] font-semibold ${view === v.id ? "text-brand-600 dark:text-brand-400" : "text-zinc-500 dark:text-zinc-400"}`}
             >
               <v.icon className="size-5" />
-              {v.label}
+              {t.nav[v.id]}
             </button>
           ))}
         </div>

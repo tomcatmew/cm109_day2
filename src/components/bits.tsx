@@ -1,6 +1,8 @@
 "use client";
 
 import { Check, Moon, Star, Sun } from "lucide-react";
+import { useT } from "@/i18n";
+import { setLang, useLang } from "@/lib/lang";
 import type { HallId, ItemKind } from "@/lib/types";
 import { HALL_NAME } from "@/lib/types";
 
@@ -31,15 +33,6 @@ export function HallDot({ hall }: { hall: HallId }) {
   return <span className={`inline-block size-2 rounded-full ${HALL_TONE[hall]}`} aria-label={HALL_NAME[hall]} />;
 }
 
-const KIND_LABEL: Record<ItemKind, string> = {
-  new: "新刊",
-  set: "セット",
-  old: "既刊",
-  goods: "グッズ",
-  free: "特典",
-  consign: "委託",
-};
-
 const KIND_TONE: Record<ItemKind, string> = {
   new: "bg-brand-500 text-white",
   set: "bg-rose-500 text-white",
@@ -50,14 +43,16 @@ const KIND_TONE: Record<ItemKind, string> = {
 };
 
 export function KindTag({ kind }: { kind: ItemKind }) {
+  const t = useT();
   return (
     <span className={`inline-flex shrink-0 items-center rounded-md px-1.5 py-0.5 text-[10px] leading-none font-bold ${KIND_TONE[kind]}`}>
-      {KIND_LABEL[kind]}
+      {t.kind[kind]}
     </span>
   );
 }
 
 export function StarButton({ on, onClick, size = "md" }: { on: boolean; onClick: () => void; size?: "sm" | "md" }) {
+  const t = useT();
   const box = size === "sm" ? "size-8" : "size-9";
   return (
     <button
@@ -67,8 +62,8 @@ export function StarButton({ on, onClick, size = "md" }: { on: boolean; onClick:
         onClick();
       }}
       aria-pressed={on}
-      aria-label={on ? "Remove star" : "Star as must-buy"}
-      title={on ? "Starred as must-buy" : "Star as must-buy"}
+      aria-label={on ? t.buttons.starOn : t.buttons.starOff}
+      title={on ? t.buttons.starOnTitle : t.buttons.starOff}
       className={`grid ${box} shrink-0 place-items-center rounded-xl border transition active:scale-95 ${
         on
           ? "border-amber-400 bg-amber-400 text-white shadow-sm shadow-amber-400/30"
@@ -81,6 +76,7 @@ export function StarButton({ on, onClick, size = "md" }: { on: boolean; onClick:
 }
 
 export function DoneButton({ on, onClick, size = "md" }: { on: boolean; onClick: () => void; size?: "sm" | "md" }) {
+  const t = useT();
   const box = size === "sm" ? "size-8" : "size-9";
   return (
     <button
@@ -90,8 +86,8 @@ export function DoneButton({ on, onClick, size = "md" }: { on: boolean; onClick:
         onClick();
       }}
       aria-pressed={on}
-      aria-label={on ? "Mark as not done" : "Mark as done"}
-      title={on ? "Done" : "Mark as done"}
+      aria-label={on ? t.buttons.doneOn : t.buttons.doneOff}
+      title={on ? t.buttons.doneOnTitle : t.buttons.doneOff}
       className={`grid ${box} shrink-0 place-items-center rounded-xl border transition active:scale-95 ${
         on
           ? "border-emerald-500 bg-emerald-500 text-white shadow-sm shadow-emerald-500/30"
@@ -104,6 +100,7 @@ export function DoneButton({ on, onClick, size = "md" }: { on: boolean; onClick:
 }
 
 export function ThemeToggle() {
+  const t = useT();
   const toggle = () => {
     const dark = !document.documentElement.classList.contains("dark");
     document.documentElement.classList.toggle("dark", dark);
@@ -117,12 +114,31 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label="Toggle dark mode"
-      title="Toggle dark mode"
+      aria-label={t.header.theme}
+      title={t.header.theme}
       className="grid size-9 place-items-center rounded-xl text-zinc-600 transition hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-white/10"
     >
       <Sun className="hidden size-[18px] dark:block" />
       <Moon className="size-[18px] dark:hidden" />
+    </button>
+  );
+}
+
+/** Switches between Chinese and English. The button is labelled with the language it switches to. */
+export function LangToggle() {
+  const t = useT();
+  const lang = useLang();
+  const other = lang === "zh" ? "en" : "zh";
+  return (
+    <button
+      type="button"
+      onClick={() => setLang(other)}
+      lang={other === "zh" ? "zh-CN" : "en"}
+      aria-label={t.header.langLabel}
+      title={t.header.langLabel}
+      className="grid h-9 min-w-9 place-items-center rounded-xl px-2 text-[13px] font-bold text-zinc-600 transition hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-white/10"
+    >
+      {t.header.langButton}
     </button>
   );
 }

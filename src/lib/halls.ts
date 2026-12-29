@@ -1,3 +1,4 @@
+import type { Messages } from "@/i18n/en";
 import type { Booth, HallId } from "./types";
 
 /**
@@ -393,21 +394,21 @@ export function findCell(booth: Booth): Cell | undefined {
 export const EAST_ROW: HallId[] = ["E3", "E2", "E1"];
 
 /** Where a booth sits, in words: wall or island, which side, how far along. */
-export function describeSpot(booth: Booth): string {
+export function describeSpot(booth: Booth, t: Messages): string {
   const hall = HALLS[booth.hall];
   const cell = findCell(booth);
   if (!cell) return "";
   const wall = booth.block === "ア" || booth.block === "あ";
   const vertical = cell.h > cell.w;
   if (wall) {
-    if (!vertical) return cell.y < hall.h / 2 ? "Wall table on the top (outer) wall of the map" : "Wall table on the bottom wall of the map";
-    return cell.x < hall.w / 2 ? "Wall table on the left wall of the map" : "Wall table on the right wall of the map";
+    if (!vertical) return cell.y < hall.h / 2 ? t.spot.wallTop : t.spot.wallBottom;
+    return cell.x < hall.w / 2 ? t.spot.wallLeft : t.spot.wallRight;
   }
   const same = hall.cells.filter((c) => c.block === booth.block);
   const minX = Math.min(...same.map((c) => c.x));
   const side = cell.x > minX + 1 ? "right" : "left";
   const ys = same.map((c) => c.y);
-  const t = (cell.y - Math.min(...ys)) / (Math.max(...ys) - Math.min(...ys) || 1);
-  const where = t < 0.2 ? "near the top end" : t > 0.8 ? "near the bottom end" : t < 0.5 ? "upper middle" : "lower middle";
-  return `Island ${booth.block}, ${side} column, ${where} (as drawn on the map)`;
+  const along = (cell.y - Math.min(...ys)) / (Math.max(...ys) - Math.min(...ys) || 1);
+  const where = along < 0.2 ? "top" : along > 0.8 ? "bottom" : along < 0.5 ? "upper" : "lower";
+  return t.spot.island(booth.block, side, where);
 }

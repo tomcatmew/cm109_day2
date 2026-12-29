@@ -2,10 +2,11 @@
 
 import { Maximize, Minus, Plus } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { CIRCLES, byId } from "@/data/circles";
-import { MAP_CREDIT } from "@/data/event";
+import { byId } from "@/data/circles";
 import { RECOMMENDATIONS } from "@/data/recommendations";
 import { STOP_COUNT, STOP_NUMBER } from "@/data/route";
+import { useT } from "@/i18n";
+import { useData } from "@/i18n/data";
 import { EAST_ROW, findCell } from "@/lib/halls";
 import type { PlanState } from "@/lib/store";
 import type { Circle, HallId } from "@/lib/types";
@@ -23,7 +24,9 @@ export type MapZoom = number | "fit" | "focus";
 const ZOOMS = [1, 1.5, 2, 3, 4, 6];
 const MIN_ZOOM = ZOOMS[0];
 const MAX_ZOOM = ZOOMS[ZOOMS.length - 1];
-const recById = new Map(RECOMMENDATIONS.map((r) => [r.id, r]));
+const recBooths = new Map(RECOMMENDATIONS.map((r) => [r.id, r.booth]));
+/** Where a circle or a suggestion sits. A table is the same in every language, so this reads the data as written. */
+const boothOf = (id: string) => byId.get(id)?.booth ?? recBooths.get(id);
 
 /** A point of the drawing (map units) pinned to a spot inside the scroller (px), kept still while the zoom changes. */
 interface Pin {
@@ -54,6 +57,8 @@ export function MapView({
   planState: PlanState;
   onImages: (c: Circle, index: number) => void;
 }) {
+  const t = useT();
+  const data = useData();
   const [allRecs, setAllRecs] = useState(false);
   const [box, setBox] = useState({ w: 0, h: 0 });
   const scroller = useRef<HTMLDivElement>(null);
@@ -67,7 +72,7 @@ export function MapView({
    */
   const allMarkers = useMemo<Marker[]>(() => {
     const list: Omit<Marker, "index">[] = [];
-    for (const c of CIRCLES) {
+    for (const c of data.circles) {
       if (!c.booth || (c.status !== "day2" && c.status !== "online")) continue;
       list.push({
         id: c.id,
@@ -79,7 +84,7 @@ export function MapView({
         star: !!planState.star[c.id],
       });
     }
-    for (const r of RECOMMENDATIONS) {
+    for (const r of data.recs) {
       if (!allRecs && !planState.added[r.id] && r.id !== selected) continue;
       list.push({
         id: r.id,
@@ -94,7 +99,7 @@ export function MapView({
     list.sort((a, b) => boothKey(a.booth).localeCompare(boothKey(b.booth), "ja"));
     let extra = STOP_COUNT;
     return list.map((m) => ({ ...m, index: STOP_NUMBER.get(m.id) ?? ++extra })).sort((a, b) => a.index - b.index);
-  }, [planState, allRecs, selected]);
+  }, [data, planState, allRecs, selected]);
 
   const markers = useMemo(() => allMarkers.filter((m) => halls.includes(m.booth.hall)), [allMarkers, halls]);
   const layout = useMemo(() => layoutHalls(halls), [halls]);
@@ -218,7 +223,7 @@ export function MapView({
     const key = `${tab}:${selected ?? ""}`;
     if (centred.current === key) return;
     centred.current = key;
-    const booth = selected ? (byId.get(selected)?.booth ?? recById.get(selected)?.booth) : undefined;
+    const booth = selected ? boothOf(selected) : undefined;
     const off = booth && layout.placed.find((p) => p.hall === booth.hall);
     const cell = booth && findCell(booth);
     if (!off || !cell) return;
@@ -244,7 +249,7 @@ export function MapView({
     let by = top > want || top < 64 ? top - want : 0;
 
     // Where the table will be on screen once the map has finished centring on it.
-    const booth = byId.get(selected)?.booth ?? recById.get(selected)?.booth;
+    const booth = boothOf(selected);
     const off = booth && layout.placed.find((p) => p.hall === booth.hall);
     const cell = booth && findCell(booth);
     if (off && cell && pxPerUnit) {
@@ -287,18 +292,18 @@ export function MapView({
     drag.current = null;
   };
 
-  const selCircle = selected ? byId.get(selected) : undefined;
-  const selRec = selected ? recById.get(selected) : undefined;
+  const selCircle = selected ? data.byId.get(selected) : undefined;
+  const selRec = selected ? data.recById.get(selected) : undefined;
   const selMarker = allMarkers.find((m) => m.id === selected);
   const count = (h: HallId) => allMarkers.filter((m) => m.booth.hall === h).length;
   const single = tab !== "east";
   const close = useCallback(() => onSelect(null), [onSelect]);
-  const switchTab = (t: MapTab) => {
-    setTab(t);
+  const switchTab = (next: MapTab) => {
+    setTab(next);
     setZoom("fit");
     // A selection that is not in the hall being opened would leave its details under the wrong map.
     const hall = selMarker?.booth.hall;
-    if (hall && t !== "east" && t !== hall) onSelect(null);
+    if (hall && next !== "east" && next !== hall) onSelect(null);
   };
   /** Zoom from a button: the middle of the view stays put. */
   const zoomTo = (next: MapZoom | undefined) => {
@@ -314,7 +319,7 @@ export function MapView({
     <div className="mx-auto w-full max-w-6xl px-3 pt-4 sm:px-4">
       <div className="no-scrollbar -mx-3 mb-2 flex gap-1.5 overflow-x-auto px-3 sm:mx-0 sm:px-0">
         <button type="button" onClick={() => switchTab("east")} className={`chip shrink-0 ${tab === "east" ? "chip-on" : "chip-off"}`}>
-          東1–3<span className="hidden sm:inline"> overview</span>
+          東1–3<span className="hidden sm:inline">{t.map.overview}</span>
         </button>
         {HALL_ORDER.map((h) => (
           <button key={h} type="button" onClick={() => switchTab(h)} className={`chip shrink-0 ${tab === h ? "chip-on" : "chip-off"}`}>
@@ -328,7 +333,7 @@ export function MapView({
       <div className="mb-2 flex items-center gap-2">
         <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-300">
           <input type="checkbox" className="size-4 accent-sky-500" checked={allRecs} onChange={(e) => setAllRecs(e.target.checked)} />
-          Show all suggestions
+          {t.map.allRecs}
         </label>
         <div className="ml-auto flex items-center gap-1">
           <button
@@ -336,16 +341,16 @@ export function MapView({
             className="btn-ghost !px-2.5 !py-1.5"
             onClick={() => zoomTo("fit")}
             disabled={Math.abs(z - fitZoom) < 0.005}
-            aria-label="Fit the whole map"
-            title="Fit the whole map"
+            aria-label={t.map.fit}
+            title={t.map.fit}
           >
             <Maximize className="size-4" />
           </button>
-          <button type="button" className="btn-ghost !px-2.5 !py-1.5" onClick={() => zoomTo(stepOut)} disabled={stepOut === undefined} aria-label="Zoom out">
+          <button type="button" className="btn-ghost !px-2.5 !py-1.5" onClick={() => zoomTo(stepOut)} disabled={stepOut === undefined} aria-label={t.map.zoomOut}>
             <Minus className="size-4" />
           </button>
           <span className="w-9 text-center text-xs font-semibold tabular-nums text-zinc-500">{Math.round(z * 10) / 10}×</span>
-          <button type="button" className="btn-ghost !px-2.5 !py-1.5" onClick={() => zoomTo(stepIn)} disabled={stepIn === undefined} aria-label="Zoom in">
+          <button type="button" className="btn-ghost !px-2.5 !py-1.5" onClick={() => zoomTo(stepIn)} disabled={stepIn === undefined} aria-label={t.map.zoomIn}>
             <Plus className="size-4" />
           </button>
         </div>
@@ -373,10 +378,10 @@ export function MapView({
               <HallMap halls={halls} markers={markers} selected={selected} onSelect={onSelect} pxPerUnit={pxPerUnit} widthPx={widthPx} />
             </div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-zinc-200/80 px-3 py-2 text-xs text-zinc-600 dark:border-white/10 dark:text-zinc-300">
-              <Legend color="#f97316" label="My circles" />
-              <Legend color="#0ea5e9" label="Suggested" />
-              <Legend color="#10b981" label="Done" />
-              <Legend color="#a1a1aa" label="Uncertain" dashed />
+              <Legend color="#f97316" label={t.map.mine} />
+              <Legend color="#0ea5e9" label={t.map.suggested} />
+              <Legend color="#10b981" label={t.map.done} />
+              <Legend color="#a1a1aa" label={t.map.uncertain} dashed />
             </div>
           </div>
 
@@ -390,13 +395,9 @@ export function MapView({
           </div>
 
           <p className="mt-2 text-[11px] leading-snug text-zinc-500 dark:text-zinc-400">
-            {tab === "east"
-              ? "東3 · 東2 · 東1 stand side by side in this order, with the outer shutter wall at the top and the Galleria (entrances) at the bottom. "
-              : tab === "W2"
-                ? "西2 wraps around the Atrium (lower left on this drawing). The 「き」 island is not used on Day 2. Each box is one table (a and b share it). "
-                : "Outer shutter wall at the top, Galleria side at the bottom. Each box is one table (a and b share it). "}
-            The numbers on my circles are their stops on the Route tab. Tap a number or a coloured table and what that circle sells opens under the map. Zoom with the mouse wheel or + and − (table numbers appear as you
-            zoom in), and drag the map to move it.{tab === "east" ? " Open one hall with the buttons above the map." : ""}
+            {tab === "east" ? t.map.helpEast : tab === "W2" ? t.map.helpWest : t.map.helpHall}
+            {t.map.help}
+            {tab === "east" ? t.map.helpOpenHall : ""}
           </p>
         </div>
 
@@ -411,9 +412,9 @@ export function MapView({
                   <h3 className="mb-2 flex items-center gap-2 text-sm font-bold">
                     <span className={`size-2.5 rounded-full ${HALL_TONE[h]}`} />
                     {HALL_NAME[h]}
-                    <span className="font-normal text-zinc-500">{list.length} circles</span>
+                    <span className="font-normal text-zinc-500">{t.map.count(list.length)}</span>
                   </h3>
-                  {list.length === 0 && <p className="text-sm text-zinc-500">Nothing marked in this hall.</p>}
+                  {list.length === 0 && <p className="text-sm text-zinc-500">{t.map.empty}</p>}
                   <ol className="space-y-1">
                     {list.map((m) => (
                       <li key={m.id}>
@@ -430,7 +431,7 @@ export function MapView({
                           >
                             {m.done ? "✓" : m.index}
                           </span>
-                          <span className="w-[5.5rem] shrink-0 font-semibold tabular-nums">{m.boothLabel.replace(/^東\d |^西\d /, "").replace(" (planned)", "")}</span>
+                          <span className="w-[5.5rem] shrink-0 font-semibold tabular-nums">{m.boothLabel.replace(/^東\d |^西\d /, "").replace(/\s*[(（][^)）]*[)）]$/, "")}</span>
                           <span className={`min-w-0 flex-1 truncate ${m.done ? "text-zinc-400 line-through" : ""}`}>{m.name}</span>
                           {m.star && <span className="text-amber-500">★</span>}
                         </button>
@@ -442,7 +443,7 @@ export function MapView({
             })}
         </div>
       </div>
-      <p className="mt-4 text-[11px] leading-snug text-zinc-500 dark:text-zinc-400">{MAP_CREDIT}</p>
+      <p className="mt-4 text-[11px] leading-snug text-zinc-500 dark:text-zinc-400">{data.mapCredit}</p>
     </div>
   );
 }

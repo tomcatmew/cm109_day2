@@ -1,6 +1,7 @@
 "use client";
 
 import { memo, useMemo } from "react";
+import { useT } from "@/i18n";
 import { HALLS, findCell, type Cell, type Hall } from "@/lib/halls";
 import type { Booth, HallId } from "@/lib/types";
 
@@ -200,6 +201,7 @@ function placeLabels(badges: BadgePos[], named: Set<string>, placed: Placed[], r
  * Memoised so zooming with the wheel only redraws the markers on top.
  */
 const HallLayer = memo(function HallLayer({ id, ox, oy, showNumbers, multi }: { id: HallId; ox: number; oy: number; showNumbers: boolean; multi: boolean }) {
+  const t = useT();
   const hall = HALLS[id];
   const [x0, y0, x1, y1] = VIEW[id];
   const paths = hallPaths(hall);
@@ -220,7 +222,7 @@ const HallLayer = memo(function HallLayer({ id, ox, oy, showNumbers, multi }: { 
       </text>
       {id !== "W2" && (
         <text x={x1 - 30} y={y0 - 70} fontSize={multi ? 84 : 64} textAnchor="end" className="pointer-events-none fill-zinc-400 dark:fill-zinc-500">
-          ▲ 外周シャッター側 · outer wall
+          {t.map.outerWall}
         </text>
       )}
       <path d={paths.used} className="pointer-events-none fill-zinc-50 stroke-zinc-400 dark:fill-zinc-800 dark:stroke-zinc-500" strokeWidth={5} />
@@ -300,7 +302,7 @@ const HallLayer = memo(function HallLayer({ id, ox, oy, showNumbers, multi }: { 
       })}
       {id !== "W2" && (
         <text x={(x0 + x1) / 2} y={y1 - 45} fontSize={multi ? 84 : 64} textAnchor="middle" className="pointer-events-none fill-zinc-400 dark:fill-zinc-500">
-          ▼ ガレリア側 · Galleria / entrances
+          {t.map.galleria}
         </text>
       )}
       {!multi && NEIGHBOUR[id].left && (
@@ -341,6 +343,7 @@ export function HallMap({
   /** Rendered width in px; 0 until the container has been measured. */
   widthPx: number;
 }) {
+  const t = useT();
   const { placed, w, h } = useMemo(() => layoutHalls(halls), [halls]);
   const scale = pxPerUnit || 0.1;
   // Keep badges a steady size on screen whatever the zoom.
@@ -363,7 +366,7 @@ export function HallMap({
       style={{ width: widthPx ? `${widthPx}px` : "100%", height: "auto", display: "block", margin: "0 auto" }}
       className="select-none"
       role="img"
-      aria-label={`Hall map: ${halls.map((id) => HALLS[id].name).join(", ")}`}
+      aria-label={t.map.label(halls.map((id) => HALLS[id].name).join(", "))}
     >
       {placed.map(({ hall: id, ox, oy }) => (
         <HallLayer key={id} id={id} ox={ox} oy={oy} showNumbers={showNumbers} multi={multi} />

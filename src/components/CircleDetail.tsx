@@ -2,16 +2,20 @@
 
 import { ExternalLink, MapPin, TriangleAlert, X } from "lucide-react";
 import { useEffect } from "react";
+import { useT } from "@/i18n";
 import { describeSpot } from "@/lib/halls";
 import { plan, type PlanState } from "@/lib/store";
 import type { Circle, Shikishi } from "@/lib/types";
-import { SHIKISHI_TONE, STATUS_LABEL, onDay2, shikishiTitle, xImg } from "@/lib/util";
+import { SHIKISHI_TONE, onDay2, shikishiTitle, xImg } from "@/lib/util";
 import { BoothBadge, DoneButton, Ext, KindTag, StarButton } from "./bits";
 
 export function ShikishiBox({ s }: { s: Shikishi }) {
+  const t = useT();
   return (
     <div className={`rounded-2xl border p-3 ${SHIKISHI_TONE[s.mode]}`}>
-      <p className="text-sm font-bold">色紙 · {shikishiTitle(s)}</p>
+      <p className="text-sm font-bold">
+        {t.common.shikishi} · {shikishiTitle(s, t)}
+      </p>
       <p className="mt-1 text-sm leading-snug">{s.headline}</p>
       <ol className="mt-2 list-decimal space-y-1 pl-5 text-[13px] leading-snug">
         {s.steps.map((st, i) => (
@@ -20,15 +24,15 @@ export function ShikishiBox({ s }: { s: Shikishi }) {
       </ol>
       {s.times && (
         <div className="mt-2 flex flex-wrap gap-1.5">
-          {s.times.map((t) => (
-            <span key={t.at + t.what} className="rounded-lg bg-white/70 px-2 py-1 text-xs font-semibold dark:bg-black/25">
-              <span className="tabular-nums">{t.at}</span> · {t.what}
+          {s.times.map((time) => (
+            <span key={time.at + time.what} className="rounded-lg bg-white/70 px-2 py-1 text-xs font-semibold dark:bg-black/25">
+              <span className="tabular-nums">{time.at}</span> · {time.what}
             </span>
           ))}
         </div>
       )}
       <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs">
-        <span className="font-semibold opacity-80">Source:</span>
+        <span className="font-semibold opacity-80">{t.common.source}</span>
         {s.sources.map((l) => (
           <Ext key={l.url} href={l.url} className="inline-flex items-center gap-0.5 font-semibold underline underline-offset-2">
             {l.label} <ExternalLink className="size-3" />
@@ -41,10 +45,11 @@ export function ShikishiBox({ s }: { s: Shikishi }) {
 
 /** The user's own note, any "not on Day 2" warning, and the short description. */
 export function CircleLead({ c }: { c: Circle }) {
+  const t = useT();
   return (
     <>
       {c.myNote && (
-        <p className="rounded-xl bg-amber-100 px-3 py-2 text-sm font-semibold text-amber-900 dark:bg-amber-400/15 dark:text-amber-200">Your note: {c.myNote}</p>
+        <p className="rounded-xl bg-amber-100 px-3 py-2 text-sm font-semibold text-amber-900 dark:bg-amber-400/15 dark:text-amber-200">{t.common.yourNote(c.myNote)}</p>
       )}
       {c.statusNote && <p className="rounded-xl bg-rose-50 px-3 py-2 text-sm leading-snug text-rose-800 dark:bg-rose-500/10 dark:text-rose-200">{c.statusNote}</p>}
       <p className="text-sm leading-relaxed">{c.summary}</p>
@@ -71,6 +76,7 @@ export function CircleInfo({
   /** Larger pictures, and two columns of text once the nearest @container is wide enough. */
   roomy?: boolean;
 }) {
+  const t = useT();
   const active = onDay2(c);
   return (
     <>
@@ -85,7 +91,7 @@ export function CircleInfo({
               className={`relative max-w-full shrink-0 cursor-zoom-in overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100 dark:border-white/10 dark:bg-zinc-800 ${
                 roomy ? "h-52 sm:h-64" : "h-44"
               }`}
-              aria-label={`Open image: ${im.caption}`}
+              aria-label={t.detail.openImage(im.caption)}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={xImg(im.id, "small")} alt={im.caption} loading="lazy" referrerPolicy="no-referrer" className="size-full object-cover object-top" />
@@ -98,7 +104,7 @@ export function CircleInfo({
       <div className={`grid gap-4 ${roomy && c.items.length > 0 ? "@2xl:grid-cols-2 @2xl:items-start" : ""}`}>
         {c.items.length > 0 && (
           <section className="min-w-0">
-            <h3 className="mb-1.5 text-sm font-bold">What they bring</h3>
+            <h3 className="mb-1.5 text-sm font-bold">{t.detail.bring}</h3>
             <ul className="card-surface divide-y divide-zinc-100 dark:divide-white/5">
               {c.items.map((it, i) => (
                 <li key={i} className="flex items-start gap-2 px-3 py-2">
@@ -123,7 +129,7 @@ export function CircleInfo({
           {c.alerts.length > 0 && (
             <section className="rounded-2xl border border-amber-300 bg-amber-50 p-3 dark:border-amber-400/30 dark:bg-amber-400/10">
               <h3 className="mb-1 flex items-center gap-1.5 text-sm font-bold text-amber-900 dark:text-amber-200">
-                <TriangleAlert className="size-4" /> Good to know
+                <TriangleAlert className="size-4" /> {t.detail.goodToKnow}
               </h3>
               <ul className="list-disc space-y-1 pl-5 text-[13px] leading-snug text-amber-900 dark:text-amber-100">
                 {c.alerts.map((a) => (
@@ -143,19 +149,19 @@ export function CircleInfo({
 
           {active && (
             <section>
-              <h3 className="mb-1.5 text-sm font-bold">My memo</h3>
+              <h3 className="mb-1.5 text-sm font-bold">{t.detail.memo}</h3>
               <textarea
                 className="input min-h-[4.5rem]"
-                placeholder="What to buy, how many, budget…"
+                placeholder={t.detail.memoPlaceholder}
                 defaultValue={planState.memo[c.id] ?? ""}
                 onBlur={(e) => plan.setMemo(c.id, e.target.value)}
-                aria-label="My memo for this circle"
+                aria-label={t.detail.memoLabel}
               />
             </section>
           )}
 
           <section>
-            <h3 className="mb-1.5 text-sm font-bold">Source posts</h3>
+            <h3 className="mb-1.5 text-sm font-bold">{t.detail.sources}</h3>
             <div className="flex flex-wrap gap-2">
               {c.sources.map((l) => (
                 <Ext key={l.url} href={l.url} className="btn-ghost !py-1.5 !text-[13px]">
@@ -183,6 +189,7 @@ export function CircleDetail({
   onMap: (id: string) => void;
   onImages: (c: Circle, index: number) => void;
 }) {
+  const t = useT();
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
@@ -200,7 +207,7 @@ export function CircleDetail({
       <div
         role="dialog"
         aria-modal="true"
-        aria-label={`${c.artist} details`}
+        aria-label={t.detail.dialog(c.artist)}
         className="animate-fade-up flex max-h-[92dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl bg-[var(--bg)] shadow-2xl sm:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
@@ -210,7 +217,7 @@ export function CircleDetail({
               <BoothBadge hall={c.booth?.hall} label={c.boothLabel} muted={!active} />
               {!active && (
                 <span className="chip border-rose-300 bg-rose-50 !py-0.5 text-rose-700 dark:border-rose-400/30 dark:bg-rose-500/15 dark:text-rose-200">
-                  {STATUS_LABEL[c.status]}
+                  {t.status[c.status]}
                 </span>
               )}
             </div>
@@ -228,7 +235,7 @@ export function CircleDetail({
               <DoneButton on={!!planState.done[c.id]} onClick={() => plan.toggleDone(c.id)} />
             </>
           )}
-          <button type="button" onClick={onClose} className="grid size-9 place-items-center rounded-xl text-zinc-500 hover:bg-zinc-100 dark:hover:bg-white/10" aria-label="Close">
+          <button type="button" onClick={onClose} className="grid size-9 place-items-center rounded-xl text-zinc-500 hover:bg-zinc-100 dark:hover:bg-white/10" aria-label={t.common.close}>
             <X className="size-5" />
           </button>
         </header>
@@ -241,11 +248,11 @@ export function CircleDetail({
               <MapPin className="size-5 shrink-0 text-brand-500" />
               <div className="min-w-0 flex-1 text-sm">
                 <p className="font-semibold">{c.boothLabel}</p>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400">{describeSpot(c.booth)}</p>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400">{describeSpot(c.booth, t)}</p>
                 {c.otherDays && <p className="text-xs text-zinc-500 dark:text-zinc-400">{c.otherDays}</p>}
               </div>
               <button type="button" className="btn-primary !py-1.5" onClick={() => onMap(c.id)}>
-                Show on map
+                {t.detail.showOnMap}
               </button>
             </div>
           )}

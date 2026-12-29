@@ -1,45 +1,31 @@
 "use client";
 
 import { ArrowDown, Clock, MapPin } from "lucide-react";
-import { byId } from "@/data/circles";
+import { useMemo } from "react";
 import { clockMs } from "@/data/event";
-import {
-  ROUTE_ASSUMES,
-  ROUTE_BASIS,
-  ROUTE_CASH,
-  ROUTE_CHECKS,
-  ROUTE_GIVES_UP,
-  ROUTE_INTRO,
-  ROUTE_LEGS,
-  ROUTE_OTHER_TICKETS,
-  ROUTE_UNKNOWN,
-  STOP_NUMBER,
-} from "@/data/route";
+import { STOP_NUMBER } from "@/data/route";
+import { useT } from "@/i18n";
+import { useData, type SiteData } from "@/i18n/data";
 import { plan, type PlanState } from "@/lib/store";
-import type { RouteCheck, RouteGoal, RouteStop } from "@/lib/types";
+import type { RouteCheck, RouteStop } from "@/lib/types";
 import { useNow } from "@/lib/useMounted";
 import { SHIKISHI_TONE } from "@/lib/util";
 import { BoothBadge, DoneButton } from "./bits";
-
-const GOAL_LABEL: Record<RouteGoal, string> = {
-  ticket: "抽選券",
-  draw: "Draw at the table",
-  "first-come": "色紙 · first-come",
-  ask: "色紙 · ask how",
-};
 
 interface Numbered {
   stop: RouteStop;
   no: number;
 }
 
-/** The legs with every stop's number attached. */
-const LEGS = ROUTE_LEGS.map((leg) => ({
-  leg,
-  stops: leg.stops.map((stop): Numbered => ({ stop, no: STOP_NUMBER.get(stop.visits[0].id) ?? 0 })),
-}));
-const STOPS = LEGS.flatMap((l) => l.stops);
-const TICKET_STOPS = STOPS.filter((s) => s.stop.goal === "ticket");
+/** The legs with every stop's number attached, in the language of `d`. */
+function numbered(d: SiteData) {
+  const legs = d.route.legs.map((leg) => ({
+    leg,
+    stops: leg.stops.map((stop): Numbered => ({ stop, no: STOP_NUMBER.get(stop.visits[0].id) ?? 0 })),
+  }));
+  const stops = legs.flatMap((l) => l.stops);
+  return { legs, stops, ticketStops: stops.filter((s) => s.stop.goal === "ticket") };
+}
 
 const HOUR = 60 * 60_000;
 
@@ -57,10 +43,10 @@ function checkState(r: RouteCheck, now: number, nextAt: string | undefined): Che
   return now - t < HOUR ? "now" : "idle";
 }
 
-const CHECK_TAG: Record<Exclude<CheckState, "idle">, { text: string; tone: string }> = {
-  next: { text: "next", tone: "text-brand-600 dark:text-brand-300" },
-  now: { text: "now", tone: "text-emerald-600 dark:text-emerald-300" },
-  passed: { text: "passed", tone: "text-zinc-500 dark:text-zinc-400" },
+const CHECK_TONE: Record<Exclude<CheckState, "idle">, string> = {
+  next: "text-brand-600 dark:text-brand-300",
+  now: "text-emerald-600 dark:text-emerald-300",
+  passed: "text-zinc-500 dark:text-zinc-400",
 };
 
 export function RouteView({
@@ -72,37 +58,41 @@ export function RouteView({
   onOpen: (id: string) => void;
   onMap: (id: string) => void;
 }) {
+  const t = useT();
+  const data = useData();
+  const { route, byId } = data;
+  const { legs, stops, ticketStops } = useMemo(() => numbered(data), [data]);
   const now = useNow();
   // The clock only matters on the day itself.
   const live = now !== null && now > clockMs("06:00") && now < clockMs("18:00");
-  const nextAt = live ? ROUTE_CHECKS.find((r) => clockMs(r.at) > (now ?? 0))?.at : undefined;
+  const nextAt = live ? route.checks.find((r) => clockMs(r.at) > (now ?? 0))?.at : undefined;
 
   const isDone = (stop: RouteStop) => stop.visits.every((v) => planState.done[v.id]);
-  const doneCount = STOPS.filter((s) => isDone(s.stop)).length;
-  const ticketsDone = TICKET_STOPS.filter((s) => isDone(s.stop)).length;
-  const next = STOPS.find((s) => !isDone(s.stop));
+  const doneCount = stops.filter((s) => isDone(s.stop)).length;
+  const ticketsDone = ticketStops.filter((s) => isDone(s.stop)).length;
+  const next = stops.find((s) => !isDone(s.stop));
   const nextCircles = next ? next.stop.visits.map((v) => byId.get(v.id)).filter((c) => c !== undefined) : [];
 
   return (
     <div className="mx-auto w-full max-w-4xl px-3 pt-4 sm:px-4">
-      <h1 className="text-2xl font-extrabold tracking-tight">Route — 色紙 tickets first</h1>
-      <p className="mt-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">{ROUTE_INTRO}</p>
-      <p className="mt-2 rounded-xl bg-amber-100 px-3 py-2 text-[13px] leading-snug text-amber-900 dark:bg-amber-400/15 dark:text-amber-200">{ROUTE_ASSUMES}</p>
+      <h1 className="text-2xl font-extrabold tracking-tight">{t.route.heading}</h1>
+      <p className="mt-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">{route.intro}</p>
+      <p className="mt-2 rounded-xl bg-amber-100 px-3 py-2 text-[13px] leading-snug text-amber-900 dark:bg-amber-400/15 dark:text-amber-200">{route.assumes}</p>
 
       {/* progress */}
-      <section className="card-surface mt-4 p-3" aria-label="Progress">
+      <section className="card-surface mt-4 p-3" aria-label={t.route.progress}>
         <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1 text-sm text-zinc-600 dark:text-zinc-300">
           <span>
             <b className="text-xl font-extrabold text-zinc-900 tabular-nums dark:text-zinc-50">
-              {doneCount} / {STOPS.length}
+              {doneCount} / {stops.length}
             </b>{" "}
-            stops done
+            {t.route.stopsDone}
           </span>
           <span>
             <b className="text-xl font-extrabold text-zinc-900 tabular-nums dark:text-zinc-50">
-              {ticketsDone} / {TICKET_STOPS.length}
+              {ticketsDone} / {ticketStops.length}
             </b>{" "}
-            抽選券 stops done
+            {t.route.ticketStopsDone}
           </span>
         </div>
         {next ? (
@@ -113,7 +103,7 @@ export function RouteView({
           >
             <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand-500 text-sm font-extrabold text-white">{next.no}</span>
             <span className="min-w-0 flex-1">
-              <span className="block text-[11px] font-bold tracking-wide text-brand-700 uppercase dark:text-brand-300">Next stop</span>
+              <span className="block text-[11px] font-bold tracking-wide text-brand-700 uppercase dark:text-brand-300">{t.route.nextStop}</span>
               <span className="block truncate text-sm font-bold">
                 {nextCircles.map((c) => c.artist).join(" + ")}
                 {nextCircles[0] && (
@@ -128,21 +118,21 @@ export function RouteView({
             <ArrowDown className="size-4 shrink-0 text-brand-600 dark:text-brand-300" />
           </button>
         ) : (
-          <p className="mt-2 text-sm font-semibold text-emerald-600 dark:text-emerald-400">Every stop is checked off.</p>
+          <p className="mt-2 text-sm font-semibold text-emerald-600 dark:text-emerald-400">{t.route.allDone}</p>
         )}
       </section>
 
       {/* results and deadlines */}
       <section className="mt-5">
         <h2 className="mb-2 flex items-center gap-1.5 text-sm font-bold">
-          <Clock className="size-4 text-brand-500" /> Result times
+          <Clock className="size-4 text-brand-500" /> {t.route.results}
         </h2>
         <ul className="card-surface divide-y divide-zinc-100 overflow-hidden dark:divide-white/5">
-          {ROUTE_CHECKS.map((r) => {
+          {route.checks.map((r) => {
             const c = byId.get(r.id);
             if (!c) return null;
             const state = live ? checkState(r, now ?? 0, nextAt) : "idle";
-            const tag = state === "idle" ? null : CHECK_TAG[state];
+            const tag = state === "idle" ? null : { text: t.route.check[state], tone: CHECK_TONE[state] };
             return (
               <li key={`${r.at}-${r.id}`}>
                 <button
@@ -169,21 +159,21 @@ export function RouteView({
       </section>
 
       {/* the walk */}
-      {LEGS.map(({ leg, stops }, li) => (
-        <section key={leg.id} className="mt-6" aria-label={`Leg ${li + 1}: ${leg.title}`}>
+      {legs.map(({ leg, stops: legStops }, li) => (
+        <section key={leg.id} className="mt-6" aria-label={t.route.legLabel(li + 1, leg.title)}>
           <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
             <h2 className="text-lg font-bold">
-              <span className="text-brand-600 dark:text-brand-400">Leg {li + 1}</span> · {leg.title}
+              <span className="text-brand-600 dark:text-brand-400">{t.route.leg(li + 1)}</span> · {leg.title}
             </h2>
             <span className="text-sm font-semibold text-zinc-500 tabular-nums dark:text-zinc-400">{leg.window}</span>
           </div>
           <ul className="mt-1 mb-2.5 list-disc space-y-1 pl-5 text-[13px] leading-snug text-zinc-600 dark:text-zinc-300">
-            {leg.tips.map((t) => (
-              <li key={t}>{t}</li>
+            {leg.tips.map((tip) => (
+              <li key={tip}>{tip}</li>
             ))}
           </ul>
           <ol className="space-y-2">
-            {stops.map(({ stop, no }) => (
+            {legStops.map(({ stop, no }) => (
               <StopRow key={no} stop={stop} no={no} planState={planState} isNext={next?.no === no} onOpen={onOpen} onMap={onMap} />
             ))}
           </ol>
@@ -192,9 +182,9 @@ export function RouteView({
 
       {/* what the order costs, and what it rests on */}
       <section className="mt-8 grid gap-3 md:grid-cols-2">
-        <Note title="With another ticket">
+        <Note title={t.route.otherTickets}>
           <dl className="space-y-2">
-            {ROUTE_OTHER_TICKETS.map((o) => (
+            {route.otherTickets.map((o) => (
               <div key={o.ticket}>
                 <dt className="font-semibold text-zinc-800 dark:text-zinc-100">{o.ticket}</dt>
                 <dd>{o.plan}</dd>
@@ -202,17 +192,17 @@ export function RouteView({
             ))}
           </dl>
         </Note>
-        <Note title="What this order gives up">
-          <Bullets items={ROUTE_GIVES_UP} />
+        <Note title={t.route.givesUp}>
+          <Bullets items={route.givesUp} />
         </Note>
-        <Note title="Not known">
-          <Bullets items={ROUTE_UNKNOWN} />
+        <Note title={t.route.unknown}>
+          <Bullets items={route.unknown} />
         </Note>
-        <Note title="Cash for wins">
-          <p>{ROUTE_CASH}</p>
+        <Note title={t.route.cash}>
+          <p>{route.cash}</p>
         </Note>
       </section>
-      <p className="mt-4 text-[11px] leading-snug text-zinc-500 dark:text-zinc-400">{ROUTE_BASIS}</p>
+      <p className="mt-4 text-[11px] leading-snug text-zinc-500 dark:text-zinc-400">{route.basis}</p>
     </div>
   );
 }
@@ -232,6 +222,8 @@ function StopRow({
   onOpen: (id: string) => void;
   onMap: (id: string) => void;
 }) {
+  const t = useT();
+  const { byId } = useData();
   const done = stop.visits.every((v) => planState.done[v.id]);
   const first = byId.get(stop.visits[0].id);
   return (
@@ -239,7 +231,7 @@ function StopRow({
       <div className="flex gap-2.5">
         <span
           className={`grid size-8 shrink-0 place-items-center rounded-full text-sm font-extrabold text-white ${done ? "bg-emerald-500" : "bg-brand-500"}`}
-          aria-label={done ? `Stop ${no}, done` : `Stop ${no}`}
+          aria-label={t.route.stop(no, done)}
         >
           {done ? "✓" : no}
         </span>
@@ -257,13 +249,13 @@ function StopRow({
                       {c.artist}
                     </button>
                     {i === 0 && stop.goal && (
-                      <span className={`chip !py-0.5 whitespace-nowrap ${SHIKISHI_TONE[c.shikishi?.mode ?? "tba"]}`}>{GOAL_LABEL[stop.goal]}</span>
+                      <span className={`chip !py-0.5 whitespace-nowrap ${SHIKISHI_TONE[c.shikishi?.mode ?? "tba"]}`}>{t.route.goal[stop.goal]}</span>
                     )}
-                    {i === 0 && isNext && <span className="text-[10px] font-bold text-brand-600 uppercase dark:text-brand-300">next</span>}
+                    {i === 0 && isNext && <span className="text-[10px] font-bold text-brand-600 uppercase dark:text-brand-300">{t.common.next}</span>}
                   </div>
                   <p className="mt-1 text-[13px] leading-snug text-zinc-700 dark:text-zinc-200">{v.todo}</p>
                   <p className="mt-0.5 text-[11px] leading-snug text-zinc-500 dark:text-zinc-400">
-                    {v.followers} followers · {v.bookmarks} bookmarks
+                    {t.route.reach(v.followers, v.bookmarks)}
                   </p>
                 </div>
                 <DoneButton size="sm" on={vDone} onClick={() => plan.toggleDone(v.id)} />
@@ -272,11 +264,11 @@ function StopRow({
           })}
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-600 dark:text-zinc-300">
-              <Clock className="size-3.5" /> Wait {stop.wait}
+              <Clock className="size-3.5" /> {t.route.wait(stop.wait)}
             </span>
             {first?.booth && (
               <button type="button" className="btn-ghost ml-auto !px-2.5 !py-1 !text-xs" onClick={() => onMap(first.id)}>
-                <MapPin className="size-3.5" /> Map
+                <MapPin className="size-3.5" /> {t.common.map}
               </button>
             )}
           </div>

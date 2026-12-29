@@ -64,6 +64,27 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Chinese text: Chinese fonts first, so one sentence is not set in two typefaces. They also carry kana for the Japanese names. */
+html:lang(zh) {
+  --font-sans: var(--font-inter), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC",
+    "Source Han Sans SC", system-ui, sans-serif;
+}
+
+/*
+ * A visitor who chose English: the server sent the page in Chinese, so the boot script in layout.tsx
+ * hides it until App has put the English in. The animation shows the page anyway if that never happens.
+ */
+html.lang-wait body {
+  visibility: hidden;
+  animation: lang-reveal 0s linear 3s forwards;
+}
+
+@keyframes lang-reveal {
+  to {
+    visibility: visible;
+  }
+}
+
 body {
   background: var(--bg);
   color: var(--fg);

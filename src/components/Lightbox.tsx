@@ -2,6 +2,7 @@
 
 import { ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react";
 import { useEffect } from "react";
+import { useT } from "@/i18n";
 import { xImg } from "@/lib/util";
 
 export interface LightboxState {
@@ -19,6 +20,7 @@ export function Lightbox({
   onClose: () => void;
   onIndex: (i: number) => void;
 }) {
+  const t = useT();
   const { images, index, title } = state;
   const img = images[index];
   const many = images.length > 1;
@@ -54,12 +56,12 @@ export function Lightbox({
           target="_blank"
           rel="noopener noreferrer"
           className="grid size-10 place-items-center rounded-xl hover:bg-white/10"
-          aria-label="Open the full image in a new tab"
-          title="Open the full image"
+          aria-label={t.lightbox.openFullLabel}
+          title={t.lightbox.openFull}
         >
           <ExternalLink className="size-5" />
         </a>
-        <button type="button" onClick={onClose} className="grid size-10 place-items-center rounded-xl hover:bg-white/10" aria-label="Close">
+        <button type="button" onClick={onClose} className="grid size-10 place-items-center rounded-xl hover:bg-white/10" aria-label={t.common.close}>
           <X className="size-6" />
         </button>
       </div>
@@ -82,7 +84,7 @@ export function Lightbox({
             type="button"
             onClick={() => onIndex((index - 1 + images.length) % images.length)}
             className="grid size-11 place-items-center rounded-xl bg-white/10 hover:bg-white/20"
-            aria-label="Previous image"
+            aria-label={t.lightbox.prev}
           >
             <ChevronLeft className="size-6" />
           </button>
@@ -92,7 +94,7 @@ export function Lightbox({
                 key={im.id}
                 type="button"
                 onClick={() => onIndex(i)}
-                aria-label={`Image ${i + 1}: ${im.caption}`}
+                aria-label={t.lightbox.image(i + 1, im.caption)}
                 className={`size-2.5 rounded-full ${i === index ? "bg-white" : "bg-white/35"}`}
               />
             ))}
@@ -101,7 +103,7 @@ export function Lightbox({
             type="button"
             onClick={() => onIndex((index + 1) % images.length)}
             className="grid size-11 place-items-center rounded-xl bg-white/10 hover:bg-white/20"
-            aria-label="Next image"
+            aria-label={t.lightbox.next}
           >
             <ChevronRight className="size-6" />
           </button>
