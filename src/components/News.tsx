@@ -1,10 +1,11 @@
 "use client";
 
-import { BellRing, ExternalLink } from "lucide-react";
+import { BellRing, ExternalLink, RefreshCw } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useT } from "@/i18n";
 import { useData } from "@/i18n/data";
-import { SCAN, SCAN_STALE_MS, jstShort, minutesAgo, topKind, useNews, useNewsOf, type News } from "@/lib/news";
+import { useLive } from "@/lib/live";
+import { SCAN_STALE_MS, jstShort, minutesAgo, topKind, useNews, useNewsOf, type News } from "@/lib/news";
 import { seen, useIsUnread } from "@/lib/seen";
 import type { Item, UpdateKind } from "@/lib/types";
 import { useNow } from "@/lib/useMounted";
@@ -169,6 +170,21 @@ function FeedRow({ n, unread, now, onOpen, onMap }: { n: News; unread: boolean; 
   );
 }
 
+/** Shown when updates were published after this copy of the page was loaded: one tap gets them. */
+function ReloadRow({ n, className = "" }: { n: number; className?: string }) {
+  const t = useT();
+  return (
+    <button
+      type="button"
+      onClick={() => window.location.reload()}
+      className={`flex w-full items-center gap-2 bg-rose-600 px-3 py-2.5 text-left text-sm font-bold text-white transition hover:bg-rose-700 ${className}`}
+    >
+      <RefreshCw className="size-4 shrink-0" />
+      <span className="min-w-0 flex-1">{t.news.reload(n)}</span>
+    </button>
+  );
+}
+
 /** How many updates the list shows before "Show all". */
 const FEED_SHORT = 5;
 
@@ -179,8 +195,9 @@ export function NewsFeed({ onOpen, onMap }: { onOpen: (id: string) => void; onMa
   const isUnread = useIsUnread();
   const now = useNow();
   const [all, setAll] = useState(false);
+  const live = useLive();
   const unread = list.filter((n) => isUnread(n.key)).length;
-  const stale = now !== null && now - SCAN.ms > SCAN_STALE_MS;
+  const stale = now !== null && now - live.ms > SCAN_STALE_MS;
   return (
     <section id="news" className="mt-4 scroll-mt-16">
       <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -199,10 +216,11 @@ export function NewsFeed({ onOpen, onMap }: { onOpen: (id: string) => void; onMa
         )}
       </div>
       <div className="card-surface overflow-hidden">
+        {live.newer > 0 && <ReloadRow n={live.newer} />}
         <p className={`px-3 py-2 text-xs leading-snug ${stale ? "bg-amber-100 font-semibold text-amber-900 dark:bg-amber-400/15 dark:text-amber-200" : "text-zinc-500 dark:text-zinc-400"}`}>
-          {stale ? t.news.stale(jstShort(SCAN.ms)) : t.news.checked(jstShort(SCAN.ms), SCAN.accounts)}
-          {!stale && SCAN.unread > 0 && ` · ${t.news.notRead(SCAN.unread)}`}
-          {!stale && now !== null && ` · ${t.news.ago(minutesAgo(SCAN.ms, now))}`}
+          {stale ? t.news.stale(jstShort(live.ms)) : t.news.checked(jstShort(live.ms), live.accounts)}
+          {!stale && live.unread > 0 && ` · ${t.news.notRead(live.unread)}`}
+          {!stale && now !== null && ` · ${t.news.ago(minutesAgo(live.ms, now))}`}
         </p>
         {list.length === 0 ? (
           <p className="border-t border-zinc-100 px-3 py-4 text-sm text-zinc-500 dark:border-white/5 dark:text-zinc-400">{t.news.empty}</p>
@@ -233,15 +251,19 @@ export function NewsBar({ onShow }: { onShow: () => void }) {
   const t = useT();
   const { list } = useNews();
   const isUnread = useIsUnread();
+  const live = useLive();
   const unread = list.filter((n) => isUnread(n.key));
-  if (unread.length === 0) return null;
+  if (unread.length === 0 && live.newer === 0) return null;
   return (
-    <div className="mx-auto w-full max-w-6xl px-3 pt-3 sm:px-4">
-      <button type="button" onClick={onShow} className={`flex w-full items-center gap-2 rounded-xl border px-3 py-2 text-left text-sm font-semibold ${BOX[topKind(unread)]}`}>
-        <BellRing className="size-4 shrink-0" />
-        <span className="min-w-0 flex-1 truncate">{t.news.bar(unread.length)}</span>
-        <span className="shrink-0 text-xs underline underline-offset-2">{t.news.show}</span>
-      </button>
+    <div className="mx-auto w-full max-w-6xl space-y-2 px-3 pt-3 sm:px-4">
+      {live.newer > 0 && <ReloadRow n={live.newer} className="rounded-xl" />}
+      {unread.length > 0 && (
+        <button type="button" onClick={onShow} className={`flex w-full items-center gap-2 rounded-xl border px-3 py-2 text-left text-sm font-semibold ${BOX[topKind(unread)]}`}>
+          <BellRing className="size-4 shrink-0" />
+          <span className="min-w-0 flex-1 truncate">{t.news.bar(unread.length)}</span>
+          <span className="shrink-0 text-xs underline underline-offset-2">{t.news.show}</span>
+        </button>
+      )}
     </div>
   );
 }

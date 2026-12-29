@@ -17,6 +17,7 @@
  * Files:
  *   scripts/x-scan.state.json   newest post already seen for each account (committed)
  *   src/data/scan.json          when the last scan ran; the page prints it (committed)
+ *   public/scan.json            the same plus the number of updates, for pages already open (committed)
  *   .x-scan/report.md           what the last scan found, for whoever updates the data (not committed)
  *   .x-scan/posts.json          the same as data (not committed)
  *
@@ -34,6 +35,8 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SELF = fileURLToPath(import.meta.url);
 const STATE_FILE = join(ROOT, "scripts/x-scan.state.json");
 const HEARTBEAT_FILE = join(ROOT, "src/data/scan.json");
+/** Served as /scan.json: an open page fetches it to learn that newer data is live (src/lib/live.ts). */
+const PUBLIC_FILE = join(ROOT, "public/scan.json");
 const OUT_DIR = join(ROOT, ".x-scan");
 const REPORT_FILE = join(OUT_DIR, "report.md");
 const POSTS_FILE = join(OUT_DIR, "posts.json");
@@ -47,7 +50,7 @@ const IN_JOB_CHECKOUT = basename(ROOT) === JOB_DIR;
 const ALSO_WATCH = [{ handle: "mikanuji", id: "yukiko", why: "みかん氏 made the book with 雪子 and shares the table" }];
 
 /** The only files a scan run may change. Anything else stops `publish`. */
-const HEARTBEAT_PATHS = ["src/data/scan.json", "scripts/x-scan.state.json"];
+const HEARTBEAT_PATHS = ["src/data/scan.json", "scripts/x-scan.state.json", "public/scan.json"];
 const DATA_PATHS = [
   "src/data/updates.ts",
   "src/data/circles.ts",
@@ -547,6 +550,26 @@ function start(argv) {
   process.exit(done.status ?? 1);
 }
 
+/** Writes the copy of the heartbeat that open pages fetch: the last scan, and how many updates exist. */
+async function writePublicHeartbeat() {
+  const beat = readJson(HEARTBEAT_FILE, null);
+  if (!beat) return;
+  let updates = [];
+  try {
+    updates = (await import(pathToFileURL(join(ROOT, "src/data/updates.ts")).href)).UPDATES;
+  } catch {
+    // check() says what is wrong with a file that does not load.
+  }
+  const latest = updates.map((u) => Date.parse(u.at)).filter((ms) => !Number.isNaN(ms)).sort((a, b) => b - a)[0];
+  writeJson(PUBLIC_FILE, {
+    checkedAt: beat.checkedAt,
+    accounts: beat.accounts,
+    unread: (beat.unread ?? []).length,
+    updates: updates.length,
+    latest: latest === undefined ? null : isoJst(latest),
+  });
+}
+
 function changedPaths() {
   // -z keeps the two status columns intact (a leading space matters) and never quotes a path.
   const entries = execFileSync("git", ["status", "--porcelain", "--untracked-files=all", "-z"], { cwd: ROOT, encoding: "utf8" })
@@ -565,6 +588,7 @@ async function publish(args) {
   requireJobCheckout("publish");
   const message = args.message;
   if (!message) fail('publish needs a commit message: -m "…"');
+  await writePublicHeartbeat();
   const changed = changedPaths();
   if (changed.length === 0) {
     console.log("Nothing changed: nothing to publish.");

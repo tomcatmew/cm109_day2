@@ -8,6 +8,7 @@ import type { PlanState } from "@/lib/store";
 import type { Circle, NamedBy, ShikishiMode, ShikishiShown } from "@/lib/types";
 import { SHIKISHI_TONE, boothKey, onDay2 } from "@/lib/util";
 import { ShikishiBox } from "./CircleDetail";
+import { NewsMark, NewsNote } from "./News";
 import { NamedByMark, ShikishiGallery, type OpenPhotos } from "./ShikishiGallery";
 import { BoothBadge, Ext } from "./bits";
 
@@ -71,6 +72,7 @@ export function ShikishiView({
                 {c.artist}
               </button>
               <span className={`chip !py-0.5 whitespace-nowrap ${SHIKISHI_TONE[s.mode]}`}>{t.shikishiMode[s.mode]}</span>
+              <NewsMark id={c.id} />
               <span className="basis-full text-xs text-zinc-600 tabular-nums sm:ml-auto sm:basis-auto dark:text-zinc-300">
                 {s.price ?? (s.mode === "lottery-free" ? t.shikishi.freeGift : t.shikishi.noPrice)} · {clock}
               </span>
@@ -123,6 +125,7 @@ export function ShikishiView({
                     {t.common.post} <ExternalLink className="size-3" />
                   </Ext>
                 </div>
+                <NewsNote id={r.id} max={2} className="mt-2" />
                 {shown && (
                   <div className="mt-2">
                     <ShikishiGallery title={`${r.artist} — ${r.boothLabel}`} shown={shown} onImages={onImages} />
@@ -173,6 +176,7 @@ function Entry({
           </button>
         )}
       </div>
+      <NewsNote id={c.id} max={2} onMore={() => onOpen(c.id)} className="mb-3" />
       {shown && (
         <section className="mb-3">
           <h3 className="mb-1.5 text-sm font-bold">{t.shikishi.photosHeading}</h3>

@@ -287,6 +287,8 @@ export const en = {
     how: "An automatic scan reads each circle's public posts every 30 minutes, and Claude writes these summaries and corrects the cards. Nobody checks them first, so the linked post is the authority. Times are Japan time.",
     filter: (n: number) => `Updated ${n}`,
     bar: (n: number) => `${n} new update${n === 1 ? "" : "s"} from the circles`,
+    /** On a page that has been open while more updates were published. */
+    reload: (n: number) => `${n} more update${n === 1 ? "" : "s"} published since you opened this page — tap to reload`,
     show: "Show",
     suggestion: "Suggested",
     legend: "Unread update",
