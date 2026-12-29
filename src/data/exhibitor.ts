@@ -724,8 +724,8 @@ export const SHOPPING: Point[] = [
     "Alone, the table sells nothing while you are away. The lottery tickets and first-come 色紙 on the Route tab are all decided soon after opening, so if you go, go at opening: put up the away sign, cover the table and take the cash and valuables with you. Which side comes first is your call.",
   ),
   tip(
-    "「路线」页的时间是按开场后不久走进 東1 算的。10:30 从 K-32a 出发，穿过 リンクスペース 和 ガレリア 走到 東1，我估计要 10 分钟左右。",
-    "The times on the Route tab assume walking into 東1 soon after opening. Leaving K-32a at 10:30 and walking through the リンクスペース and the ガレリア to 東1 takes about 10 minutes by my estimate.",
+    "「路线」页的时间从 10:30 在 K-32a 出发算起。先去 東7 的 M 岛，再穿过 リンクスペース 和 ガレリア：不停留的话走到 東1 我估计要 10 分钟左右，算上顺路的摊位，路线在 11:40 左右到 東1。",
+    "The times on the Route tab start at K-32a at 10:30. The M island of 東7 comes first, then the walk through the リンクスペース and the ガレリア: without stops it takes about 10 minutes to 東1 by my estimate, and with the tables on the way the route gets there at about 11:40.",
   ),
 ];
 
