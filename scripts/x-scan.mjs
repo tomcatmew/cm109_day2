@@ -54,13 +54,12 @@ const HEARTBEAT_PATHS = ["src/data/scan.json", "scripts/x-scan.state.json", "pub
 const DATA_PATHS = [
   "src/data/updates.ts",
   "src/data/circles.ts",
-  "src/data/recommendations.ts",
   "src/data/event.ts",
   "src/data/route.ts",
   "src/i18n/zh-data.ts",
 ];
 /** Data files whose texts the page prints in Chinese through src/i18n/zh-data.ts. */
-const TRANSLATED_FILES = ["src/data/circles.ts", "src/data/recommendations.ts", "src/data/event.ts", "src/data/route.ts"];
+const TRANSLATED_FILES = ["src/data/circles.ts", "src/data/event.ts", "src/data/route.ts"];
 
 const SEARCH = "https://search.yahoo.co.jp/realtime";
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
@@ -116,26 +115,23 @@ const newer = (a, b) => BigInt(a) > BigInt(b);
 
 // ── who to read ───────────────────────────────────────────────────────────────
 
-/** Every account on the page: my circles, the suggestions, and the extra accounts above. */
+/**
+ * The accounts to read: the circles on my own list (src/data/circles.ts) and the extra accounts above.
+ * The suggested booths of the Similar tab (recommendations.ts) are left out on purpose: the user wants
+ * news only from the booths they are going to (asked 2026-12-29).
+ */
 async function loadAccounts() {
   const list = [];
   try {
     const circles = await import(pathToFileURL(join(ROOT, "src/data/circles.ts")).href);
-    const recs = await import(pathToFileURL(join(ROOT, "src/data/recommendations.ts")).href);
     for (const c of circles.CIRCLES) {
-      list.push({ id: c.id, handle: c.handle, artist: c.artist, booth: c.boothLabel, list: "circle", note: c.status === "day2" ? "" : `status: ${c.status}` });
+      list.push({ id: c.id, handle: c.handle, artist: c.artist, booth: c.boothLabel, note: c.status === "day2" ? "" : `status: ${c.status}` });
     }
-    for (const r of recs.RECOMMENDATIONS) list.push({ id: r.id, handle: r.handle, artist: r.artist, booth: r.boothLabel, list: "suggestion", note: "" });
   } catch {
     // A Node that cannot load .ts files: read ids, names and handles straight from the text.
-    for (const [file, kind] of [
-      ["src/data/circles.ts", "circle"],
-      ["src/data/recommendations.ts", "suggestion"],
-    ]) {
-      const text = readFileSync(join(ROOT, file), "utf8");
-      for (const m of text.matchAll(/\bid: "([^"]+)",\s*artist: "([^"]+)",\s*handle: "([^"]+)"/g)) {
-        list.push({ id: m[1], handle: m[3], artist: m[2], booth: "", list: kind, note: "" });
-      }
+    const text = readFileSync(join(ROOT, "src/data/circles.ts"), "utf8");
+    for (const m of text.matchAll(/\bid: "([^"]+)",\s*artist: "([^"]+)",\s*handle: "([^"]+)"/g)) {
+      list.push({ id: m[1], handle: m[3], artist: m[2], booth: "", note: "" });
     }
   }
   if (list.length === 0) fail("no accounts found in src/data");
@@ -265,8 +261,7 @@ function parseArgs(argv) {
 }
 
 function describe(account) {
-  const kind = account.list === "circle" ? "my circle" : "suggestion";
-  return `${account.id} — ${account.artist} · ${account.booth || "?"} · @${account.handle} · ${kind}${account.note ? ` · ${account.note}` : ""}`;
+  return `${account.id} — ${account.artist} · ${account.booth || "?"} · @${account.handle}${account.note ? ` · ${account.note}` : ""}`;
 }
 
 function renderReport({ now, accounts, results, failed, quiet, renamed, cutShort }) {
@@ -460,8 +455,8 @@ async function check() {
     const load = (file) => import(pathToFileURL(join(ROOT, file)).href);
     updates = (await load("src/data/updates.ts")).UPDATES;
     const circles = (await load("src/data/circles.ts")).CIRCLES;
-    const recs = (await load("src/data/recommendations.ts")).RECOMMENDATIONS;
-    known = new Set([...circles.map((c) => c.id), ...recs.map((r) => r.id)]);
+    // Only my own circles get updates: the suggested booths are not scanned.
+    known = new Set(circles.map((c) => c.id));
   } catch (err) {
     fail(`the data files do not load: ${String(err?.message ?? err).slice(0, 300)}`);
   }
@@ -470,7 +465,7 @@ async function check() {
   const soon = Date.now() + 10 * 60_000;
   updates.forEach((u, i) => {
     const where = `updates.ts, entry ${i + 1} (${u?.id ?? "no id"})`;
-    if (!known.has(u.id)) problems.push(`${where}: "${u.id}" is not a circle id or a suggestion id`);
+    if (!known.has(u.id)) problems.push(`${where}: "${u.id}" is not the id of one of my circles (suggested booths get no updates)`);
     const ms = Date.parse(u.at);
     if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d)?\+09:00$/.test(String(u.at)) || Number.isNaN(ms)) problems.push(`${where}: "at" must look like 2026-12-30T11:42:00+09:00`);
     else if (ms > soon) problems.push(`${where}: "at" is in the future`);
