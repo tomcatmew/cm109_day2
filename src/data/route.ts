@@ -20,19 +20,80 @@ import type { RouteCheck, RouteLeg } from "@/lib/types";
  * KUMAI joined at about 16:30 JST on 29 Dec, moved up from the suggestions. Its stop is in the last leg,
  * so no clock window moved; a tip in the first leg says how to buy it on the way instead.
  *
+ * よしまさ, yuzuco, 夢月あき, うっきー, ムラカミ and ちゃむ joined at about 23:30 JST on 29 Dec, each where the
+ * walk already passes its table. No clock window moved: by the middle of the wait estimates the legs
+ * still fit, with less slack. What the order cannot do for them is said in ROUTE_GIVES_UP: most of their
+ * 色紙 are small first-come stocks, and 夢月あき's sale at 13:30 falls where this route leaves for 西2.
+ *
+ * まにゃ, mof, 蝶夜, 佐倉まさち, けい。, いとぅー, Anna and Dr.MU joined at about 00:30 JST on 30 Dec. The three
+ * 東7 tables became a leg of their own at the start, outside the clock windows; the others sit where the
+ * walk passes them. Again no window moved, and by now the walk runs later than the windows say.
+ * ROUTE_ASSUMES tells the reader so.
+ *
  * Stops are numbered in the order they are listed here, and the map uses the same numbers.
  * The texts name circles, not stop numbers, so re-ordering a leg does not leave a wrong number behind.
  */
 export const ROUTE_LEGS: RouteLeg[] = [
   {
+    id: "e7",
+    title: "東7 · M island, before the walk to 東1",
+    window: "from 10:30",
+    tips: [
+      "All three are on the M island of 東7: the island beside the left wall on the official sheet, two islands from K. This site's map does not draw 東7, so these stops have no pin.",
+      "By the numbering rule on the My table tab, まにゃ (M07b) is on the side of M that faces L, the sixth table below the cross aisle, and mof (M-19ab) is on the same side, the seventh table above it. 蝶夜 (M-25ab) is around the top end of the island, the first table on the wall side: its own map says to look for the toilets.",
+      "The clock windows below start inside 東1 at about 10:40 and were not moved for this leg. Every minute spent here moves everything after it back by one, so decide before opening which of the three you want.",
+      "まにゃ's 色紙 are first-come and 蝶夜's 抽選券 are limited, so those two cannot wait. No cut-off is posted for mof's 抽選券, only the result at 14:00.",
+    ],
+    stops: [
+      {
+        goal: "first-come",
+        wait: "0–5 min",
+        visits: [
+          {
+            id: "manya",
+            todo: "Choose a 雪ミク 色紙 (from ¥5,000): one per person until 11:59. The 新刊 is ¥800.",
+            followers: "5.2K",
+            bookmarks: 28,
+          },
+        ],
+      },
+      {
+        goal: "ticket",
+        wait: "5–10 min",
+        visits: [
+          {
+            id: "mof",
+            todo: "Ask for a 色紙 抽選券 and the postcard that comes with it. Just after opening only the 新刊セット (¥4,000), the book (¥1,000) and the tapestry are sold.",
+            followers: "12.1K",
+            bookmarks: 167,
+          },
+        ],
+      },
+      {
+        goal: "ticket",
+        wait: "5–10 min",
+        visits: [
+          {
+            id: "chouya",
+            todo: "Buy 『KEY』 (¥1,000) or the set (¥4,000) and ask for a 抽選券. To bid for the 幕張ちゃん 色紙, write your price in the memo pad before 14:00.",
+            followers: "13.5K",
+            bookmarks: 225,
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: "e1-islands",
-    title: "東1 · イ and ウ islands",
+    title: "東1 · イ and ウ islands, then シ on the way out",
     window: "10:40–11:05",
     tips: [
       "おにのき and 上村なびあ are eight tables apart on the same side of ウ. ちぜ, shimada and 海月たく face the next aisle, between イ and ウ. Coming from ちぜ, shimada is three tables before 海月たく.",
       "TAiGA (ウ07b) sits on the corner between 上村なびあ and ちぜ. Its new-book post has 21K likes, far more than any other post I read for this list, so buy 『Sweet Moon』 now if the line is under 10 minutes.",
       "KUMAI (エ15a) faces the same aisle as おにのき and 上村なびあ, from the エ side: walking from おにのき towards 上村なびあ, it is the first table after the centre cross aisle, on the other side of the aisle. Its stop is in the last leg, but buy 『おかえり、彩葉』 (¥600) now if there is no line.",
+      "佐倉まさち (ア09b) is on the right wall, one table below めきめき and straight across the wall aisle from 雪子. From ちぜ, go around the lower end of the イ island and up the wall aisle to it. Afterwards the centre cross aisle takes you back to shimada and 海月たく.",
       "藤枝雅's wall table (ア21ab) is just around the top end of the イ island from 海月たく. It waits for the outer-wall leg, unless their X says in the morning that 『超ROKAROKA！』 is short and you want it: then buy it now.",
+      "よしまさ (シ23a) is on the way to 東2: シ is the last island before 東2. The table faces サ and is the first one below the first cross aisle, as the map draws it. Nothing is posted about how the two 色紙 are handed out, so ask before you buy the book.",
     ],
     stops: [
       {
@@ -58,6 +119,30 @@ export const ROUTE_LEGS: RouteLeg[] = [
         visits: [{ id: "chize", todo: "Ask how the 大吉色紙 are sold: nothing has been posted. The 新刊 is ¥1,000.", followers: "5.7K", bookmarks: 21 }],
       },
       {
+        goal: "ask",
+        wait: "0–5 min",
+        visits: [
+          {
+            id: "maamaa",
+            todo: "Ask about the 色紙 lottery: only “by lottery” is posted. 『Pigment Memory...』 (¥1,500) collects the artist's past 色紙.",
+            followers: "1.7K",
+            bookmarks: 48,
+          },
+        ],
+      },
+      {
+        goal: "first-come",
+        wait: "5–10 min",
+        visits: [
+          {
+            id: "masachi",
+            todo: "Ask for the C109新刊セット (¥1,000): the new book and one ミニ色紙, picked face down. The photo shows 16 ミニ色紙, so about that many sets.",
+            followers: "61.5K",
+            bookmarks: 128,
+          },
+        ],
+      },
+      {
         wait: "0–5 min",
         visits: [{ id: "shimada", todo: "新刊 『Lucid Dream』 (¥500). The three 既刊 are ¥500 each. No 色紙 here.", followers: "493", bookmarks: 77 }],
       },
@@ -73,16 +158,31 @@ export const ROUTE_LEGS: RouteLeg[] = [
           },
         ],
       },
+      {
+        goal: "ask",
+        wait: "about 5 min",
+        visits: [
+          {
+            id: "yoshimasa",
+            todo: "Ask how the two 色紙 are handed out and what they cost: neither is posted. 『Nadesico's Recollections』 is ¥2,000, cash only.",
+            followers: "18.6K",
+            bookmarks: 35,
+          },
+        ],
+      },
     ],
   },
   {
     id: "e2-ta",
-    title: "東2 · タ island",
+    title: "東2 · タ and チ islands, then テ on the way to 東3",
     window: "11:05–12:00",
     tips: [
-      "くまくま, ひよこねこ and チバサ face the same aisle, between タ and チ. けんご faces the next one, between タ and ソ.",
-      "ひよこねこ's table is on the corner of a cross aisle. Walk through that cross aisle to the other side of the island and けんご is the fifth table down, as the map draws it. Come back the same way for ひよこねこ.",
+      "くまくま, ひよこねこ, yuzuco and チバサ face the same aisle, between タ and チ, and 夢月あき faces it from the チ side. けんご faces the next one, between タ and ソ.",
+      "yuzuco is seven tables past ひよこねこ's corner, the last table before the centre cross aisle. Walk around that end of the island and けんご is the fourth table up the other side, as the map draws it. Keep going up to the next cross aisle and come back through it: ひよこねこ is on its corner.",
       "If ひよこねこ's line looks longer than 25 minutes, get チバサ's 抽選券 first.",
+      "夢月あき (チ03a) is across the aisle from チバサ and three tables further down: the third table from that end of the チ island. The 色紙 are only sold from 13:30, so this pass is for the price and the book.",
+      "けい。 (チ31b) is the corner table at the outer-wall end of the チ island, on the side that faces ツ. From くまくま, walk to that end of the aisle and around the corner, then come back for yuzuco.",
+      "いとぅー (テ09b) is two islands on towards 東3, in the aisle between ツ and テ: the ninth table from the lower end, on the テ side. Take the 抽選券 on the way out of 東2. The hand-out stops at 13:00.",
     ],
     stops: [
       {
@@ -94,6 +194,36 @@ export const ROUTE_LEGS: RouteLeg[] = [
             todo: "色紙 (¥5,000, first-come) if any are left, then the venue-only 新刊セット (¥4,000).",
             followers: "34K",
             bookmarks: 263,
+          },
+          {
+            id: "koinu",
+            todo: "The other half of the same table. Buy 『CLASH』 (¥1,000) and draw a ミニ色紙くじ: 7 wins in about 50.",
+            followers: "8.6K",
+            bookmarks: 30,
+          },
+        ],
+      },
+      {
+        goal: "first-come",
+        wait: "0–2 min",
+        visits: [
+          {
+            id: "sorashina",
+            todo: "A 豆色紙 if either of the two is left: ¥500, one per person. The 新刊 『愛をこめておかわり!!』 is ¥800.",
+            followers: "7.7K",
+            bookmarks: 25,
+          },
+        ],
+      },
+      {
+        goal: "ask",
+        wait: "about 5 min",
+        visits: [
+          {
+            id: "yuzuco",
+            todo: "Ask about the 色紙 first: five exist at ¥3,500 each, and how they are sold is not posted. The 新刊 is ¥500 and the アクリルスタンド ¥1,500 each.",
+            followers: "126K",
+            bookmarks: 146,
           },
         ],
       },
@@ -117,17 +247,67 @@ export const ROUTE_LEGS: RouteLeg[] = [
         wait: "about 10 min",
         visits: [{ id: "tibasa", todo: "Buy one book (¥1,000) and ask for both 抽選券: 大 and 小.", followers: "66K", bookmarks: 199 }],
       },
+      {
+        goal: "first-come",
+        wait: "0–2 min",
+        visits: [
+          {
+            id: "mutsuki",
+            todo: "Look at the two 色紙 and their price: they are sold from 13:30, not now. The 新刊 is ¥500. Everything here is R-18 (photo ID).",
+            followers: "1.6K",
+            bookmarks: 19,
+          },
+        ],
+      },
+      {
+        goal: "ticket",
+        wait: "about 5 min",
+        visits: [
+          {
+            id: "ankocha",
+            todo: "Buy something and say 「色紙希望」 for a 抽選券: the hand-out stops at 13:00. The 新刊 is ¥800, or ¥1,300 in the set.",
+            followers: "15.3K",
+            bookmarks: 373,
+          },
+        ],
+      },
     ],
   },
   {
     id: "e3",
-    title: "東3 · モ island, then the far wall",
+    title: "東3 · ホ and モ islands, then the far wall",
     window: "12:05–12:40",
     tips: [
+      "うっきー and ムラカミ are on the ホ island, the fourth from the 東2 side. Both face ヘ at the lower end, as the map draws it: ホ02b is the second table from that end and ホ06a the sixth.",
+      "Both sell their 響け！ 色紙 first-come from opening, three and nine of them, so expect none by noon. If one matters to you, start the day in 東3, as the last tip here says.",
       "れぇ is on the left wall of 東3, the end furthest from 東1.",
       "The draw happens at the table and ends when the 色紙 run out. If it matters more to you than おにのき's and ちぜ's 色紙, start in 東3 and walk the first three legs in reverse. With an アーリー ticket every ticket deadline still holds.",
     ],
     stops: [
+      {
+        goal: "first-come",
+        wait: "0–2 min",
+        visits: [
+          {
+            id: "ukki",
+            todo: "A 色紙 if any of the three are left: ¥500, or ¥300 for 久石奏, 1 per person. 『響け！の絵本』 is ¥500, with a clear file while they last.",
+            followers: "2.8K",
+            bookmarks: 38,
+          },
+        ],
+      },
+      {
+        goal: "first-come",
+        wait: "0–5 min",
+        visits: [
+          {
+            id: "murakami",
+            todo: "A 色紙 if any of the nine are left: ¥1,000, 1 per person. 『Sound! Weave』 is ¥1,000.",
+            followers: "2.1K",
+            bookmarks: 8,
+          },
+        ],
+      },
       {
         wait: "0–2 min",
         visits: [
@@ -172,6 +352,8 @@ export const ROUTE_LEGS: RouteLeg[] = [
       "松尾省吾 and メレ are at the outer-wall end of their islands. ケ08 is about 60 m down the same side of ケ as メレ.",
       "西澤皓人 is on the top wall, as the map draws it. 藤枝雅 and HIRO are on the right wall: 藤枝雅 near the top corner, HIRO five tables further down.",
       "Just after 13:00, look up 上村なびあ's numbers on X. If you won, collect at ウ53a before you leave 東1.",
+      "夢月あき's two 色紙 go on sale at 13:30 at チ03a in 東2, just when this leg ends at the far side of 東1. If you want one, be back in 東2 a few minutes before 13:30, and go to 西2 only after チバサ's 14:30: there is no time for both in between.",
+      "いとぅー's numbers go up at 13:30, on X and at テ09b: the same island as 松尾省吾, at the other end and on the other side. Winners choose in the order they come back. If you have no 抽選券 yet, テ09b before 13:00 is the last chance.",
     ],
     stops: [
       {
@@ -244,6 +426,8 @@ export const ROUTE_LEGS: RouteLeg[] = [
       "Allow about 15 minutes of walking each way, more in the midday crowd.",
       "I did not find the card set in 混沌の女神様's web sale on 29 Dec (newest 54 listings and the first page of the card category), so it needs this trip.",
       "チバサ's results go up at 14:00, at タ55b and on X. Winners have until 14:30 to pay, so be back in 東2 before then.",
+      "ちゃむ (こ45ab) is on the same island as 2525, on its other side and further down, as the map draws it.",
+      "Dr.MU (そ23b) is on the island after けいき's せ, on its far side: the first table below the cross aisle, as the map draws it. The one 色紙 went on sale at 13:00, so by now expect only the books.",
     ],
     stops: [
       {
@@ -254,6 +438,45 @@ export const ROUTE_LEGS: RouteLeg[] = [
         wait: "about 5 min",
         visits: [{ id: "x2525", todo: "『酒とぼたんの日々』 (¥1,000) and 『AURORA』 (¥500).", followers: "17K", bookmarks: 119 }],
       },
+      {
+        wait: "0–5 min",
+        visits: [
+          {
+            id: "chum",
+            todo: "ホロライブカレンダー 2027 (¥1,000) and the フワモコ badge set (¥1,500). No 色紙 here: the four アルカナ 色紙 are at the Day 3 table.",
+            followers: "3.1K",
+            bookmarks: 25,
+          },
+        ],
+      },
+      {
+        goal: "first-come",
+        wait: "0–5 min",
+        visits: [{ id: "keiki", todo: "Watercolour 色紙, 中 ¥1,000 or 小 ¥500, one per person. The 新刊 is ¥500.", followers: "5.9K", bookmarks: 38 }],
+      },
+      {
+        goal: "first-come",
+        wait: "0–2 min",
+        visits: [
+          {
+            id: "drmu",
+            todo: "『Honey Glaze』 (¥1,000). The one 色紙 went on sale at 13:00, so it is probably gone by the time this route gets here.",
+            followers: "2.3K",
+            bookmarks: 21,
+          },
+        ],
+      },
+      {
+        wait: "about 10 min",
+        visits: [
+          {
+            id: "nol",
+            todo: "『Interlude』 (¥1,000) or the set (¥3,000). The ミニ色紙 (¥3,000) are for FANBOX supporters: apply by 14:30.",
+            followers: "39K",
+            bookmarks: 89,
+          },
+        ],
+      },
     ],
   },
   {
@@ -261,8 +484,9 @@ export const ROUTE_LEGS: RouteLeg[] = [
     title: "Back in 東 · around the results",
     window: "from 14:20",
     tips: [
-      "Go to タ55b in 東2 first, for チバサ's results (14:00) and the first-come sale of unclaimed 色紙 (14:30). Then walk to 東1 for these four. 海月たく's numbers go up on X at about 14:30, and a win is collected at イ30b.",
+      "Go to タ55b in 東2 first, for チバサ's results (14:00) and the first-come sale of unclaimed 色紙 (14:30). Then walk to 東1 for these five. 海月たく's numbers go up on X at about 14:30, and a win is collected at イ30b.",
       "雪子 and めきめき face each other across the right-wall aisle. TAiGA is one island over. KUMAI is one aisle further, between ウ and エ: on the エ side, the first table below the centre cross aisle as the map draws it.",
+      "Anna's books are at エ50a, 生地's table, on the same island as KUMAI: on its other side, the fifth table below the centre cross aisle as the map draws it. Anna's 色紙 are not there.",
     ],
     stops: [
       {
@@ -295,6 +519,17 @@ export const ROUTE_LEGS: RouteLeg[] = [
           },
         ],
       },
+      {
+        wait: "0–2 min",
+        visits: [
+          {
+            id: "anna",
+            todo: "Anna's two consigned books: the new one (¥800) and the reprint (¥700), both R-18 (photo ID). Anna's 色紙 are not here, and the 色紙 on the menu are 生地's.",
+            followers: "819",
+            bookmarks: 10,
+          },
+        ],
+      },
     ],
   },
 ];
@@ -310,12 +545,55 @@ export const ROUTE_CHECKS: RouteCheck[] = [
     todo: "Winning numbers go up just after 13:00. If you won, collect at ウ53a before you leave 東1.",
   },
   {
+    at: "13:00",
+    kind: "deadline",
+    id: "ankocha",
+    where: "テ09b",
+    todo: "抽選券 hand-out ends. You need to have bought something and said 「色紙希望」.",
+  },
+  {
+    at: "13:00",
+    kind: "result",
+    id: "drmu",
+    where: "西2 そ23b",
+    todo: "The one 色紙 goes on sale: first-come, and じゃんけん if several people want it. This route is still in 東1 then, so it only works if you go to 西2 before the outer-wall leg.",
+  },
+  {
+    at: "13:30",
+    kind: "result",
+    id: "mutsuki",
+    where: "チ03a",
+    todo: "The two 色紙 go on sale: first-come, and じゃんけん if several people are waiting. Check @ymnk_deepsilky first, in case the crowd changed the plan.",
+  },
+  {
+    at: "13:30",
+    kind: "result",
+    id: "ankocha",
+    where: "テ09b · X @ankocha_mgmg",
+    todo: "Winning numbers. Winners choose their 色紙 (¥2,000) in the order they come back, so go at once if you won.",
+  },
+  {
     at: "14:00",
     kind: "result",
     until: "14:30",
     id: "tibasa",
     where: "タ55b and X · @tibasa9",
     todo: "Results. Winners pay by 14:30: 大 ¥4,000, 小 ¥2,000.",
+  },
+  {
+    at: "14:00",
+    kind: "result",
+    until: "14:30",
+    id: "mof",
+    where: "東7 M-19ab · X @mofmama",
+    todo: "Winners announced; where is not posted, so check both. Collect by 14:30, or send a DM by then to have it sent through BOOTH: after that it is drawn again.",
+  },
+  {
+    at: "14:00",
+    kind: "deadline",
+    id: "chouya",
+    where: "東7 M-25ab",
+    todo: "Written bids for the 幕張ちゃん 色紙 close. The lottery winners are announced on X, at a time that is not posted.",
   },
   {
     at: "14:30",
@@ -344,10 +622,10 @@ export const ROUTE_CHECKS: RouteCheck[] = [
 ];
 
 export const ROUTE_INTRO =
-  "Start in 東1's イ and ウ islands, go on to the タ island in 東2, then 東3. That puts the 抽選券 of all three lottery circles in your hand about 80 minutes after you walk in, well before any cut-off. The one draw it cannot guarantee is れぇ's: it happens at the table and ends when the 色紙 run out.";
+  "Start in 東1's イ and ウ islands, go on to the タ island in 東2, then 東3. That puts the 抽選券 of 上村なびあ, 海月たく and チバサ in your hand about 80 minutes after you walk into 東1, well before any cut-off, with いとぅー's on the way out of 東2. The three 東7 tables come before all of it, if you want them. The one draw it cannot guarantee is れぇ's: it happens at the table and ends when the 色紙 run out.";
 
 export const ROUTE_ASSUMES =
-  "Clock times assume an アーリー ticket and being inside 東1 by about 10:40. Waits are estimates, not published figures.";
+  "Clock times assume an アーリー ticket and being inside 東1 by about 10:40. Waits are estimates, not published figures. The circles that joined on the night of 29 Dec were put where the walk passes them and the windows were not moved, so expect to run later than they say. Go by the cut-off times, not by the windows.";
 
 export const ROUTE_OTHER_TICKETS: { ticket: string; plan: string }[] = [
   {
@@ -363,24 +641,35 @@ export const ROUTE_OTHER_TICKETS: { ticket: string; plan: string }[] = [
 export const ROUTE_GIVES_UP: string[] = [
   "チバサ's four first-come 色紙: they go to the first people at タ55b at 10:30.",
   "ぎゅーひー's 100 アクスタ sets and 松尾省吾's postcards for the first 100 buyers: probably gone before you get there.",
-  "けんご's free postcards: only a few exist, and this route gets to タ19b at about 11:15.",
+  "yuzuco's five 色紙, if they are sold from opening: this route gets to タ45b at about 11:15.",
+  "けんご's free postcards: only a few exist, and this route gets to タ19b at about 11:20.",
   "とり姉's CHEERS!グラス: few were made, and this route gets to モ01a just after noon. Mail order afterwards is being considered.",
   "HIRO's 限定版 and 雪子's limited set: may be gone by the time you reach them.",
   "TAiGA's and KUMAI's new books, if they sell out before the last leg. The tips in the first leg are the way around that.",
   "れぇ's draw: it may be over by noon.",
+  "うっきー's three 色紙 and ムラカミ's nine: first-come from opening, and this route gets to the ホ island just after noon.",
+  "夢月あき's two 色紙, unless you leave the outer-wall leg for チ03a before 13:30 and put 西2 off until after チバサ's 14:30.",
+  "佐倉まさち's ミニ色紙 sets, if they go in the first minutes: about 16 exist, and this route gets to ア09b at about 10:55.",
+  "けい。's two 豆色紙: this route gets to チ31b at about 11:20.",
+  "Dr.MU's one 色紙: it goes on sale at 13:00 in 西2, when this route is still in 東1.",
+  "Standing at more than one 14:00 result. チバサ's is at タ55b in 東2, and mof's and 蝶夜's are in 東7. mof sends a win through BOOTH if you DM by 14:30 and 蝶夜 announces on X, so チバサ's table is the one to be at.",
 ];
 
 export const ROUTE_UNKNOWN: string[] = [
   "How many 色紙 ちぜ brings, and whether the ten or so in れぇ's photo are all of them. ちぜ has not posted how the 大吉色紙 are sold.",
+  "How yuzuco's five 色紙 (¥3,500 each) and よしまさ's two are handed out, and what よしまさ's cost. Neither artist has posted it.",
+  "The price of 夢月あき's two 色紙: it is shown only at the table.",
+  "The price of mof's three lottery 色紙 and of Dr.MU's one, where mof announces the winners, and when 蝶夜 draws.",
+  "How 生地's own 色紙 are sold at エ50a. Anna's are not at Comic Market at all.",
   "Which door lets you in. This route assumes the 東1 end. From the 東3 end, walk the first three legs in reverse.",
   "Anything posted after about 04:00 on 29 Dec, when I last read the seven 色紙 artists' rules. Look at their X in the morning.",
 ];
 
 export const ROUTE_CASH =
-  "Keep ¥7,000 aside for wins: チバサ ¥6,000 for both sizes, れぇ ¥1,000. 上村なびあ's and 海月たく's 色紙 are free.";
+  "Keep ¥7,000 aside for wins: チバサ ¥6,000 for both sizes, れぇ ¥1,000. 上村なびあ's and 海月たく's 色紙 are free. Add ¥2,000 for いとぅー's and ¥5,000 or ¥10,000 for 蝶夜's if you take their tickets. mof's price is not posted.";
 
 export const ROUTE_BASIS =
-  "Follower counts and bookmarks were read on X at about 04:00 on 29 Dec. For the circles that joined the list later they were read that afternoon: at about 14:00 for shimada and 藤枝雅, at about 15:30 for けんご, whose menu had then been up for under two hours, and at about 16:30 for KUMAI. Bookmarks are on each circle's menu post (for 藤枝雅 the first menu, from 28 Dec); for おにのき, チバサ and とり姉 they are on the 色紙 or goods post. The waits are guesses made from those numbers, because nobody publishes queue lengths.";
+  "Follower counts and bookmarks were read on X at about 04:00 on 29 Dec. For the circles that joined the list later they were read later that day: at about 14:00 for shimada and 藤枝雅, at about 15:30 for けんご, whose menu had then been up for under two hours, at about 16:30 for KUMAI, and at about 23:30 for よしまさ, yuzuco, 夢月あき, うっきー, ムラカミ and ちゃむ. For まにゃ, mof, 蝶夜, 佐倉まさち, けい。, いとぅー, Anna and Dr.MU they were read at about 00:30 on 30 Dec; Anna's stop uses the bookmarks on 生地's menu post. Bookmarks are on each circle's menu post (for 藤枝雅 the first menu, from 28 Dec); for おにのき, チバサ and とり姉 they are on the 色紙 or goods post. The waits are guesses made from those numbers, because nobody publishes queue lengths.";
 
 /** Stop number of each circle, counted from 1 in walking order. Two circles at one table share a number. */
 export const STOP_NUMBER = new Map(

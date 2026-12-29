@@ -142,3 +142,11 @@ body {
     color: black;
   }
 }
+
+/* Hiragana over character names and work titles. Small, and never picked up when text is copied. */
+rt {
+  font-size: 0.6em;
+  font-weight: 500;
+  line-height: 1.1;
+  user-select: none;
+}

@@ -582,8 +582,6 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "Which 色紙 a winner gets is random, and the artist was aiming for ten, so expect some that are not pictured.":
     "中选者拿到哪一张是随机的，而且作者的目标是 10 张，所以会有这里没放图的。",
 
-  "No 色紙 picture posted. On Dec 29 the menu still showed a blank 色紙 marked “※制作中…”, and the artist was drawing until the train left. The two new books are 超かぐや姫！ and ぼっち・ざ・ろっく！.":
-    "没有晒出色纸的图。12月29日的品书上还是一张写着“※制作中…”的空白色纸，作者一直画到上车前。两本新刊分别是 超かぐや姫！ 和 ぼっち・ざ・ろっく！。",
 
   "No. 1 · maid outfit": "No. 1 · 女仆装",
   "No. 2 · hair up": "No. 2 · 盘发",
@@ -606,11 +604,6 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "さよならララ & animation": "さよならララ 与动画",
   "上伊那ぼたん & anime zines": "上伊那ぼたん 与动画评论志",
 
-  "New 超かぐや姫！ illustration book, plus 『Pigment Memory...』 (A5/48P, ¥1,500) collecting their past 色紙 and analogue drawings.":
-    "超かぐや姫！ 的新刊插画本，另有收录以往色纸和手绘作品的『Pigment Memory...』（A5/48P，¥1,500）。",
-  "The table right next to TAiGA (ウ07b), and the artist works in hand-drawn 色紙.": "就在 TAiGA（ウ07b）隔壁，而且作者擅长手绘色纸。",
-  "One 色紙 shown on Dec 29, and one or two more to come (“今回は色紙2,3枚になりそう”). Price and method not stated.":
-    "12月29日晒出了 1 张色纸，还会再添一两张（“今回は色紙2,3枚になりそう”）。价格和方式未说明。",
   "First illustration book 『MELANGE』 — 芦花 plus ヤチヨ・彩葉・かぐや.": "第一本插画本『MELANGE』——芦花，以及 ヤチヨ・彩葉・かぐや。",
   "Same island as TAiGA, and 芦花-centred like 海月たく's novel.": "和 TAiGA 在同一个岛，而且和 海月たく 的小说一样以 芦花 为中心。",
   "Two 色紙 shown on Dec 29: 芦花 is first-come (“先着頒布予定”) and 彩葉 is handed out from the afternoon (“午後から頒布予定”). Price not stated.":
@@ -671,10 +664,6 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "Light analysis zine touching two of your series.": "轻松的考察本，涉及你关注的两部作品。",
 
   // ── Route: the text around the legs ──────────────────────────────────────
-  "Start in 東1's イ and ウ islands, go on to the タ island in 東2, then 東3. That puts the 抽選券 of all three lottery circles in your hand about 80 minutes after you walk in, well before any cut-off. The one draw it cannot guarantee is れぇ's: it happens at the table and ends when the 色紙 run out.":
-    "从 東1 的 イ、ウ 岛开始，接着去 東2 的 タ 岛，然后是 東3。这样在入场后大约 80 分钟内，三家抽选社团的抽选券（抽選券）就都到手了，远早于任何截止时间。唯一无法保证的是 れぇ 的抽签：它在摊位当场进行，色纸发完就结束。",
-  "Clock times assume an アーリー ticket and being inside 東1 by about 10:40. Waits are estimates, not published figures.":
-    "时间按持 アーリー 入场券、10:40 左右进到 東1 来估算。等待时间是估计值，不是官方公布的数字。",
   "午前 (inside around 11:15)": "午前（11:15 左右入场）",
   "Same order, about 35 minutes later. The first three legs end near 13:15, so go to 西2 straight after 東3 and walk the outer-wall leg (松尾省吾 to HIRO) after 14:30.":
     "顺序相同，整体晚约 35 分钟。前三段在 13:15 左右结束，所以逛完 東3 直接去 西2，外墙那一段（松尾省吾 到 HIRO）放到 14:30 之后再走。",
@@ -684,8 +673,6 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
     "チバサ 那 4 张先到先得的色纸：10:30 时最先到 タ55b 的人就会买走。",
   "ぎゅーひー's 100 アクスタ sets and 松尾省吾's postcards for the first 100 buyers: probably gone before you get there.":
     "ぎゅーひー 的 100 套 アクスタ 套组，以及 松尾省吾 给前 100 位购买者的明信片：你到的时候多半已经没了。",
-  "けんご's free postcards: only a few exist, and this route gets to タ19b at about 11:15.":
-    "けんご 的免费明信片：数量很少，而这条路线大约 11:15 才到 タ19b。",
   "とり姉's CHEERS!グラス: few were made, and this route gets to モ01a just after noon. Mail order afterwards is being considered.":
     "とり姉 的 CHEERS!グラス：数量很少，而这条路线中午刚过才到 モ01a。作者正在考虑会后通贩。",
   "HIRO's 限定版 and 雪子's limited set: may be gone by the time you reach them.":
@@ -699,10 +686,6 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
     "从哪个门放人入场。这条路线假设从 東1 一端进。如果从 東3 一端进，就把前三段倒过来走。",
   "Anything posted after about 04:00 on 29 Dec, when I last read the seven 色紙 artists' rules. Look at their X in the morning.":
     "12月29日 04:00 左右之后发布的任何内容——那是我最后一次读这七位色纸作者的规则。早上请看一下他们的 X。",
-  "Keep ¥7,000 aside for wins: チバサ ¥6,000 for both sizes, れぇ ¥1,000. 上村なびあ's and 海月たく's 色紙 are free.":
-    "为中选预留 ¥7,000：チバサ 大小两张共 ¥6,000，れぇ ¥1,000。上村なびあ 和 海月たく 的色纸是免费的。",
-  "Follower counts and bookmarks were read on X at about 04:00 on 29 Dec. For the circles that joined the list later they were read that afternoon: at about 14:00 for shimada and 藤枝雅, at about 15:30 for けんご, whose menu had then been up for under two hours, and at about 16:30 for KUMAI. Bookmarks are on each circle's menu post (for 藤枝雅 the first menu, from 28 Dec); for おにのき, チバサ and とり姉 they are on the 色紙 or goods post. The waits are guesses made from those numbers, because nobody publishes queue lengths.":
-    "粉丝数和书签数是 12月29日 04:00 左右在 X 上读取的。后来才加入清单的社团则是当天下午读取的：shimada 和 藤枝雅 是 14:00 左右，けんご 是 15:30 左右——那时它的品书发布还不到两小时，KUMAI 是 16:30 左右。书签数取自各社团的品书帖（藤枝雅 取的是 12月28日的第一版品书）；おにのき、チバサ 和 とり姉 取的是色纸帖或周边帖。等待时间是根据这些数字做的推测，因为没有人公布排队长度。",
 
   // ── Route: result times ──────────────────────────────────────────────────
   "Winning numbers go up just after 13:00. If you won, collect at ウ53a before you leave 東1.":
@@ -716,7 +699,6 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "Collection ends. Anything left is drawn again, so check X once more.": "领取截止。剩下的会重新抽选，所以请再看一次 X。",
 
   // ── Route: leg 1 ─────────────────────────────────────────────────────────
-  "東1 · イ and ウ islands": "東1 · イ 岛和 ウ 岛",
   "おにのき and 上村なびあ are eight tables apart on the same side of ウ. ちぜ, shimada and 海月たく face the next aisle, between イ and ウ. Coming from ちぜ, shimada is three tables before 海月たく.":
     "おにのき 和 上村なびあ 在 ウ 岛的同一侧，相隔 8 张桌子。ちぜ、shimada 和 海月たく 面向旁边那条通道，也就是 イ 和 ウ 之间。从 ちぜ 走过来，shimada 在 海月たく 前面 3 张桌子。",
   "TAiGA (ウ07b) sits on the corner between 上村なびあ and ちぜ. Its new-book post has 21K likes, far more than any other post I read for this list, so buy 『Sweet Moon』 now if the line is under 10 minutes.":
@@ -734,11 +716,6 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
     "买一本新刊并索取抽選券。新刊有 ¥2,500 的两册套组和 ¥1,000 的 R-18 小说（需带照片的身份证件）。",
 
   // ── Route: leg 2 ─────────────────────────────────────────────────────────
-  "東2 · タ island": "東2 · タ 岛",
-  "くまくま, ひよこねこ and チバサ face the same aisle, between タ and チ. けんご faces the next one, between タ and ソ.":
-    "くまくま、ひよこねこ 和 チバサ 都面向同一条通道，在 タ 和 チ 之间。けんご 面向另一侧的通道，在 タ 和 ソ 之间。",
-  "ひよこねこ's table is on the corner of a cross aisle. Walk through that cross aisle to the other side of the island and けんご is the fifth table down, as the map draws it. Come back the same way for ひよこねこ.":
-    "ひよこねこ 的摊位在一条横向通道的拐角。穿过这条横向通道到岛的另一侧，按地图的画法往下数第 5 张桌子就是 けんご。买完原路返回去 ひよこねこ。",
   "If ひよこねこ's line looks longer than 25 minutes, get チバサ's 抽選券 first.":
     "如果 ひよこねこ 的队看起来要排 25 分钟以上，就先去拿 チバサ 的抽選券。",
   "色紙 (¥5,000, first-come) if any are left, then the venue-only 新刊セット (¥4,000).":
@@ -749,7 +726,6 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "Buy one book (¥1,000) and ask for both 抽選券: 大 and 小.": "买一本（¥1,000），并索取两种抽選券：大 和 小。",
 
   // ── Route: leg 3 ─────────────────────────────────────────────────────────
-  "東3 · モ island, then the far wall": "東3 · モ 岛，然后去最里面的墙边",
   "れぇ is on the left wall of 東3, the end furthest from 東1.": "れぇ 在 東3 左侧的墙边，也就是离 東1 最远的一端。",
   "The draw happens at the table and ends when the 色紙 run out. If it matters more to you than おにのき's and ちぜ's 色紙, start in 東3 and walk the first three legs in reverse. With an アーリー ticket every ticket deadline still holds.":
     "抽签在摊位当场进行，色纸发完就结束。如果它对你来说比 おにのき 和 ちぜ 的色纸更重要，就从 東3 开始，把前三段倒过来走。持 アーリー 入场券的话，所有抽选券的截止时间仍然来得及。",
@@ -792,8 +768,6 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
 
   // ── Route: leg 6 ─────────────────────────────────────────────────────────
   "Back in 東 · around the results": "回到 東 · 配合结果公布",
-  "Go to タ55b in 東2 first, for チバサ's results (14:00) and the first-come sale of unclaimed 色紙 (14:30). Then walk to 東1 for these four. 海月たく's numbers go up on X at about 14:30, and a win is collected at イ30b.":
-    "先去 東2 的 タ55b，看 チバサ 的结果（14:00）以及无人认领色纸的先到先得贩售（14:30）。然后走到 東1 逛这四家。海月たく 的中选号码 14:30 左右发在 X 上，中了的话到 イ30b 领取。",
   "雪子 and めきめき face each other across the right-wall aisle. TAiGA is one island over. KUMAI is one aisle further, between ウ and エ: on the エ side, the first table below the centre cross aisle as the map draws it.":
     "雪子 和 めきめき 隔着右侧墙边的通道面对面。TAiGA 在隔壁的岛。KUMAI 再过去一条通道，在 ウ 和 エ 之间：位于 エ 岛一侧，按地图的画法是中央横向通道下方的第一张桌子。",
   "新刊セット (¥1,400) if any are left, otherwise the book alone (¥1,000). みかん氏 (166K followers) made the book too and shares the table.":
@@ -802,4 +776,633 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "『Sweet Moon』 (¥1,000), unless you bought it in the first leg.": "『Sweet Moon』（¥1,000），如果第一段没买的话。",
   "『おかえり、彩葉』 (¥600) and the consigned 『青い、濃い、橙色の日』 (¥500), unless you bought them in the first leg. The menu lists no 色紙.":
     "『おかえり、彩葉』（¥600）和委托贩售的『青い、濃い、橙色の日』（¥500），如果第一段没买的话。品书上没有色纸。",
+
+  // ── Added 29 Dec, late evening: まあまあ, 深青こいぬ, けいき, のる, and れぇ's 色紙 photo ──
+  "『Lunar signal.exe』": "『Lunar signal.exe』（插画集）",
+  "『Pigment Memory...』": "『Pigment Memory...』（色纸与手绘稿合集）",
+  "『Instant Riot!?。』": "『Instant Riot!?。』（合同志）",
+  "『Fanatic Summer!?。』": "『Fanatic Summer!?。』（C108 既刊）",
+  "『Graffiti Colors...』": "『Graffiti Colors...』（复印本）",
+  "『Cosmo Princeeeeess!!!』": "『Cosmo Princeeeeess!!!』（既刊）",
+  "Two new 超かぐや姫！ books: an illustration collection, and a book of the artist's past 色紙 and analogue drawings. Also original-character goods. Any 色紙 brought are given out by lottery.": "两本 超かぐや姫！ 新刊：一本插画集，一本收录作者以往色纸和手绘稿的画集。另有原创角色周边。带来的色纸一律抽选。",
+  "超かぐや姫！ イラストまとめ本。B5 / 16P。Guests: MEDGED, j": "超かぐや姫！ イラストまとめ本。B5 / 16P。嘉宾：MEDGED、j",
+  "The menu image prints ¥400; the artist corrected it to ¥500 on Dec 28.": "品书图上印的是 ¥400；作者在12月28日更正为 ¥500。",
+  "By lottery, the menu says. The price and how to enter are not stated: ask at the table.": "品书上写的是抽选。价格和参加方法都没有说明：请到摊位上问。",
+  "The menu says that any 色紙 are given out by lottery only (“色紙頒布がある場合、全て抽選での頒布となります”).": "品书上写明：如果有色纸，一律以抽选方式发放（“色紙頒布がある場合、全て抽選での頒布となります”）。",
+  "One was shown on Dec 29, with one or two more to come (“今回は色紙2,3枚になりそう”).": "12月29日晒出了 1 张，之后还会再加一两张（“今回は色紙2,3枚になりそう”）。",
+  "Price, entry condition and result time are not posted. Ask when you buy a book.": "价格、参加条件和公布结果的时间都没有发布。买书时问一下。",
+  "High-resolution お品書き": "高清版品书",
+  "Books can be held for you on request by reply or DM; goods cannot.": "书可以通过回复或私信请作者预留；周边不可以。",
+  "Whatever is left goes to mail order later.": "卖剩的之后会开通贩。",
+  "A collection of the artist's プリキュア fan art from 2023–2026. Everything else at the table is free, including seven mini 色紙 given by lottery.": "收录作者 2023–2026 年 プリキュア 同人图的画集。摊位上其他东西全部免费，包括以抽选发放的 7 张迷你色纸。",
+  "Handed over with the new book.": "随新刊一起给。",
+  "7, by lottery": "7 张，抽选",
+  "Buy the new book and draw a lot: 7 wins among about 50 lots, and a winner picks a mini 色紙 to take home free.": "买新刊后抽一次签：约 50 支签里有 7 支中奖，中奖者自己挑一张迷你色纸免费带走。",
+  "Buy 『CLASH』 (¥1,000). The draw comes with the book.": "买『CLASH』（¥1,000）。抽签是买书附带的。",
+  "Draw one folded-paper lot from the box marked “ミニ色紙くじ”. About 50 lots, 7 of them wins.": "从写着“ミニ色紙くじ”的盒子里抽一支折纸签。约 50 支，其中 7 支中奖。",
+  "Lining up again for another draw is allowed for now, but the artist may change that on the day.": "目前允许重新排队再抽一次，但作者当天可能会改。",
+  "Lottery rule (Dec 29)": "抽选规则（12月29日）",
+  "All seven 色紙": "全部 7 张色纸",
+  "The 色紙 changed from first-come to a lottery on Dec 29, to keep the line short. The menu image still says 先着.": "为了避免排长队，色纸在12月29日从先到先得改成了抽选。品书图上仍写着 先着。",
+  "Shares table タ34 with くまくま (タ34b), so one stop covers both.": "和 くまくま（タ34b）共用 タ34 这张桌子，去一趟就能两家都逛。",
+  "The lottery box": "抽签盒",
+  "A ヰ世界情緒-only fan-art book, and small watercolour originals on 色紙 sold at the table.": "ヰ世界情緒 单人同人画集，另在摊位上出售画在色纸上的小幅水彩原画。",
+  "1 original per person": "原画每人限 1 张",
+  "Watercolour originals sold at the table in two sizes, one per person.": "水彩原画在摊位上出售，分两种尺寸，每人限 1 张。",
+  "The menu lists them with a price and no lottery, so they are sold while there are any. That this means first-come is my reading.": "品书上只标了价格，没有提抽选，所以是有货就卖。“先到先得”是我自己的理解。",
+  "One original per person (“おひとり1枚まで”).": "原画每人限 1 张（“おひとり1枚まで”）。",
+  "Seven were shown on the morning of Dec 29, and the artist hoped to paint more that day.": "12月29日上午晒出了 7 张，作者说当天还想再多画几张。",
+  "The artist hopes to put a few copies of the book on BOOTH later.": "作者希望之后在 BOOTH 上架少量新刊。",
+  "星街すいせい fan-art books and large acrylic goods. The hand-drawn mini 色紙 are for the artist's FANBOX supporters only, by application at the table.": "星街すいせい 同人画集和大尺寸亚克力周边。手绘迷你色纸只面向作者的 FANBOX 支援者，在摊位上报名。",
+  "FANBOX supporters only": "仅限 FANBOX 支援者",
+  "FANBOX supporters only: apply at the table by 14:30, results on X at about 14:45, collect by 15:15.": "仅限 FANBOX 支援者：14:30 前在摊位报名，14:45 左右在 X 上公布结果，15:15 前领取。",
+  "Only the artist's FANBOX supporters can apply. The details are in a FANBOX post that I could not read.": "只有作者的 FANBOX 支援者可以报名。详情写在一篇 FANBOX 文章里，我没能读到。",
+  "Apply at the table by 14:30.": "14:30 前在摊位报名。",
+  "Results are announced on X (@nolc_00) at about 14:45.": "14:45 左右在 X（@nolc_00）上公布结果。",
+  "Collect by 15:15.": "15:15 前领取。",
+  "Two mini 色紙 were shown on Dec 29. The artist may also bring large ones if there is time.": "12月29日晒出了 2 张迷你色纸。来得及的话作者还会带大尺寸的。",
+  "Applications close": "报名截止",
+  "Results on X (planned)": "在 X 上公布结果（预定）",
+  "Collection ends": "领取截止",
+  "Times and price (Dec 29)": "时间和价格（12月29日）",
+  "The 色紙 are not open to everyone: FANBOX supporters only.": "色纸不是人人都能买：仅限 FANBOX 支援者。",
+  "New. 60mm × 60mm": "新品。60mm × 60mm",
+  "New. はがきサイズ": "新品。はがきサイズ",
+  "見本誌 (Dec 29)": "見本誌（12月29日）",
+  "見本誌": "見本誌",
+  "色紙 photo": "色纸照片",
+  "Ask about the 色紙 lottery: only “by lottery” is posted. 『Pigment Memory...』 (¥1,500) collects the artist's past 色紙.": "问一下色纸抽选：目前只公布了“抽选”。『Pigment Memory...』（¥1,500）收录了作者以往的色纸。",
+  "The other half of the same table. Buy 『CLASH』 (¥1,000) and draw a ミニ色紙くじ: 7 wins in about 50.": "同一张桌子的另一半。买『CLASH』（¥1,000）再抽一次 ミニ色紙くじ：约 50 支里 7 支中奖。",
+  "Watercolour 色紙, 中 ¥1,000 or 小 ¥500, one per person. The 新刊 is ¥500.": "水彩色纸，中 ¥1,000 或 小 ¥500，每人限 1 张。新刊 ¥500。",
+  "『Interlude』 (¥1,000) or the set (¥3,000). The ミニ色紙 (¥3,000) are for FANBOX supporters: apply by 14:30.": "『Interlude』（¥1,000）或套装（¥3,000）。ミニ色紙（¥3,000）仅限 FANBOX 支援者：14:30 前报名。",
+  "TV anime, 2022": "电视动画，2022年",
+  "Virtual singer — not an anime": "虚拟歌手——不是动画",
+  "VTuber — not an anime": "VTuber——不是动画",
+  "About ten · shown on the evening of Dec 29": "约 10 张 · 12月29日晚晒出",
+  "top": "上方",
+  "far right": "最右",
+  "“HITORI”, “KITA” and “bokita” (ひとり with 喜多) are written on three of them; the other names are my reading. The artist says one is のぞみぞ. I could not place the fox-eared girl at the bottom right.": "其中三张上写着“HITORI”“KITA”和“bokita”（ひとり 和 喜多）；其余名字是我自己辨认的。作者说有一张是 のぞみぞ。右下角那个狐耳女孩我没认出来。",
+  "Only lottery winners can buy one, and which you get was not explained. The two new books are 超かぐや姫！ and ぼっち・ざ・ろっく！.": "只有抽中的人才能买，至于能拿到哪一张没有说明。两本新刊分别是 超かぐや姫！ 和 ぼっち・ざ・ろっく！。",
+  "The first one · Dec 26": "第一张 · 12月26日",
+  "Posted without a name. She matches the cover of the artist's new book.": "发帖时没有写名字。和作者新刊封面上的是同一个角色。",
+  "Added Dec 28 · two 色紙": "12月28日追加 · 2 张色纸",
+  "Posted without names. Matched by the hair, the cat ears and the heart brooch.": "发帖时没有写名字。我是根据发型、猫耳和心形胸针辨认的。",
+  "Added Dec 29 · four 色紙": "12月29日追加 · 4 张色纸",
+  "All seven: 1 + 2 + 4. A winner chooses which one to take.": "全部 7 张：1 + 2 + 4。中奖者自己挑一张。",
+  "Watercolour originals · seven in one photo": "水彩原画 · 一张照片里 7 张",
+  "The artist names nobody. The grey-haired girl under the umbrella looks like ヰ世界情緒 and the two pink-haired ones like 花譜; that is my reading. The artist says some are from 原神 (“原神が混ざってるのは、私が描きたくなっちゃって”): probably the blond ones and the green-haired one.": "作者没有写是谁。撑伞的灰发女孩看起来是 ヰ世界情緒，两个粉发的像 花譜；这是我自己的辨认。作者说里面混了 原神 的角色（“原神が混ざってるのは、私が描きたくなっちゃって”）：大概是金发的几张和绿发的那张。",
+  "The artist hoped to paint more on Dec 29; no later photo.": "作者说12月29日还想再画几张；之后没有新照片。",
+  "Mini 色紙 · two": "迷你色纸 · 2 张",
+  "Posted as “キラギラにしてみた”, without a name. Everything else on the artist's menu is 星街すいせい, and the star and choker match.": "帖子只写了“キラギラにしてみた”，没有写名字。作者品书上其他东西全是 星街すいせい，星星和颈圈也对得上。",
+  "The artist may also bring large 色紙 if there is time.": "来得及的话作者还会带大尺寸色纸。",
+
+  // ── Booths added on the night of Dec 29 (cards, 色紙 photos and route) ─────────────────────
+  "If you win, choose the 色紙 you like. The artist signs it and writes your name on the back at the table, against resale.":
+    "中奖后挑一张喜欢的色纸。作者会当场签名，并在背面写上你的名字，以防转卖。",
+  "A 40-page fan-art book for the 30th anniversary of 機動戦艦ナデシコ, plus a few hand-drawn 色紙. How the 色紙 are handed out is only told at the table.":
+    "機動戦艦ナデシコ 30 周年纪念的 40 页同人画集，另有少量手绘色纸。色纸怎么发，只有到摊位上才知道。",
+  "2 shown. Ask the seller how they are handed out": "已公开 2 张。怎么发请问摊位上的售货员",
+  "Two 色紙 shown. Neither the price nor the method is posted: the artist asks you to ask the seller at the table.":
+    "已公开两张色纸。价格和方式都没有公布：作者请大家到摊位上问售货员。",
+  "Both the menu and the Dec 29 post say to ask the seller at the table (“頒布方法につきましては…当日当サークル売り子までお問い合わせください”).":
+    "品书和 12月29日的帖子都说请到摊位上问售货员（“頒布方法につきましては…当日当サークル売り子までお問い合わせください”）。",
+  "Two were shown on the evening of Dec 29. The photos carry a mosaic that the real 色紙 do not have (“本物はモザイクはありません”).":
+    "12月29日晚上公开了两张。照片上打了马赛克，实物没有（“本物はモザイクはありません”）。",
+  "No price is posted.": "没有公布价格。",
+  "The two 色紙": "这两张色纸",
+  "Cash only, in yen (“全て日本円現金でお願い致します”).": "只收日元现金（“全て日本円現金でお願い致します”）。",
+  "It is an anniversary book on slightly better paper, and the artist says the price is higher for that.":
+    "这是一本纪念本，用纸稍好一些，作者说价格因此定得高一点。",
+  "Book announcement": "新刊告知",
+  "Paper and price note": "关于用纸和价格的说明",
+  "A 16-page book of the illustrations the artist posted online, acrylic stands of アルカナ・シャドウ and ましろ, and five hand-drawn 色紙, all of 森亜るるか.":
+    "一本 16 页的本子，收录作者在网上发过的插画；还有 アルカナ・シャドウ 和 ましろ 的亚克力立牌，以及五张手绘色纸，画的全是 森亜るるか。",
+  "Only a few brought": "只带了少量",
+  "Five 色紙 at ¥3,500 each. How they are sold is not posted, so ask the seller as soon as you get there.":
+    "色纸五张，每张 ¥3,500。怎么卖没有公布，所以一到摊位就问售货员。",
+  "The menu lists “じきひつ色紙 各3500yen” among the goods and says nothing about a lottery or a limit.":
+    "品书在周边里列了“じきひつ色紙 各3500yen”，没有提抽选，也没有提限购。",
+  "Five were shown on the evening of Dec 29, all of 森亜るるか (“明日の色紙！全部森亜です！”).":
+    "12月29日晚上公开了五张，全是 森亜るるか（“明日の色紙！全部森亜です！”）。",
+  "A price and no lottery usually means sold from opening while they last, but the artist has not said so. That reading is mine: ask at the table.":
+    "标了价格又没提抽选，通常意味着开场起卖完为止，但作者并没有这么说。这是我自己的判断：请到摊位上问。",
+  "yuzuco is not at the table (“作者はサークルスペースにいません”). Sellers run it.":
+    "yuzuco 本人不在摊位（“作者はサークルスペースにいません”），由售货员看摊。",
+  "The five 色紙": "这五张色纸",
+  "お品書き with the price": "带价格的品书",
+  "The artist is not at the table on the day: sellers run it. No スケブ.":
+    "当天作者不在摊位，由售货员看摊。不接受签绘本（スケブ）。",
+  "Check what you were handed before you leave the table: the menu asks every buyer to.":
+    "离开摊位前请核对拿到的东西：品书要求每位购买者都这样做。",
+  "Posters are given away from 14:00 to people who want one. How is announced on the artist's X on the day.":
+    "14:00 起向想要的人赠送海报。具体方式当天在作者的 X 上公布。",
+  "An adults-only table. The new book is an R-18 キュアアルカナ・シャドウ manga, and two hand-drawn 色紙 of her go on first-come sale at 13:30.":
+    "仅限成人的摊位。新刊是 R-18 的 キュアアルカナ・シャドウ 漫画，另有两张画她的手绘色纸，13:30 起先到先得贩售。",
+  "Few brought on Day 2": "第2天只带少量",
+  "Not on the menu: the artist said on Dec 29 that it will be on the table.":
+    "品书上没有：作者在 12月29日说会摆在摊位上。",
+  "2, sold from 13:30. The price is shown only at the table": "2 张，13:30 起贩售。价格只在摊位上标出",
+  "Two 色紙, on show from opening but sold only from 13:30: first-come, and じゃんけん if several people are waiting then.":
+    "色纸两张，开场起就摆出来，但 13:30 才开始卖：先到先得，届时如果有好几个人在等就猜拳（じゃんけん）。",
+  "The two 色紙 sit on the table from opening, but the sale starts at 13:30 (“開場からスペースには置いておきますが13時30分からの先着になります”).":
+    "两张色纸开场起就摆在摊位上，但 13:30 才开卖（“開場からスペースには置いておきますが13時30分からの先着になります”）。",
+  "First-come from 13:30. If several people are there at that time, it is decided by じゃんけん (“時間に複数いたらじゃんけん予定”).":
+    "13:30 起先到先得。届时如果有好几个人在场，就用猜拳（じゃんけん）决定（“時間に複数いたらじゃんけん予定”）。",
+  "The price is not posted: “値段は会場で確認してください”. Look at it when you pass the table earlier in the day.":
+    "价格没有公布：“値段は会場で確認してください”。早些时候路过摊位时先看一眼。",
+  "If the crowd forces a change, the artist will announce it on X, so check @ymnk_deepsilky before 13:30.":
+    "如果因为人多而需要调整，作者会在 X 上通知，所以 13:30 之前看一下 @ymnk_deepsilky。",
+  "色紙 sale starts (じゃんけん if several are waiting)": "色纸开卖（有好几个人在等就猜拳（じゃんけん））",
+  "色紙 rule and photo": "色纸规则和照片",
+  "Adults only: everything here is 成年向け, the 色紙 included. The menu tells under-18s and high-school students not to come, so have photo ID ready.":
+    "仅限成人：这里的东西全是 成年向け，色纸也是。品书写明未满 18 岁和高中生请勿前来，所以请准备好带照片的身份证件。",
+  "Check your change and what you bought before you leave the table: nothing is put right afterwards.":
+    "离开摊位前请核对找零和买到的东西：事后一概不处理。",
+  "Both new books will be consigned to Melonbooks, mail order included.":
+    "两本新刊都会委托 Melonbooks 贩售，包括通贩。",
+  "No スケブ. The postcards are Day 3 only.": "不接受签绘本（スケブ）。明信片只在第3天有。",
+  "Where the table is": "摊位位置",
+  "既刊 on the table too": "摊位上也有既刊",
+  "One book, a full-colour 響け！ユーフォニアム illustration collection, with an A5 clear file for the first buyers. Three hand-drawn 色紙 are sold first-come.":
+    "只有一本书：全彩的 響け！ユーフォニアム 插画集，先买的人附送 A5 文件夹。三张手绘色纸先到先得。",
+  "フルカラーイラスト本 / 16P。Guest: seta": "フルカラーイラスト本 / 16P。嘉宾：seta",
+  "Comes with the book, first-come. There are fewer files than books.": "随书附送，先到先得。文件夹的数量比书少。",
+  "3, first-come, 1 per person": "3 张，先到先得，每人限 1 张",
+  "Three 色紙, first-come, one per person. ¥500 each, and ¥300 for 久石奏.":
+    "色纸三张，先到先得，每人限 1 张。每张 ¥500，久石奏 那张 ¥300。",
+  "First-come, one per person, the menu says (“先着順”, “お1人1枚”).": "品书上写的是先到先得、每人限 1 张（“先着順”“お1人1枚”）。",
+  "Three exist (“色紙は結局この3枚です！”).": "一共三张（“色紙は結局この3枚です！”）。",
+  "The menu prints ¥1,000. On the evening of Dec 29 the artist lowered it to ¥500, and to ¥300 for 久石奏, whose scarf was first painted red by mistake.":
+    "品书上印的是 ¥1,000。12月29日晚上作者把价格降到 ¥500，久石奏 那张降到 ¥300——她的领巾一开始被误涂成了红色。",
+  "The three 色紙 and the new prices": "三张色纸和新价格",
+  "Only three 色紙 exist, and they are first-come from opening.": "色纸只有三张，开场起先到先得。",
+  "The picture on the clear file is also in the book, the artist says.": "作者说，文件夹上的图也收录在书里。",
+  "The artist also drew for 『Sound! Weave』, sold four tables away at ホ06a.":
+    "作者也参与了『Sound! Weave』，这本书在隔四张桌子的 ホ06a 贩售。",
+  "Clear file note": "关于文件夹的说明",
+  "『Sound! Weave』, a 響け！ユーフォニアム illustration anthology by 21 artists to mark the end of the story, and nine hand-drawn 色紙 sold first-come.":
+    "『Sound! Weave』是 21 位作者为纪念 響け！ユーフォニアム 完结而出的插画合同志；另有九张手绘色纸，先到先得。",
+  "The menu shows it beside the new book.": "品书上它就印在新刊旁边。",
+  "The menu shows 『Vivacissimo!』. The artist also brings けいおん！ and わたなれ illustration books. No prices are posted.":
+    "品书上印着『Vivacissimo!』。作者还会带 けいおん！ 和 わたなれ 的插画本。价格都没有公布。",
+  "9, first-come, 1 per person": "9 张，先到先得，每人限 1 张",
+  "Nine 色紙, first-come, one per person, ¥1,000 each.": "色纸九张，先到先得，每人限 1 张，每张 ¥1,000。",
+  "First-come, one per person (“先着順お一人様1枚まで1000円”).": "先到先得，每人限 1 张（“先着順お一人様1枚まで1000円”）。",
+  "Nine exist, one each of 久美子, 麗奈, 真由, 奏, 夏紀, 優子, 希美, みぞれ and 梓.":
+    "一共九张，久美子、麗奈、真由、奏、夏紀、優子、希美、みぞれ 和 梓 各一张。",
+  "The artist is away from the table in the morning. The seller, who cosplays 黒江真由, hands the 色紙 over (“真由ちゃんから受け取って”).":
+    "上午作者不在摊位。色纸由 cos 成 黒江真由 的售货员交给你（“真由ちゃんから受け取って”）。",
+  "The nine 色紙": "这九张色纸",
+  "The artist is away in the morning: come in the afternoon if it is the artist you want to see.":
+    "作者上午不在：想见作者本人的话请下午来。",
+  "Poster じゃんけん at the table at about 14:45.": "14:45 左右在摊位猜拳（じゃんけん）送海报。",
+  "The mail order at Melonbooks sold out twice and will not be restocked, so the venue is the sure way to get the book.":
+    "Melonbooks 的通贩已经两次售罄，不会再补货，所以想要这本书，到会场买最稳妥。",
+  "Morning absence": "上午不在摊位",
+  "Mail order sold out": "通贩已售罄",
+  "Day 3: 東7 S29ab (Chum: the アルカナ goods and the 色紙)": "第3天：東7 S29ab（Chum：アルカナ 周边和色纸）",
+  "On Day 2 this is the artist's ホロライブ table: a 2027 desk calendar and フワモコ plush badges. The four hand-drawn アルカナ 色紙 are not here. They are at the Day 3 table, by silent auction.":
+    "第2天这里是作者的 ホロライブ 摊位：2027 年桌历和 フワモコ 毛绒徽章。四张手绘的 アルカナ 色纸不在这里，而是在第3天的摊位，以无声拍卖的方式出让。",
+  "卓上 / 182 × 150 × 76 mm。Shows every ホロライブ member's birthday and first-stream day.":
+    "卓上 / 182 × 150 × 76 mm。标有每位 ホロライブ 成员的生日和初配信日。",
+  "Not on Day 2. The four アルカナ 色紙 go by silent auction at the Day 3 table (Thu Dec 31, 東7 S29ab), with bids taken until 13:30.":
+    "第2天没有。四张 アルカナ 色纸在第3天的摊位（12月31日周四，東7 S29ab）以无声拍卖出让，出价截止到 13:30。",
+  "They are at “Chum”, the artist's Day 3 table: Thu Dec 31, 東7 S29ab. The Day 3 menu lists them, the Day 2 menu does not, and each 色紙 is dated 2026.12.31.":
+    "它们在作者第3天的摊位“Chum”：12月31日周四，東7 S29ab。第3天的品书上有，第2天的品书上没有，而且每张色纸都写着日期 2026.12.31。",
+  "Silent auction, not first-come (“サイレントオークションでお迎え先を決める”). Bids are taken at the table until 13:30, so there is no need to be early.":
+    "是无声拍卖，不是先到先得（“サイレントオークションでお迎え先を決める”）。在摊位出价，截止到 13:30，所以不用赶早。",
+  "The Day 3 menu plans the result for about 14:00. It was written before the artist chose an auction.":
+    "第3天的品书预定 14:00 左右出结果。不过那是在作者决定改用拍卖之前写的。",
+  "No starting price and no bidding rules are posted. Ask at the Day 3 table.":
+    "起拍价和出价规则都没有公布。请到第3天的摊位上问。",
+  "The poster and the two panels from the table are given away too, by じゃんけん if several people want them. The time is announced on X on the day.":
+    "摊位上的海报和两块展板也会送出，想要的人多就猜拳（じゃんけん）。时间当天在 X 上公布。",
+  "Bids close (Day 3)": "出价截止（第3天）",
+  "Result, as the Day 3 menu plans it": "结果（按第3天品书的预定）",
+  "Silent auction": "无声拍卖",
+  "Day 3 お品書き (X shows it only in the app)": "第3天的品书（X 只在 App 里显示）",
+  "The four 色紙 side by side": "四张色纸并排",
+  "The 色紙 you linked are Day 3 only (Thu Dec 31, 東7 S29ab). This Day 2 table sells ホロライブ goods and has no 色紙.":
+    "你给的链接里的色纸只在第3天有（12月31日周四，東7 S29ab）。第2天的这个摊位卖的是 ホロライブ 周边，没有色纸。",
+  "Day 3 also has a 20cm BIG アクリルスタンド (¥2,500) and アルカナ ぬいぐるみ缶バッジ (各 ¥1,000), both venue only.":
+    "第3天还有 20cm 的 BIG アクリルスタンド（¥2,500）和 アルカナ ぬいぐるみ缶バッジ（各 ¥1,000），都是会场限定。",
+  "Check your change and what you bought at the table: nothing is put right once you leave, the menu says. A purchase limit may be set on the day.":
+    "请在摊位上核对找零和买到的东西：品书说离开后一概不处理。当天可能会设限购。",
+  "The Day 3 色紙 and panels": "第3天的色纸和展板",
+  "ミク, リン and レン illustration book and key rings in 東7, and a table of hand-painted 色紙 from ¥5,000. The 雪ミク ones are one per person until 11:59.":
+    "摊位在 東7：ミク、リン、レン 的插画本和钥匙扣，还有一桌 ¥5,000 起的手绘色纸。雪ミク 的色纸在 11:59 之前每人限 1 张。",
+  "雪ミク: 1 per person until 11:59": "雪ミク：11:59 之前每人限 1 张",
+  "Sold at the table from ¥5,000. A 雪ミク 色紙 is one per person until 11:59; from 12:00 that limit is gone.":
+    "在摊位贩售，¥5,000 起。雪ミク 色纸在 11:59 之前每人限 1 张；12:00 起取消这个限制。",
+  "The menu prices 色紙 at “5,000円〜”, so some cost more. Each is a hand-painted one-off.":
+    "品书上色纸的价格写的是“5,000円〜”，所以有的更贵。每张都是手绘的孤品。",
+  "Until 11:59 one person can buy one 雪ミク 色紙. From 12:00 there is no limit on them.":
+    "11:59 之前每人只能买一张 雪ミク 色纸。12:00 起不再限购。",
+  "The artist posted 19 photos of the 雪ミク 色紙 the night before. Look through them and decide before you reach the table.":
+    "作者前一天晚上发了 19 张 雪ミク 色纸的照片。先看一遍，到摊位之前就想好要哪张。",
+  "The 色紙 that are not 雪ミク have no limit on number or time: ask at the table.":
+    "雪ミク 以外的色纸没有数量和时间限制：请到摊位上问。",
+  "A friend of the artist sells a few small 色紙 at the same table, for the first time.":
+    "作者的朋友也在同一摊位第一次贩售几张小色纸。",
+  "The one-per-person limit on 雪ミク 色紙 ends": "雪ミク 色纸每人限 1 张的限制结束",
+  "お品書き, with the 色紙 price and limit": "品书（含色纸价格和限购）",
+  "No limit on the other 色紙; a friend's small 色紙": "其他色纸不限购；朋友的小色纸",
+  "東7 is not drawn on this site's map. M07b is on the M island, next to the left wall as the official sheet draws it, two islands from K.":
+    "本站的地图没有画 東7。M07b 在 M 岛上，按官方配置图的画法紧挨左侧的墙，是从 K 岛数过去的第二个岛。",
+  "Large notes may be refused just after opening: bring ¥1,000 notes and coins.":
+    "刚开场时可能不收大额纸币：请带 ¥1,000 纸币和硬币。",
+  "The table's poster is the third image of the menu post: look for it.": "摊位上的海报就是品书帖里的第三张图：认准它。",
+  "スケブ is only for people who buy something, and no commissions are taken.":
+    "签绘本（スケブ）只接受购买者的请求，不接受委托。",
+  "Notes for the day": "当天注意事项",
+  "Placement": "摊位告知",
+  "初音ミク illustration book 『KEY』 and a ¥4,000 goods set in 東7. Three 色紙 for people who buy the book: two by lottery, one by written bids until 14:00.":
+    "摊位在 東7：初音ミク 插画集『KEY』和 ¥4,000 的周边套组。三张色纸只面向买书的人：两张抽选，一张书面出价，14:00 截止。",
+  "Up to 2 sets per person": "每人最多 2 套",
+  "Lottery, for buyers of the new book": "抽选，仅限购买新刊的人",
+  "Two 色紙 by lottery (¥5,000 and ¥10,000) and one by written bids until 14:00. All three are for people who buy the new book or the set.":
+    "两张色纸抽选（¥5,000 和 ¥10,000），一张书面出价，14:00 截止。三张都只面向购买新刊或套组的人。",
+  "Buy the 新刊 『KEY』 (¥1,000) or the 新刊セット (¥4,000) and say at checkout that you want a 抽選券. The tickets are limited, and the hand-out ends when they are gone.":
+    "购买新刊『KEY』（¥1,000）或 新刊セット（¥4,000），结账时说想要抽選券。抽選券数量有限，发完即止。",
+  "Lottery 色紙 ① is 初音ミク on a 中 size board, ¥5,000. ② is a winking 初音ミク on a 大 size board, ¥10,000.":
+    "抽选色纸 ① 是中号色纸上的 初音ミク，¥5,000。② 是大号色纸上眨眼的 初音ミク，¥10,000。",
+  "The third 色紙, 幕張ちゃん on a 大 size board, is a 書き込みオークション: write the price you would pay in the memo pad on the table. Bids close at 14:00, and the artist has set an upper limit.":
+    "第三张色纸是大号的 幕張ちゃん，采用 書き込みオークション（书面出价拍卖）：把你愿意出的价格写在桌上的便签本里。14:00 截止，作者设了价格上限。",
+  "One 色紙 per person.": "每人限 1 张色纸。",
+  "Winners of both are announced on X. No time is posted for the lottery, so keep @Chouyax_x open in the afternoon. If you are at the table when the bids close, the 色紙 is handed over there, after a wait for the signature.":
+    "两种的结果都在 X 上公布。抽选没有写公布时间，所以下午请一直开着 @Chouyax_x。出价截止时如果你人在摊位，色纸会当场交给你，不过签名需要等一会儿。",
+  "Written bids for the 幕張ちゃん 色紙 close": "幕張ちゃん 色纸的书面出价截止",
+  "色紙 rules on FANBOX": "FANBOX 上的色纸规则",
+  "The FANBOX article itself": "FANBOX 文章原文",
+  "東7 is not drawn on this site's map. M-25ab is the top corner of the M island, by the left wall: the artist says to look for the toilets.":
+    "本站的地图没有画 東7。M-25ab 在 M 岛最上方的角上，靠左侧的墙：作者说以洗手间为记号。",
+  "Check your change and your items at the table: a shortage cannot be put right later.":
+    "请在摊位上核对找零和物品：事后发现少了无法处理。",
+  "Large notes are welcome only from the afternoon, so bring small money in the morning.":
+    "大额纸币下午才欢迎，所以上午请带零钱。",
+  "The set's goods are also sold singly only where a price is listed, and in smaller numbers than the sets.":
+    "套组里的周边只有标了价格的才单卖，而且数量比套组少。",
+  "FANBOX supporters could have items held, by DM until 29 Dec.": "FANBOX 支援者可以预留物品，需在 12月29日前私信。",
+  "No スケブ. Autographs are possible when the table is not crowded.": "不接受签绘本（スケブ）。摊位不拥挤的时候可以签名。",
+  "The book and the set are also sold through Melonbooks.": "新刊和套组也在 Melonbooks 贩售。",
+  "Autographs in the afternoon": "下午可以签名",
+  "超かぐや姫！ manga 『酒寄さん家のかぐやっちょ』. The ¥1,000 新刊セット adds one hand-drawn ミニ色紙, which you pick without seeing it.":
+    "超かぐや姫！ 漫画『酒寄さん家のかぐやっちょ』。¥1,000 的 新刊セット 多一张手绘 ミニ色紙，要在看不到图案的情况下自己抽。",
+  "One ミニ色紙 per set; 16 in the photo": "每套一张 ミニ色紙；照片里有 16 张",
+  "One hand-drawn ミニ色紙 comes with each ¥1,000 新刊セット. You pick it at random, so you cannot choose the character.":
+    "每套 ¥1,000 的 新刊セット 附一张手绘 ミニ色紙。随机抽取，所以不能挑角色。",
+  "Ask for the C109新刊セット (¥1,000): the new book and one ミニ色紙. The book alone is ¥500 and has no 色紙.":
+    "要 C109新刊セット（¥1,000）：新刊加一张 ミニ色紙。单买新刊是 ¥500，不带色纸。",
+  "Every ミニ色紙 is a one-off drawn by hand. They lie face down and you pick one.":
+    "每张 ミニ色紙 都是手绘的孤品。它们背面朝上放着，由你抽一张。",
+  "The photo from the night before shows 16. The artist said a few more might be drawn.":
+    "前一天晚上的照片里有 16 张。作者说可能还会再画几张。",
+  "No limit per person is posted, and no way to buy a ミニ色紙 alone.": "没有写每人限购多少，也没有单买 ミニ色紙 的办法。",
+  "Face down, pick one": "背面朝上，抽一张",
+  "The ミニ色紙 come only with the set, and there are about as many sets as the 16 in the photo.":
+    "ミニ色紙 只随套组附送，套组的数量大概就是照片里那 16 张的数量。",
+  "On the right wall of 東1, one table below めきめき (ア10ab) and straight across the aisle from 雪子 (イ11a).":
+    "在 東1 右侧的墙边，比 めきめき（ア10ab）靠下一张桌子，隔着通道正对 雪子（イ11a）。",
+  "Anna has no table of their own: two R-18 超かぐや姫！ books are sold on consignment at 生地's table, 脳内発酵. Anna's 色紙 are not at Comic Market 109 at all.":
+    "Anna 没有自己的摊位：两本 R-18 的 超かぐや姫！ 本子委托在 生地 的摊位「脳内発酵」贩售。Anna 的色纸完全不会出现在 Comic Market 109。",
+  "Number not posted (“未知数”)": "数量未公布（“未知数”）",
+  "Anna's 色紙 are neither sold nor shown at C109. The 色紙 priced on the table's menu are 生地's own, and how they are sold is not posted.":
+    "Anna 的色纸在 C109 既不贩售也不展示。这个摊位品书上标价的色纸是 生地 自己的，怎么卖没有公布。",
+  "Anna wrote on 25 Dec that only the books are consigned: “色紙の頒布・展示はありません”. So the 色紙 in your link stays at home.":
+    "Anna 在 12月25日写明只委托本子：“色紙の頒布・展示はありません”。所以你给的链接里的那张色纸不会带到会场。",
+  "生地's menu prices their own 色紙 by size and says the number is “未知数”, not yet known.":
+    "生地 的品书按尺寸给自己的色纸标了价，并说数量是“未知数”，还不确定。",
+  "Nothing says whether 生地's 色紙 are first-come or by lottery: ask at the table.":
+    "没有说 生地 的色纸是先到先得还是抽选：请到摊位上问。",
+  "Books only: no 色紙 sold or shown": "只委托本子：色纸不贩售也不展示",
+  "Anna's 色紙 are not at C109: only the two books are on the table.": "Anna 的色纸不在 C109：摊位上只有那两本本子。",
+  "Both of Anna's books are R-18 — have photo ID ready.": "Anna 的两本本子都是 R-18——请准备好带照片的身份证件。",
+  "The new book is the Japanese edition. The 既刊 is a reprint.": "新刊是日语版。既刊是再版。",
+  "The table is 生地's first at Comic Market. A cosplayer of 乃依 helps sell there.":
+    "这是 生地 第一次在 Comic Market 出摊。摊位上有一位 cos 成 乃依 的售货员帮忙。",
+  "Anna's consignment notice": "Anna 的委托告知",
+  "Anna's new book": "Anna 的新刊",
+  "魔法少女まどか☆マギカ〈ワルプルギスの廻天〉 illustration book, sold alone or in a three-piece set. 色紙 at ¥2,000 go by lottery to people who bought something: tickets until 13:00, results at 13:30.":
+    "魔法少女まどか☆マギカ〈ワルプルギスの廻天〉 插画本，可以单买，也可以买三件套组。色纸每张 ¥2,000，在购买者中抽选：抽選券发到 13:00，13:30 出结果。",
+  "Lottery, buyers only": "抽选，仅限购买者",
+  "The right to buy a 色紙 (¥2,000 each) is drawn by lottery among people who bought something at the table.":
+    "在摊位买过东西的人当中抽选色纸的购买权（每张 ¥2,000）。",
+  "Buy anything at the table and say 「色紙希望」 at checkout. You get a 抽選券.":
+    "在摊位买任意一样东西，结账时说「色紙希望」，就能拿到抽選券。",
+  "抽選券 are handed out until 13:00.": "抽選券发到 13:00 为止。",
+  "Winning numbers go up at 13:30, on X and at the table.": "13:30 在 X 和摊位上公布中选号码。",
+  "Winners choose their 色紙 in the order they come back, so be quick if you won.":
+    "中选者按回到摊位的先后顺序挑色纸，所以中了就尽快回去。",
+  "A 色紙 nobody has claimed by closing goes home with the artist.": "到闭场还没人来领的色纸，作者会带回家。",
+  "抽選券 hand-out ends": "抽選券停止发放",
+  "Results on X and at the table": "在 X 和摊位上公布结果",
+  "Winners choose in the order they arrive": "中选者按到达顺序挑选",
+  "More 色紙 may be added": "可能还会追加色纸",
+  "Choose your charm before you reach the table: there are 15 characters and the artist asks you to decide in advance.":
+    "到摊位之前先想好要哪个吊饰：一共 15 个角色，作者请大家事先决定。",
+  "The new book was printed in large numbers, the artist says.": "作者说新刊印了很多。",
+  "The photo shows four 色紙. On the night of 29 Dec the artist said more might be added.":
+    "照片里有四张色纸。12月29日晚上作者说可能还会追加。",
+  "Charm advice and print run": "关于吊饰和印量的说明",
+  "拓ゆい (デリシャスパーティ♡プリキュア) manga collection of 128 pages, small goods, and two 豆色紙 at ¥500: one person can buy only one of the two.":
+    "128 页的 拓ゆい（デリシャスパーティ♡プリキュア）漫画再录集、小周边，以及两张 ¥500 的 豆色紙：每人只能在两张里买一张。",
+  "2 exist; one of the two per person": "共 2 张；每人只能买其中一张",
+  "Two 豆色紙, the smallest size, at ¥500 each. One person can buy only one of the two.":
+    "两张 豆色紙（最小的尺寸），每张 ¥500。每人只能买其中一张。",
+  "One shows るるかちゃん with マシュ, as the artist names them. The other was posted without a name.":
+    "一张画的是 るるかちゃん 和 マシュ（这是作者写的名字）。另一张发帖时没有写名字。",
+  "Either one, not both (“どちらか一点のみ”).": "两张只能选一张（“どちらか一点のみ”）。",
+  "色紙 are not held for anyone, and no lottery is mentioned, so expect whoever asks first to get them.":
+    "色纸不给任何人预留，也没有提到抽选，所以估计是谁先开口谁得。",
+  "No holds for 色紙": "色纸不预留",
+  "Only two 色紙 exist. The consigned book is R-18 and needs an age check.":
+    "色纸只有两张。委托的那本是 R-18，需要确认年龄。",
+  "No スケブ. Avoid large notes early in the day.": "不接受签绘本（スケブ）。开场后不久请避免使用大额纸币。",
+  "Free name cards and stickers are on the table.": "摊位上有免费的名片和贴纸。",
+  "Mail order at Melonbooks and とらのあな is sold out for now.": "Melonbooks 和 とらのあな 的通贩目前已售罄。",
+  "Illustration books of the virtual singer HACHI, on sale in Japan for the first time. One hand-drawn 色紙, sold first-come from 13:00.":
+    "虚拟歌手 HACHI 的插画本，都是第一次在日本贩售。手绘色纸一张，13:00 起先到先得。",
+  "1 exists; first-come from 13:00": "仅 1 张；13:00 起先到先得",
+  "Small free handouts at the table.": "摊位上有少量免费赠品。",
+  "One hand-drawn 色紙, made for C109. It goes on sale at 13:00, first-come, and by じゃんけん if several people want it.":
+    "为 C109 画的手绘色纸，只有一张。13:00 开卖，先到先得；如果有好几个人想要就猜拳（じゃんけん）。",
+  "Only one exists (“1点のみ”).": "只有一张（“1点のみ”）。",
+  "It is sold from 13:00, not from opening. If several people are there for it, they play じゃんけん.":
+    "13:00 才开卖，不是开场就卖。如果有好几个人为它而来，就猜拳（じゃんけん）。",
+  "No price is posted: ask at the table.": "没有公布价格：请到摊位上问。",
+  "The artist is not there. A friend sells on their behalf.": "作者本人不在，由朋友代为贩售。",
+  "The one 色紙 goes on sale (じゃんけん if several want it)": "唯一的色纸开卖（有好几个人想要就猜拳（じゃんけん））",
+  "お品書き post, with the 13:00 rule": "品书帖（含 13:00 的规则）",
+  "The one 色紙 is sold from 13:00, and the artist is not at the table: a friend runs it.":
+    "唯一的色纸 13:00 才开卖，而且作者不在摊位，由朋友看摊。",
+  "First time at Comic Market: everything here is sold in Japan for the first time.":
+    "第一次参加 Comic Market：这里的东西都是第一次在日本贩售。",
+  "The next table, そ23a, is 柒麟's 「ハニカムチーズ」, also HACHI.": "隔壁的 そ23a 是 柒麟 的「ハニカムチーズ」，也是 HACHI。",
+  "Free handouts, and the neighbour": "免费赠品和隔壁摊位",
+  "初音ミク penlight-film art book 『LIGHTS!』 and a venue-only ¥4,000 set, at ヒナギ's table in 東7. Three framed 色紙 are sold by lottery: tickets from opening, winners at 14:00.":
+    "初音ミク 荧光棒贴膜图案画集『LIGHTS!』和会场限定的 ¥4,000 套组，在 東7 ヒナギ 的摊位上。三张装了框的色纸抽选贩售：开场起发抽選券，14:00 公布中选者。",
+  "Only a few made": "只做了很少",
+  "Singly from the afternoon only, a few": "下午才单卖，数量很少",
+  "Three framed 色紙 are sold by lottery. 抽選券 are handed out from opening, and the winners are announced at 14:00.":
+    "三张装了框的色纸抽选贩售。开场起发抽選券，14:00 公布中选者。",
+  "Ask for a 抽選券 at the table. They are handed out from opening, and everyone who enters gets a postcard.":
+    "到摊位上索取抽選券。开场起发放，参加的人都能拿到一张明信片。",
+  "Three 色紙: 雪ミク and 桜ミク on 大 boards, and “めたもる” on a 中 board. Each is handed over in a frame.":
+    "色纸三张：雪ミク 和 桜ミク 是大色纸，“めたもる”是中色纸。每张都装在画框里交给你。",
+  "Winners are announced at 14:00. Where is not said, so watch the table and @mofmama. Collect by 14:30.":
+    "14:00 公布中选者。没有说在哪里公布，所以摊位和 @mofmama 都要留意。请在 14:30 前领取。",
+  "If you have left by then, a win can be sent through BOOTH, with postage and packing on top: send a DM before 14:30.":
+    "如果那时你已经离场，中选的色纸可以通过 BOOTH 寄送，运费和包装费另计：请在 14:30 前发私信。",
+  "A win that is neither collected nor answered by DM by 14:30 is drawn again.":
+    "到 14:30 既没来领取、也没有私信联系的，会重新抽选。",
+  "No price is posted, and nothing says you must buy something first: ask when you take the ticket.":
+    "价格没有公布，也没有说必须先买东西：拿抽選券的时候问一下。",
+  "Winners announced": "公布中选者",
+  "Collect or send a DM by now; after that it is drawn again": "在此之前领取或发私信；过后重新抽选",
+  "The three lottery 色紙": "三张抽选色纸",
+  "Sending a win, and the redraw": "寄送和重新抽选",
+  "The lottery opens with the hall": "抽选从开场起受理",
+  "東7 is not drawn on this site's map. M-19ab is on the M island, on the side that faces L.":
+    "本站的地图没有画 東7。M-19ab 在 M 岛上，面向 L 岛的那一侧。",
+  "Just after opening only the set, the book and the tapestry are sold. Single goods come out in the afternoon, a few of each, announced on X.":
+    "刚开场时只卖套组、新刊和挂画。周边单品下午才卖，每种只有少量，会在 X 上通知。",
+  "mof's checkout is separate from ヒナギ's, whose table it is.": "这是 ヒナギ 的摊位，mof 和 ヒナギ 分开结账。",
+  "mof's first Comic Market. The new book was printed in plenty, the artist says.":
+    "mof 第一次参加 Comic Market。作者说新刊印得很足。",
+  "ヒナギ sells their own 色紙 at the same table, with a dice game for each one bought (“サイコロチャレンジ”).":
+    "ヒナギ 也在同一摊位卖自己的色纸，每买一张可以玩一次掷骰子（“サイコロチャレンジ”）。",
+  "How things are sold on the day": "当天的贩售方式",
+  "色紙 — only 5, and how they are sold is not posted": "色纸——只有 5 张，怎么卖没有公布",
+  "色紙 — only 3, first-come, 1 per person": "色纸——只有 3 张，先到先得，每人限 1 张",
+  "色紙 — only 9, first-come, 1 per person": "色纸——只有 9 张，先到先得，每人限 1 张",
+  "色紙 — only 2, on sale from 13:30 and not before": "色纸——只有 2 张，13:30 才开卖",
+  "雪ミク 色紙 — first-come, 1 per person until 11:59": "雪ミク 色纸——先到先得，11:59 之前每人限 1 张",
+  "色紙 抽選券 from opening; the venue-only set, and only a few tapestries": "开场起发色纸抽選券；会场限定套组，挂画只有很少",
+  "色紙 抽選券 — limited, and only with the new book or the set": "色纸抽選券——数量有限，且须购买新刊或套组",
+  "ミニ色紙 — one with each ¥1,000 set, about 16": "ミニ色紙——每套 ¥1,000 的套组附一张，大约 16 张",
+  "豆色紙 — only 2, one of them per person": "豆色紙——只有 2 张，每人只能买其中一张",
+  "色紙 抽選券 — the hand-out stops at 13:00": "色纸抽選券——发到 13:00 为止",
+  "色紙 — only 1, on sale from 13:00 and not before": "色纸——只有 1 张，13:00 才开卖",
+  "Clock times assume an アーリー ticket and being inside 東1 by about 10:40. Waits are estimates, not published figures. The circles that joined on the night of 29 Dec were put where the walk passes them and the windows were not moved, so expect to run later than they say. Go by the cut-off times, not by the windows.":
+    "时间按持 アーリー 入场券、10:40 左右进到 東1 来估算。等待时间是估计值，不是官方公布的数字。12月29日夜里才加入的社团是按顺路的位置插进去的，各段的时间没有随之调整，所以实际会比写的时间晚。请以各个截止时间为准，不要以各段的时间为准。",
+  "Follower counts and bookmarks were read on X at about 04:00 on 29 Dec. For the circles that joined the list later they were read later that day: at about 14:00 for shimada and 藤枝雅, at about 15:30 for けんご, whose menu had then been up for under two hours, at about 16:30 for KUMAI, and at about 23:30 for よしまさ, yuzuco, 夢月あき, うっきー, ムラカミ and ちゃむ. For まにゃ, mof, 蝶夜, 佐倉まさち, けい。, いとぅー, Anna and Dr.MU they were read at about 00:30 on 30 Dec; Anna's stop uses the bookmarks on 生地's menu post. Bookmarks are on each circle's menu post (for 藤枝雅 the first menu, from 28 Dec); for おにのき, チバサ and とり姉 they are on the 色紙 or goods post. The waits are guesses made from those numbers, because nobody publishes queue lengths.":
+    "粉丝数和书签数是 12月29日 04:00 左右在 X 上读取的。后来才加入清单的社团则是当天晚些时候读取的：shimada 和 藤枝雅 是 14:00 左右，けんご 是 15:30 左右——那时它的品书发布还不到两小时，KUMAI 是 16:30 左右，よしまさ、yuzuco、夢月あき、うっきー、ムラカミ 和 ちゃむ 是 23:30 左右。まにゃ、mof、蝶夜、佐倉まさち、けい。、いとぅー、Anna 和 Dr.MU 是 12月30日 00:30 左右读取的；Anna 那一站用的是 生地 品书帖的书签数。书签数取自各社团的品书帖（藤枝雅 取的是 12月28日的第一版品书）；おにのき、チバサ 和 とり姉 取的是色纸或周边的帖子。等待时间是根据这些数字推测的，因为没有人公布排队的长度。",
+  "Keep ¥7,000 aside for wins: チバサ ¥6,000 for both sizes, れぇ ¥1,000. 上村なびあ's and 海月たく's 色紙 are free. Add ¥2,000 for いとぅー's and ¥5,000 or ¥10,000 for 蝶夜's if you take their tickets. mof's price is not posted.":
+    "为中选预留 ¥7,000：チバサ 大小两张共 ¥6,000，れぇ ¥1,000。上村なびあ 和 海月たく 的色纸是免费的。如果拿了 いとぅー 和 蝶夜 的抽選券，再分别加 ¥2,000 和 ¥5,000 或 ¥10,000。mof 的价格没有公布。",
+  "抽選券 hand-out ends. You need to have bought something and said 「色紙希望」.":
+    "抽選券停止发放。必须买过东西并说了「色紙希望」。",
+  "The one 色紙 goes on sale: first-come, and じゃんけん if several people want it. This route is still in 東1 then, so it only works if you go to 西2 before the outer-wall leg.":
+    "唯一的色纸开卖：先到先得，如果有好几个人想要就猜拳（じゃんけん）。这条路线那时还在 東1，所以只有在走外墙那一段之前先去 西2 才赶得上。",
+  "The two 色紙 go on sale: first-come, and じゃんけん if several people are waiting. Check @ymnk_deepsilky first, in case the crowd changed the plan.":
+    "两张色纸开卖：先到先得，如果有好几个人在等就猜拳（じゃんけん）。先看一下 @ymnk_deepsilky，以防因为人多而改了安排。",
+  "Winning numbers. Winners choose their 色紙 (¥2,000) in the order they come back, so go at once if you won.":
+    "公布中选号码。中选者按回到摊位的先后顺序挑色纸（¥2,000），所以中了就马上过去。",
+  "Winners announced; where is not posted, so check both. Collect by 14:30, or send a DM by then to have it sent through BOOTH: after that it is drawn again.":
+    "公布中选者；没有说在哪里公布，所以两边都看。14:30 前领取，或者在此之前发私信请对方通过 BOOTH 寄送：过后会重新抽选。",
+  "Written bids for the 幕張ちゃん 色紙 close. The lottery winners are announced on X, at a time that is not posted.":
+    "幕張ちゃん 色纸的书面出价截止。抽选的中选者在 X 上公布，时间没有写。",
+  "yuzuco's five 色紙, if they are sold from opening: this route gets to タ45b at about 11:15.":
+    "yuzuco 的五张色纸——如果是开场就卖的话：这条路线大约 11:15 才到 タ45b。",
+  "けんご's free postcards: only a few exist, and this route gets to タ19b at about 11:20.":
+    "けんご 的免费明信片：数量很少，而这条路线大约 11:20 才到 タ19b。",
+  "うっきー's three 色紙 and ムラカミ's nine: first-come from opening, and this route gets to the ホ island just after noon.":
+    "うっきー 的三张色纸和 ムラカミ 的九张：开场起先到先得，而这条路线中午刚过才到 ホ 岛。",
+  "夢月あき's two 色紙, unless you leave the outer-wall leg for チ03a before 13:30 and put 西2 off until after チバサ's 14:30.":
+    "夢月あき 的两张色纸——除非你在 13:30 之前离开外墙那一段去 チ03a，并把 西2 推迟到 チバサ 的 14:30 之后。",
+  "佐倉まさち's ミニ色紙 sets, if they go in the first minutes: about 16 exist, and this route gets to ア09b at about 10:55.":
+    "佐倉まさち 附 ミニ色紙 的套组——如果开场几分钟就卖完的话：大约只有 16 套，而这条路线大约 10:55 才到 ア09b。",
+  "けい。's two 豆色紙: this route gets to チ31b at about 11:20.": "けい。 的两张 豆色紙：这条路线大约 11:20 才到 チ31b。",
+  "Dr.MU's one 色紙: it goes on sale at 13:00 in 西2, when this route is still in 東1.":
+    "Dr.MU 唯一的色纸：13:00 在 西2 开卖，而这条路线那时还在 東1。",
+  "Standing at more than one 14:00 result. チバサ's is at タ55b in 東2, and mof's and 蝶夜's are in 東7. mof sends a win through BOOTH if you DM by 14:30 and 蝶夜 announces on X, so チバサ's table is the one to be at.":
+    "同时守在不止一处的 14:00 结果公布现场。チバサ 的在 東2 的 タ55b，mof 和 蝶夜 的在 東7。mof 可以在你 14:30 前私信的情况下通过 BOOTH 寄送，蝶夜 在 X 上公布，所以应该守在 チバサ 的摊位。",
+  "Start in 東1's イ and ウ islands, go on to the タ island in 東2, then 東3. That puts the 抽選券 of 上村なびあ, 海月たく and チバサ in your hand about 80 minutes after you walk into 東1, well before any cut-off, with いとぅー's on the way out of 東2. The three 東7 tables come before all of it, if you want them. The one draw it cannot guarantee is れぇ's: it happens at the table and ends when the 色紙 run out.":
+    "从 東1 的 イ、ウ 岛开始，接着去 東2 的 タ 岛，然后是 東3。这样在走进 東1 后大约 80 分钟内，上村なびあ、海月たく 和 チバサ 的抽選券就都到手了，远早于任何截止时间；いとぅー 的在离开 東2 的路上拿。如果想要 東7 那三个摊位的东西，要排在这一切之前。唯一无法保证的是 れぇ 的抽签：它在摊位当场进行，色纸发完就结束。",
+  "東7 · M island, before the walk to 東1": "東7 · M 岛，出发去 東1 之前",
+  "All three are on the M island of 東7: the island beside the left wall on the official sheet, two islands from K. This site's map does not draw 東7, so these stops have no pin.":
+    "三家都在 東7 的 M 岛：按官方配置图是紧挨左侧墙的那个岛，从 K 岛数过去第二个。本站的地图没有画 東7，所以这几站在地图上没有标记。",
+  "By the numbering rule on the My table tab, まにゃ (M07b) is on the side of M that faces L, the sixth table below the cross aisle, and mof (M-19ab) is on the same side, the seventh table above it. 蝶夜 (M-25ab) is around the top end of the island, the first table on the wall side: its own map says to look for the toilets.":
+    "按「出摊」页里的编号规则，まにゃ（M07b）在 M 岛面向 L 岛的一侧，是横向通道下方的第 6 张桌子；mof（M-19ab）在同一侧，是横向通道上方的第 7 张桌子。蝶夜（M-25ab）要绕过岛的上端，是靠墙一侧的第一张桌子：它自己的地图说以洗手间为记号。",
+  "The clock windows below start inside 東1 at about 10:40 and were not moved for this leg. Every minute spent here moves everything after it back by one, so decide before opening which of the three you want.":
+    "下面各段的时间是从 10:40 左右进到 東1 算起的，没有因为这一段而调整。在这里每花一分钟，后面的一切就顺延一分钟，所以请在开场前决定三家里要去哪几家。",
+  "まにゃ's 色紙 are first-come and 蝶夜's 抽選券 are limited, so those two cannot wait. No cut-off is posted for mof's 抽選券, only the result at 14:00.":
+    "まにゃ 的色纸先到先得，蝶夜 的抽選券数量有限，所以这两家等不得。mof 的抽選券没有写发到几点，只写了 14:00 出结果。",
+  "Choose a 雪ミク 色紙 (from ¥5,000): one per person until 11:59. The 新刊 is ¥800.":
+    "挑一张 雪ミク 色纸（¥5,000 起）：11:59 之前每人限 1 张。新刊 ¥800。",
+  "Ask for a 色紙 抽選券 and the postcard that comes with it. Just after opening only the 新刊セット (¥4,000), the book (¥1,000) and the tapestry are sold.":
+    "索取色纸抽選券和随之附送的明信片。刚开场时只卖 新刊セット（¥4,000）、新刊（¥1,000）和挂画。",
+  "Buy 『KEY』 (¥1,000) or the set (¥4,000) and ask for a 抽選券. To bid for the 幕張ちゃん 色紙, write your price in the memo pad before 14:00.":
+    "买『KEY』（¥1,000）或套组（¥4,000），并索取抽選券。想竞拍 幕張ちゃん 色纸的话，14:00 前把出价写在便签本里。",
+  "東1 · イ and ウ islands, then シ on the way out": "東1 · イ 岛和 ウ 岛，离开时顺路去 シ",
+  "佐倉まさち (ア09b) is on the right wall, one table below めきめき and straight across the wall aisle from 雪子. From ちぜ, go around the lower end of the イ island and up the wall aisle to it. Afterwards the centre cross aisle takes you back to shimada and 海月たく.":
+    "佐倉まさち（ア09b）在右侧的墙边，比 めきめき 靠下一张桌子，隔着墙边的通道正对 雪子。从 ちぜ 那里绕过 イ 岛的下端，沿墙边的通道往上走就到。之后穿过中央横向通道，就能回到 shimada 和 海月たく 那边。",
+  "よしまさ (シ23a) is on the way to 東2: シ is the last island before 東2. The table faces サ and is the first one below the first cross aisle, as the map draws it. Nothing is posted about how the two 色紙 are handed out, so ask before you buy the book.":
+    "よしまさ（シ23a）在去 東2 的路上：シ 是 東2 之前的最后一个岛。摊位面向 サ，按地图的画法是第一条横向通道下方的第一张桌子。两张色纸怎么发没有任何说明，所以买书之前先问。",
+  "Ask for the C109新刊セット (¥1,000): the new book and one ミニ色紙, picked face down. The photo shows 16 ミニ色紙, so about that many sets.":
+    "要 C109新刊セット（¥1,000）：新刊加一张背面朝上抽取的 ミニ色紙。照片里有 16 张 ミニ色紙，所以套组大概也就这么多。",
+  "Ask how the two 色紙 are handed out and what they cost: neither is posted. 『Nadesico's Recollections』 is ¥2,000, cash only.":
+    "问清两张色纸怎么发、多少钱：这两点都没有公布。『Nadesico's Recollections』¥2,000，只收现金。",
+  "東2 · タ and チ islands, then テ on the way to 東3": "東2 · タ 岛和 チ 岛，去 東3 时顺路去 テ",
+  "くまくま, ひよこねこ, yuzuco and チバサ face the same aisle, between タ and チ, and 夢月あき faces it from the チ side. けんご faces the next one, between タ and ソ.":
+    "くまくま、ひよこねこ、yuzuco 和 チバサ 都面向同一条通道，在 タ 和 チ 之间；夢月あき 从 チ 岛一侧面向这条通道。けんご 面向另一侧的通道，在 タ 和 ソ 之间。",
+  "yuzuco is seven tables past ひよこねこ's corner, the last table before the centre cross aisle. Walk around that end of the island and けんご is the fourth table up the other side, as the map draws it. Keep going up to the next cross aisle and come back through it: ひよこねこ is on its corner.":
+    "yuzuco 在 ひよこねこ 所在拐角再往前 7 张桌子，是中央横向通道前的最后一张。从岛的这一端绕过去，按地图的画法，另一侧往上数第 4 张桌子就是 けんご。继续往上走到下一条横向通道，再穿回来：ひよこねこ 就在拐角上。",
+  "夢月あき (チ03a) is across the aisle from チバサ and three tables further down: the third table from that end of the チ island. The 色紙 are only sold from 13:30, so this pass is for the price and the book.":
+    "夢月あき（チ03a）在 チバサ 的通道对面，再往下 3 张桌子：是 チ 岛那一端数起的第 3 张。色纸 13:30 才开卖，所以这次路过只是看价格、买书。",
+  "けい。 (チ31b) is the corner table at the outer-wall end of the チ island, on the side that faces ツ. From くまくま, walk to that end of the aisle and around the corner, then come back for yuzuco.":
+    "けい。（チ31b）是 チ 岛靠外墙那一端拐角上的桌子，在面向 ツ 的一侧。从 くまくま 那里走到通道的这一端并绕过拐角就到，然后再回来去 yuzuco。",
+  "いとぅー (テ09b) is two islands on towards 東3, in the aisle between ツ and テ: the ninth table from the lower end, on the テ side. Take the 抽選券 on the way out of 東2. The hand-out stops at 13:00.":
+    "いとぅー（テ09b）在往 東3 方向再过两个岛的地方，位于 ツ 和 テ 之间的通道：テ 岛一侧从下端数起的第 9 张桌子。离开 東2 时顺路拿抽選券。发到 13:00 为止。",
+  "A 豆色紙 if either of the two is left: ¥500, one per person. The 新刊 『愛をこめておかわり!!』 is ¥800.":
+    "两张 豆色紙 如果还有剩就买一张：¥500，每人限 1 张。新刊『愛をこめておかわり!!』¥800。",
+  "Ask about the 色紙 first: five exist at ¥3,500 each, and how they are sold is not posted. The 新刊 is ¥500 and the アクリルスタンド ¥1,500 each.":
+    "先问色纸：一共五张，每张 ¥3,500，怎么卖没有公布。新刊 ¥500，アクリルスタンド 每个 ¥1,500。",
+  "Look at the two 色紙 and their price: they are sold from 13:30, not now. The 新刊 is ¥500. Everything here is R-18 (photo ID).":
+    "看一下两张色纸和它们的价格：13:30 才开卖，现在不卖。新刊 ¥500。这里的东西全是 R-18（需带照片的身份证件）。",
+  "Buy something and say 「色紙希望」 for a 抽選券: the hand-out stops at 13:00. The 新刊 is ¥800, or ¥1,300 in the set.":
+    "买一样东西并说「色紙希望」来拿抽選券：发到 13:00 为止。新刊 ¥800，套组 ¥1,300。",
+  "東3 · ホ and モ islands, then the far wall": "東3 · ホ 岛和 モ 岛，然后去最里面的墙边",
+  "うっきー and ムラカミ are on the ホ island, the fourth from the 東2 side. Both face ヘ at the lower end, as the map draws it: ホ02b is the second table from that end and ホ06a the sixth.":
+    "うっきー 和 ムラカミ 在 ホ 岛，从 東2 一侧数起的第四个岛。按地图的画法，两家都在下端、面向 ヘ：ホ02b 是从这一端数起的第 2 张桌子，ホ06a 是第 6 张。",
+  "Both sell their 響け！ 色紙 first-come from opening, three and nine of them, so expect none by noon. If one matters to you, start the day in 東3, as the last tip here says.":
+    "两家的 響け！ 色纸都是开场起先到先得，分别只有三张和九张，所以到中午估计已经没有了。如果很想要其中一张，就像这一段最后一条提示说的那样，从 東3 开始逛。",
+  "A 色紙 if any of the three are left: ¥500, or ¥300 for 久石奏, 1 per person. 『響け！の絵本』 is ¥500, with a clear file while they last.":
+    "三张色纸如果还有剩就买一张：¥500，久石奏 那张 ¥300，每人限 1 张。『響け！の絵本』¥500，附文件夹，送完即止。",
+  "A 色紙 if any of the nine are left: ¥1,000, 1 per person. 『Sound! Weave』 is ¥1,000.":
+    "九张色纸如果还有剩就买一张：¥1,000，每人限 1 张。『Sound! Weave』¥1,000。",
+  "夢月あき's two 色紙 go on sale at 13:30 at チ03a in 東2, just when this leg ends at the far side of 東1. If you want one, be back in 東2 a few minutes before 13:30, and go to 西2 only after チバサ's 14:30: there is no time for both in between.":
+    "夢月あき 的两张色纸 13:30 在 東2 的 チ03a 开卖，正好是这一段在 東1 最里面结束的时候。想要的话，13:30 前几分钟就回到 東2，等 チバサ 的 14:30 过后再去 西2：中间的时间不够两头都顾。",
+  "いとぅー's numbers go up at 13:30, on X and at テ09b: the same island as 松尾省吾, at the other end and on the other side. Winners choose in the order they come back. If you have no 抽選券 yet, テ09b before 13:00 is the last chance.":
+    "いとぅー 的中选号码 13:30 在 X 和 テ09b 公布：和 松尾省吾 同一个岛，在另一端、另一侧。中选者按回到摊位的先后顺序挑色纸。如果还没有抽選券，13:00 前到 テ09b 是最后的机会。",
+  "ちゃむ (こ45ab) is on the same island as 2525, on its other side and further down, as the map draws it.":
+    "按地图的画法，ちゃむ（こ45ab）和 2525 在同一个岛，在岛的另一侧、更靠下的位置。",
+  "Dr.MU (そ23b) is on the island after けいき's せ, on its far side: the first table below the cross aisle, as the map draws it. The one 色紙 went on sale at 13:00, so by now expect only the books.":
+    "Dr.MU（そ23b）在 けいき 所在的 せ 岛的下一个岛，位于远离 せ 的那一侧：按地图的画法是横向通道下方的第一张桌子。唯一的色纸 13:00 就开卖了，所以这时候估计只剩本子。",
+  "ホロライブカレンダー 2027 (¥1,000) and the フワモコ badge set (¥1,500). No 色紙 here: the four アルカナ 色紙 are at the Day 3 table.":
+    "ホロライブカレンダー 2027（¥1,000）和 フワモコ 徽章套组（¥1,500）。这里没有色纸：四张 アルカナ 色纸在第3天的摊位。",
+  "『Honey Glaze』 (¥1,000). The one 色紙 went on sale at 13:00, so it is probably gone by the time this route gets here.":
+    "『Honey Glaze』（¥1,000）。唯一的色纸 13:00 就开卖了，这条路线走到这里时多半已经没有了。",
+  "Go to タ55b in 東2 first, for チバサ's results (14:00) and the first-come sale of unclaimed 色紙 (14:30). Then walk to 東1 for these five. 海月たく's numbers go up on X at about 14:30, and a win is collected at イ30b.":
+    "先去 東2 的 タ55b，看 チバサ 的结果（14:00）以及无人认领色纸的先到先得贩售（14:30）。然后走到 東1 逛这五家。海月たく 的中选号码 14:30 左右发在 X 上，中了的话到 イ30b 领取。",
+  "Anna's books are at エ50a, 生地's table, on the same island as KUMAI: on its other side, the fifth table below the centre cross aisle as the map draws it. Anna's 色紙 are not there.":
+    "Anna 的本子在 エ50a，也就是 生地 的摊位，和 KUMAI 在同一个岛：位于岛的另一侧，按地图的画法是中央横向通道下方的第 5 张桌子。Anna 的色纸不在那里。",
+  "Anna's two consigned books: the new one (¥800) and the reprint (¥700), both R-18 (photo ID). Anna's 色紙 are not here, and the 色紙 on the menu are 生地's.":
+    "Anna 委托的两本本子：新刊（¥800）和再版（¥700），都是 R-18（需带照片的身份证件）。Anna 的色纸不在这里，品书上的色纸是 生地 的。",
+  "How yuzuco's five 色紙 (¥3,500 each) and よしまさ's two are handed out, and what よしまさ's cost. Neither artist has posted it.":
+    "yuzuco 的五张色纸（每张 ¥3,500）和 よしまさ 的两张怎么发，以及 よしまさ 的卖多少钱。两位作者都没有公布。",
+  "The price of 夢月あき's two 色紙: it is shown only at the table.": "夢月あき 两张色纸的价格：只在摊位上标出。",
+  "The price of mof's three lottery 色紙 and of Dr.MU's one, where mof announces the winners, and when 蝶夜 draws.":
+    "mof 三张抽选色纸和 Dr.MU 那一张的价格，mof 在哪里公布中选者，以及 蝶夜 什么时候抽选。",
+  "How 生地's own 色紙 are sold at エ50a. Anna's are not at Comic Market at all.":
+    "エ50a 那里 生地 自己的色纸怎么卖。Anna 的色纸完全不会出现在 Comic Market。",
+  "Posted without names. The one at the top right wears 森亜るるか's black ribbon. I could not match the other three with any confidence: the artist's book covers プリキュア from 2023 to 2026.":
+    "发帖时没有写名字。右上那张戴着 森亜るるか 的黑色缎带。另外三张我没有把握认出是谁：作者的新刊收录的是 2023 到 2026 年的 プリキュア。",
+  "One of the two": "两张中的一张",
+  "The other one · signed 2026.12.29": "另一张 · 落款 2026.12.29",
+  "Posted without names. ホシノ・ルリ and ミスマル・ユリカ are the two heroines of the series, and matching them by the hair is my reading. The mosaic squares are only on the photos: the real 色紙 have none.":
+    "发帖时没有写名字。ホシノ・ルリ 和 ミスマル・ユリカ 是该作的两位女主角，我是根据发型辨认的，这是我自己的判断。马赛克方块只是照片上的：实物没有。",
+  "All five · ¥3,500 each": "全部五张 · 每张 ¥3,500",
+  "“全部森亜です！”: all five are 森亜るるか, each in a different pose.": "“全部森亜です！”：五张都是 森亜るるか，姿势各不相同。",
+  "Each is dated 2026.12.30. How they are sold is not posted.": "每张都写着日期 2026.12.30。怎么卖没有公布。",
+  "Both 色紙 · sold from 13:30": "两张色纸 · 13:30 起贩售",
+  "The artist shows only part of each. See the real colours and the price at the table (“実物の色味＋値段は会場で確認してください”).":
+    "作者每张只露出了一部分。实物的颜色和价格请到摊位上看（“実物の色味＋値段は会場で確認してください”）。",
+  "Two in all, at an adults-only table.": "一共两张，摊位仅限成人。",
+  "All three · first-come": "全部三张 · 先到先得",
+  "middle": "中间",
+  "The artist names only 奏, the one with “ごめん…” written beside the repainted scarf. The other two are my reading: the long straight hair and blue eyes of 真由, the wavy bob of 久美子.":
+    "作者只写了 奏 的名字，就是重新涂过的领巾旁边写着“ごめん…”的那张。另外两张是我自己的判断：长直发、蓝眼睛的是 真由，波浪短发的是 久美子。",
+  "¥500 each, and ¥300 for 奏. The artist wanted to draw 麗奈 too (“麗奈も描きたかったぁ”).":
+    "每张 ¥500，奏 那张 ¥300。作者本来也想画 麗奈（“麗奈も描きたかったぁ”）。",
+  "All nine · ¥1,000 each, first-come": "全部九张 · 每张 ¥1,000，先到先得",
+  "top row, 1st": "上排第 1 张",
+  "top row, 2nd": "上排第 2 张",
+  "top row, 3rd": "上排第 3 张",
+  "top row, 4th": "上排第 4 张",
+  "middle row, 1st": "中排第 1 张",
+  "middle row, 2nd": "中排第 2 张",
+  "middle row, 3rd": "中排第 3 张",
+  "bottom row, 1st": "下排第 1 张",
+  "bottom row, 2nd": "下排第 2 张",
+  "The artist lists the nine names. Which 色紙 is whose is my reading, counted from the left in each row.":
+    "九个名字是作者列出的。哪张是谁是我自己的判断，每排从左数起。",
+  "Nine in all, one per person.": "一共九张，每人限 1 张。",
+  "Day 3 only · the four 色紙 on the rack": "仅第3天 · 架子上的四张色纸",
+  "The artist writes “アルカナ” for all four. Each is dated 2026.12.31, the Day 3 date. The two cut-out panels in front are the ones given away.":
+    "四张作者都只写了“アルカナ”。每张都写着日期 2026.12.31，也就是第3天。前面那两块异形展板就是要送出的那两块。",
+  "None of these is at the Day 2 table.": "这些都不在第2天的摊位。",
+  "One of the 雪ミク 色紙": "雪ミク 色纸之一",
+  "All 19 photos are 雪ミク, in the artist's words: 初音ミク in her winter outfits, a virtual singer and not an anime. Until 11:59 one person can buy one of them. The other 色紙 on the table, and a friend's small ones, are not in these photos.":
+    "按作者的说法，19 张照片全是 雪ミク：也就是穿冬季服装的 初音ミク，她是虚拟歌手，不是动画角色。11:59 之前每人只能买其中一张。摊位上的其他色纸，以及朋友的小色纸，不在这些照片里。",
+  "“SNOW MIKU 2017” is written on it.": "上面写着“SNOW MIKU 2017”。",
+  "Lottery · 中色紙, in a decorated frame": "抽选 · 中色纸，装在装饰过的画框里",
+  "“めたもる” is the artist's own name for this ミク. The heart ornaments and the rabbit match the 雪ミク 2027 key ring on the menu, so I take it to be that design.":
+    "“めたもる”是作者自己对这位 ミク 的称呼。心形饰品和兔子与品书上的 雪ミク 2027 钥匙扣一致，所以我认为就是那一款造型。",
+  "All three are handed over framed. Winners are announced at 14:00.": "三张都是装框后交付。14:00 公布中选者。",
+  "The artist calls this one ウインクミク.": "作者把这张叫作 ウインクミク。",
+  "The third 色紙, 幕張ちゃん on a 大 board, goes by written bids until 14:00. I found no photo of it on X.":
+    "第三张色纸是大号的 幕張ちゃん，书面出价，14:00 截止。我在 X 上没有找到它的照片。",
+  "The 16 ミニ色紙 for the 新刊セット": "新刊セット 附送的 16 张 ミニ色紙",
+  "Posted without names, and I named only the one I am sure of. You pick face down, so this shows what you might get, not what you will.":
+    "发帖时没有写名字，我只标了有把握的那一张。因为是背面朝上抽，所以这张照片只说明可能抽到什么，不代表你一定拿到哪张。",
+  "One comes with each ¥1,000 新刊セット. The artist said a few more might be drawn.":
+    "每套 ¥1,000 的 新刊セット 附一张。作者说可能还会再画几张。",
+  "Four of the lottery 色紙 · ¥2,000 each": "抽选色纸中的四张 · 每张 ¥2,000",
+  "Posted without names. The black hairband and the long hair gave me this one; I could not match the other three with any confidence. Each is dated 2026.12.30.":
+    "发帖时没有写名字。这一张我是根据黑色发箍和长发认出来的；另外三张我没有把握认出是谁。每张都写着日期 2026.12.30。",
+  "More may have been added on the night of 29 Dec. Winners choose in the order they come back.":
+    "12月29日夜里可能又追加了几张。中选者按回到摊位的先后顺序挑选。",
+  "The artist writes “るるかちゃん&マシュ”: マシュ is the purple fairy beside her, partly under the gold border.":
+    "作者写的是“るるかちゃん&マシュ”：マシュ 是她身旁的紫色妖精，有一部分被金色边框盖住了。",
+  "豆色紙 · ¥500 · posted without a name": "豆色紙 · ¥500 · 发帖时没有写名字",
+  "One person can buy only one of the two.": "每人只能买两张中的一张。",
+  "Not sold or shown at C109": "C109 不贩售也不展示",
+  "“Yachiyo” is written on it.": "上面写着“Yachiyo”。",
+  "Anna has posted several 色紙 this month. None of them is at エ50a: only the two books are consigned there.":
+    "Anna 这个月发过好几张色纸。它们都不在 エ50a：那里只委托了两本本子。",
+  "The one 色紙 · on sale from 13:00": "唯一的色纸 · 13:00 起贩售",
+  "Posted without a name. The bee-striped hair clip and the plaster on the nose are HACHI's, and the circle's books show the same character.":
+    "发帖时没有写名字。蜜蜂条纹的发夹和鼻子上的创可贴是 HACHI 的特征，而且该社团的本子画的也是同一个角色。",
+  "5 brought": "带了 5 张",
+  "Summer アクスタ note": "关于夏季 アクスタ 的说明",
+  "お品書き (Day 2)": "品书（第2天）",
+  "Poster じゃんけん time": "海报猜拳（じゃんけん）的时间",
+  "Day 3: ク07b (創作 競泳水着, 成年向け)": "第3天：ク07b（創作 競泳水着，成年向け）",
+  "Day 3 · 東7 S29ab": "第3天 · 東7 S29ab",
+  "Day 2 お品書き": "第2天的品书",
+  "Day 2 table (MIKUZIN)": "第2天的摊位（MIKUZIN）",
+  "Day 3 table (Chum)": "第3天的摊位（Chum）",
+  "from ¥5,000": "¥5,000 起",
+  "The 雪ミク 色紙": "雪ミク 色纸",
+  "色紙 photos, 2nd batch": "色纸照片（第 2 批）",
+  "色紙 photos, 3rd batch": "色纸照片（第 3 批）",
+  "色紙 photos, 4th batch": "色纸照片（第 4 批）",
+  "Lottery 色紙 ①": "抽选色纸 ①",
+  "Lottery 色紙 ②": "抽选色纸 ②",
+  "① is the 中 size": "① 是中号",
+  "¥1,000 (the 新刊セット)": "¥1,000（新刊セット）",
+  "The ミニ色紙": "这些 ミニ色紙",
+  "Anna's 色紙": "Anna 的色纸",
+  "Unclaimed 色紙 go home": "无人认领的色纸会带回家",
+  "The 色紙": "这张色纸",
+  "Lottery; 3 exist": "抽选；共 3 张",
+  "ヒナギ's dice 色紙": "ヒナギ 的掷骰子色纸",
+  "Lottery · 大色紙, framed": "抽选 · 大色纸，带画框",
+  "Lottery ① · 中 size · ¥5,000": "抽选 ① · 中号 · ¥5,000",
+  "Lottery ② · 大 size · ¥10,000": "抽选 ② · 大号 · ¥10,000",
+  "生地's お品書き": "生地 的品书",
+  "生地's: ¥3,000 (大) · ¥2,000 (中) · ¥1,000 (小) · ¥600 (豆)":
+    "生地 的：¥3,000（大）· ¥2,000（中）· ¥1,000（小）· ¥600（豆）",
+  // Product names stay as the menus print them; the Chinese only adds what kind of thing each is.
+  "新刊 フルカラーイラスト本 (Manya illustration book No.4)":
+    "新刊 フルカラーイラスト本（全彩插画本 · Manya illustration book No.4）",
+  "アクリルキーホルダー (MIKU NYAN 01 / RIN NYAN 02 / LEN NYAN 02)":
+    "アクリルキーホルダー（亚克力钥匙扣 · MIKU NYAN 01 / RIN NYAN 02 / LEN NYAN 02）",
+  "既刊 フルカラーイラスト本 『Miku SELECT』": "既刊 フルカラーイラスト本（全彩插画本）『Miku SELECT』",
+  "『ねぇ？記憶共有して？』 -UPDATE Ver.-": "『ねぇ？記憶共有して？』 -UPDATE Ver.-（部分修订的再版）",
+  "『Honey Glaze』": "『Honey Glaze』（插画本）",
+  "『Regina Apis Vol.1』": "『Regina Apis Vol.1』（插画本）",
+  "『BUSY BEES』": "『BUSY BEES』（插画本）",
+  "Regina Apis アクリルスタンド": "Regina Apis アクリルスタンド（亚克力立牌）",
+  "Regina Apis 箔押しポストカード": "Regina Apis 箔押しポストカード（烫金明信片）",
 };

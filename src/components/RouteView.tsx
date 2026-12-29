@@ -12,6 +12,7 @@ import { useNow } from "@/lib/useMounted";
 import { SHIKISHI_TONE } from "@/lib/util";
 import { NewsNote } from "./News";
 import { BoothBadge, DoneButton } from "./bits";
+import { furi } from "@/lib/furigana";
 
 interface Numbered {
   stop: RouteStop;
@@ -77,8 +78,8 @@ export function RouteView({
   return (
     <div className="mx-auto w-full max-w-4xl px-3 pt-4 sm:px-4">
       <h1 className="text-2xl font-extrabold tracking-tight">{t.route.heading}</h1>
-      <p className="mt-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">{route.intro}</p>
-      <p className="mt-2 rounded-xl bg-amber-100 px-3 py-2 text-[13px] leading-snug text-amber-900 dark:bg-amber-400/15 dark:text-amber-200">{route.assumes}</p>
+      <p className="mt-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">{furi(route.intro)}</p>
+      <p className="mt-2 rounded-xl bg-amber-100 px-3 py-2 text-[13px] leading-snug text-amber-900 dark:bg-amber-400/15 dark:text-amber-200">{furi(route.assumes)}</p>
 
       {/* progress */}
       <section className="card-surface mt-4 p-3" aria-label={t.route.progress}>
@@ -150,7 +151,7 @@ export function RouteView({
                       <span className="text-xs text-zinc-500 dark:text-zinc-400">{r.where}</span>
                       {tag && <span className={`text-[10px] font-bold uppercase ${tag.tone}`}>{tag.text}</span>}
                     </span>
-                    <span className="mt-0.5 block text-[13px] leading-snug text-zinc-600 dark:text-zinc-300">{r.todo}</span>
+                    <span className="mt-0.5 block text-[13px] leading-snug text-zinc-600 dark:text-zinc-300">{furi(r.todo)}</span>
                   </span>
                 </button>
               </li>
@@ -170,7 +171,7 @@ export function RouteView({
           </div>
           <ul className="mt-1 mb-2.5 list-disc space-y-1 pl-5 text-[13px] leading-snug text-zinc-600 dark:text-zinc-300">
             {leg.tips.map((tip) => (
-              <li key={tip}>{tip}</li>
+              <li key={tip}>{furi(tip)}</li>
             ))}
           </ul>
           <ol className="space-y-2">
@@ -187,8 +188,8 @@ export function RouteView({
           <dl className="space-y-2">
             {route.otherTickets.map((o) => (
               <div key={o.ticket}>
-                <dt className="font-semibold text-zinc-800 dark:text-zinc-100">{o.ticket}</dt>
-                <dd>{o.plan}</dd>
+                <dt className="font-semibold text-zinc-800 dark:text-zinc-100">{furi(o.ticket)}</dt>
+                <dd>{furi(o.plan)}</dd>
               </div>
             ))}
           </dl>
@@ -200,7 +201,7 @@ export function RouteView({
           <Bullets items={route.unknown} />
         </Note>
         <Note title={t.route.cash}>
-          <p>{route.cash}</p>
+          <p>{furi(route.cash)}</p>
         </Note>
       </section>
       <p className="mt-4 text-[11px] leading-snug text-zinc-500 dark:text-zinc-400">{route.basis}</p>
@@ -254,7 +255,7 @@ function StopRow({
                     )}
                     {i === 0 && isNext && <span className="text-[10px] font-bold text-brand-600 uppercase dark:text-brand-300">{t.common.next}</span>}
                   </div>
-                  <p className="mt-1 text-[13px] leading-snug text-zinc-700 dark:text-zinc-200">{v.todo}</p>
+                  <p className="mt-1 text-[13px] leading-snug text-zinc-700 dark:text-zinc-200">{furi(v.todo)}</p>
                   <NewsNote id={v.id} max={1} onMore={() => onOpen(c.id)} className="mt-1.5" />
                   <p className="mt-0.5 text-[11px] leading-snug text-zinc-500 dark:text-zinc-400">
                     {t.route.reach(v.followers, v.bookmarks)}
@@ -293,7 +294,7 @@ function Bullets({ items }: { items: string[] }) {
   return (
     <ul className="list-disc space-y-1 pl-5">
       {items.map((t) => (
-        <li key={t}>{t}</li>
+        <li key={t}>{furi(t)}</li>
       ))}
     </ul>
   );

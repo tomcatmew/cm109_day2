@@ -10,6 +10,7 @@ import { seen, useIsUnread } from "@/lib/seen";
 import type { Item, UpdateKind } from "@/lib/types";
 import { useNow } from "@/lib/useMounted";
 import { BoothBadge, Ext } from "./bits";
+import { furi } from "@/lib/furigana";
 
 /** Label colours. "Sold out" is the loudest: it is the one that saves a walk. */
 const CHIP: Record<UpdateKind, string> = {
@@ -85,7 +86,7 @@ export function NewsNote({ id, max = 2, onMore, className = "" }: { id: string; 
           <span className="mr-1.5 align-[1px]">
             <NewsChip kind={n.kind} />
           </span>
-          <span className={isUnread(n.key) ? "font-semibold" : ""}>{n.text}</span> <span className="whitespace-nowrap tabular-nums opacity-70">{jstShort(n.ms)}</span>
+          <span className={isUnread(n.key) ? "font-semibold" : ""}>{furi(n.text)}</span> <span className="whitespace-nowrap tabular-nums opacity-70">{jstShort(n.ms)}</span>
         </li>
       ))}
       {list.length > max && onMore && (
@@ -133,7 +134,7 @@ export function NewsList({ id }: { id: string }) {
                 {t.common.post} <ExternalLink className="size-3" />
               </Ext>
             </div>
-            <p className="mt-1 text-sm leading-snug">{n.text}</p>
+            <p className="mt-1 text-sm leading-snug">{furi(n.text)}</p>
           </li>
         ))}
       </ul>
@@ -161,7 +162,7 @@ function FeedRow({ n, unread, now, onOpen, onMap }: { n: News; unread: boolean; 
             {now !== null && ` · ${t.news.ago(minutesAgo(n.ms, now))}`}
           </span>
         </span>
-        <span className={`mt-1 block text-[13px] leading-snug ${unread ? "font-semibold text-zinc-900 dark:text-zinc-50" : "text-zinc-700 dark:text-zinc-200"}`}>{n.text}</span>
+        <span className={`mt-1 block text-[13px] leading-snug ${unread ? "font-semibold text-zinc-900 dark:text-zinc-50" : "text-zinc-700 dark:text-zinc-200"}`}>{furi(n.text)}</span>
       </button>
       <Ext href={n.url} className="mt-0.5 inline-flex shrink-0 items-center gap-0.5 text-xs font-semibold text-brand-600 hover:underline dark:text-brand-300">
         {t.common.post} <ExternalLink className="size-3" />

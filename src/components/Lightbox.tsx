@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react";
 import { useEffect } from "react";
 import { useT } from "@/i18n";
 import { xImg } from "@/lib/util";
+import { furi } from "@/lib/furigana";
 
 export interface LightboxState {
   title: string;
@@ -47,7 +48,7 @@ export function Lightbox({
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold">{title}</p>
           <p className="line-clamp-3 text-xs leading-snug text-white/60">
-            {img.caption}
+            {furi(img.caption)}
             {many ? ` · ${index + 1} / ${images.length}` : ""}
           </p>
         </div>

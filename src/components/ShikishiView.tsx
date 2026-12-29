@@ -6,11 +6,12 @@ import { useT } from "@/i18n";
 import { useData, type SiteData } from "@/i18n/data";
 import type { PlanState } from "@/lib/store";
 import type { Circle, NamedBy, ShikishiMode, ShikishiShown } from "@/lib/types";
-import { SHIKISHI_TONE, boothKey, onDay2 } from "@/lib/util";
+import { SHIKISHI_TONE, boothKey, shikishiAtTable } from "@/lib/util";
 import { ShikishiBox } from "./CircleDetail";
 import { NewsMark, NewsNote } from "./News";
 import { NamedByMark, ShikishiGallery, type OpenPhotos } from "./ShikishiGallery";
 import { BoothBadge, Ext } from "./bits";
+import { furi } from "@/lib/furigana";
 
 const byBooth = (a: Circle, b: Circle) => boothKey(a.booth).localeCompare(boothKey(b.booth), "ja");
 
@@ -18,14 +19,16 @@ const byBooth = (a: Circle, b: Circle) => boothKey(a.booth).localeCompare(boothK
 function lists(d: SiteData) {
   return {
     /** Handed out at the table on Day 2. */
-    atTable: d.circles.filter((c) => onDay2(c) && c.shikishi && !c.shikishi.online).sort(byBooth),
+    atTable: d.circles.filter(shikishiAtTable).sort(byBooth),
     /** Held online instead, so there is nothing to queue for at the venue. */
     online: d.circles.filter((c) => c.shikishi?.online).sort(byBooth),
+    /** Handed out on another day, at another table: nothing to get on Day 2. */
+    otherDay: d.circles.filter((c) => c.shikishi?.otherDay).sort(byBooth),
     recs: d.recs.filter((r) => r.shikishi),
   };
 }
 
-const MODE_ORDER: ShikishiMode[] = ["first-come", "lottery-buy", "lottery-free", "tba"];
+const MODE_ORDER: ShikishiMode[] = ["first-come", "lottery-buy", "lottery-free", "auction", "tba"];
 
 /** The order of the key that explains the marks under the photos. */
 const NAMED_BY: NamedBy[] = ["artist", "replies", "look"];
@@ -43,7 +46,7 @@ export function ShikishiView({
 }) {
   const t = useT();
   const data = useData();
-  const { atTable, online, recs } = useMemo(() => lists(data), [data]);
+  const { atTable, online, otherDay, recs } = useMemo(() => lists(data), [data]);
   const shownFor = (id: string): ShikishiShown | undefined => data.shikishiShown[id];
   return (
     <div className="mx-auto w-full max-w-4xl px-3 pt-4 sm:px-4">
@@ -62,7 +65,7 @@ export function ShikishiView({
 
       {/* at a glance */}
       <ul className="card-surface mt-4 divide-y divide-zinc-100 dark:divide-white/5">
-        {[...atTable, ...online].map((c) => {
+        {[...atTable, ...online, ...otherDay].map((c) => {
           const s = c.shikishi!;
           const clock = s.times ? s.times.map((x) => x.at).join(" → ") : s.mode === "first-come" ? t.shikishi.fromOpening : t.shikishi.noTime;
           return (
@@ -109,6 +112,18 @@ export function ShikishiView({
         </section>
       )}
 
+      {otherDay.length > 0 && (
+        <section className="mt-6">
+          <h2 className="text-lg font-bold">{t.shikishi.otherDayHeading}</h2>
+          <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-300">{t.shikishi.otherDayIntro}</p>
+          <div className="space-y-3">
+            {otherDay.map((c) => (
+              <Entry key={c.id} c={c} shown={shownFor(c.id)} onOpen={onOpen} onMap={onMap} onImages={onImages} />
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className="mt-8">
         <h2 className="text-lg font-bold">{t.shikishi.recHeading}</h2>
         <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-300">{t.shikishi.recIntro}</p>
@@ -120,7 +135,7 @@ export function ShikishiView({
                 <div className="flex flex-wrap items-center gap-2">
                   <BoothBadge hall={r.booth.hall} label={r.boothLabel} />
                   <span className="font-semibold">{r.artist}</span>
-                  <span className="min-w-0 flex-1 basis-56 text-zinc-600 dark:text-zinc-300">{r.shikishi}</span>
+                  <span className="min-w-0 flex-1 basis-56 text-zinc-600 dark:text-zinc-300">{furi(r.shikishi)}</span>
                   <Ext href={r.source.url} className="inline-flex items-center gap-0.5 text-xs font-semibold text-brand-600 hover:underline">
                     {t.common.post} <ExternalLink className="size-3" />
                   </Ext>
@@ -140,10 +155,12 @@ export function ShikishiView({
   );
 }
 
-/** The table to go to, or "Online" when the 色紙 never reaches the table. */
+/** The table to go to, "Online" when the 色紙 never reaches the table, or the other day's table when it is not a Day 2 one. */
 function Where({ c }: { c: Circle }) {
   const t = useT();
-  return c.shikishi?.online ? <BoothBadge label={t.common.onlineBadge} muted /> : <BoothBadge hall={c.booth?.hall} label={c.boothLabel} />;
+  if (c.shikishi?.online) return <BoothBadge label={t.common.onlineBadge} muted />;
+  if (c.shikishi?.otherDay) return <BoothBadge label={c.shikishi.otherDay} muted />;
+  return <BoothBadge hall={c.booth?.hall} label={c.boothLabel} />;
 }
 
 function Entry({
@@ -170,7 +187,7 @@ function Entry({
           {c.artist}
         </button>
         {c.circle && <span className="text-xs text-zinc-500">{c.circle}</span>}
-        {!s.online && (
+        {!s.online && !s.otherDay && (
           <button type="button" className="btn-ghost ml-auto !px-2.5 !py-1 !text-xs" onClick={() => onMap(c.id)}>
             <MapPin className="size-3.5" /> {t.common.map}
           </button>

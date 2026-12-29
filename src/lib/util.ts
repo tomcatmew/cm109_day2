@@ -15,15 +15,24 @@ export function boothKey(b?: Booth): string {
   return `${HALL_ORDER.indexOf(b.hall)}-${b.block}-${String(b.num).padStart(2, "0")}-${b.ab}`;
 }
 
-/** "Lottery → buy · online · ¥12,000": how it is handed out, "online" when that is not at the table, and the price. */
+/**
+ * "Lottery → buy · online · ¥12,000": how it is handed out, where that is when it is not the Day 2 table
+ * ("online", or the other day's table), and the price.
+ */
 export function shikishiTitle(s: Shikishi, t: Messages): string {
-  return [t.shikishiMode[s.mode], s.online ? t.common.online : null, s.price].filter(Boolean).join(" · ");
+  return [t.shikishiMode[s.mode], s.online ? t.common.online : null, s.otherDay, s.price].filter(Boolean).join(" · ");
+}
+
+/** True when the 色紙 can be had at the circle's own table on Day 2: not online, and not another day's. */
+export function shikishiAtTable(c: Circle): boolean {
+  return onDay2(c) && !!c.shikishi && !c.shikishi.online && !c.shikishi.otherDay;
 }
 
 export const SHIKISHI_TONE: Record<ShikishiMode, string> = {
   "lottery-buy": "border-violet-300 bg-violet-50 text-violet-700 dark:border-violet-400/30 dark:bg-violet-500/15 dark:text-violet-200",
   "lottery-free": "border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-200",
   "first-come": "border-sky-300 bg-sky-50 text-sky-700 dark:border-sky-400/30 dark:bg-sky-500/15 dark:text-sky-200",
+  auction: "border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-400/30 dark:bg-amber-500/15 dark:text-amber-200",
   tba: "border-zinc-300 bg-zinc-100 text-zinc-600 dark:border-white/15 dark:bg-white/10 dark:text-zinc-300",
 };
 

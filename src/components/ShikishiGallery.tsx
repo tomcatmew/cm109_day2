@@ -5,6 +5,7 @@ import { useT } from "@/i18n";
 import type { NamedBy, ShikishiFigure, ShikishiPhoto, ShikishiShown } from "@/lib/types";
 import { xImg } from "@/lib/util";
 import { Ext } from "./bits";
+import { furi } from "@/lib/furigana";
 
 /** Opens the photos of one circle enlarged, at the one that was tapped. */
 export type OpenPhotos = (title: string, images: { id: string; caption: string }[], index: number) => void;
@@ -86,7 +87,7 @@ export function ShikishiGallery({
           ))}
         </ul>
       )}
-      {shown.note && <p className={`text-xs leading-snug text-zinc-600 dark:text-zinc-300 ${shown.photos.length > 0 ? "mt-2" : ""}`}>{shown.note}</p>}
+      {shown.note && <p className={`text-xs leading-snug text-zinc-600 dark:text-zinc-300 ${shown.photos.length > 0 ? "mt-2" : ""}`}>{furi(shown.note)}</p>}
     </>
   );
 }
@@ -122,18 +123,18 @@ function Photo({ p, onOpen }: { p: ShikishiPhoto; onOpen: () => void }) {
         />
       </button>
       <div className={`space-y-1.5 px-2 pt-1.5 pb-2 ${wide ? "sm:min-w-0 sm:flex-1 sm:px-3 sm:pt-2.5" : ""}`}>
-        <p className={`text-[11px] leading-snug font-semibold ${p.away ? "text-rose-600 dark:text-rose-300" : "text-zinc-500 dark:text-zinc-400"}`}>{p.caption}</p>
+        <p className={`text-[11px] leading-snug font-semibold ${p.away ? "text-rose-600 dark:text-rose-300" : "text-zinc-500 dark:text-zinc-400"}`}>{furi(p.caption)}</p>
         {byWork(p.who).map((g) => (
           <div key={g.from}>
             <ul>
               {g.figures.map((f) => (
                 <li key={`${f.spot ?? ""}${f.name}`} className="text-sm leading-snug font-bold [overflow-wrap:anywhere]">
                   {f.spot && <span className="mr-1 text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">{f.spot} </span>}
-                  {f.name}
+                  {furi(f.name)}
                 </li>
               ))}
             </ul>
-            <p className="mt-0.5 text-xs leading-snug font-medium text-zinc-700 [overflow-wrap:anywhere] dark:text-zinc-200">{g.from}</p>
+            <p className="mt-0.5 text-xs leading-snug font-medium text-zinc-700 [overflow-wrap:anywhere] dark:text-zinc-200">{furi(g.from)}</p>
             <p className="text-[11px] leading-snug text-zinc-500 dark:text-zinc-400">{g.medium}</p>
           </div>
         ))}
@@ -142,7 +143,7 @@ function Photo({ p, onOpen }: { p: ShikishiPhoto; onOpen: () => void }) {
             <NamedByMark by={p.namedBy} />
           </p>
         )}
-        {p.note && <p className="text-[11px] leading-snug text-zinc-600 dark:text-zinc-300">{p.note}</p>}
+        {p.note && <p className="text-[11px] leading-snug text-zinc-600 dark:text-zinc-300">{furi(p.note)}</p>}
         <Ext href={p.url} className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-brand-600 hover:underline dark:text-brand-400">
           {t.common.post} <ExternalLink className="size-3" />
         </Ext>

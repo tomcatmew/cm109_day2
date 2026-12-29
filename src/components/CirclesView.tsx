@@ -10,9 +10,10 @@ import { plan, type PlanState } from "@/lib/store";
 import type { Circle, HallId } from "@/lib/types";
 import { HALL_NAME, HALL_ORDER } from "@/lib/types";
 import { useNow } from "@/lib/useMounted";
-import { SHIKISHI_TONE, boothKey, onDay2, shikishiTitle, xImg } from "@/lib/util";
+import { SHIKISHI_TONE, boothKey, onDay2, shikishiAtTable, shikishiTitle, xImg } from "@/lib/util";
 import { NewsFeed, NewsMark, NewsNote, StockTag, stockName } from "./News";
 import { BoothBadge, DoneButton, Ext, HALL_TONE, KindTag, StarButton } from "./bits";
+import { furi } from "@/lib/furigana";
 
 const TAGS = ["超かぐや姫！", "プリキュア", "上伊那ぼたん", "アニメーター", "イラスト本", "グッズ"];
 
@@ -27,10 +28,13 @@ function lists(d: SiteData) {
   const day2 = d.circles.filter(onDay2);
   const other = d.circles.filter((c) => !onDay2(c));
   const early = [...d.goEarly].sort((a, b) => boothKey(d.byId.get(a.id)?.booth).localeCompare(boothKey(d.byId.get(b.id)?.booth), "ja"));
-  /** Entry times plus every clock time an artist attached to a 色紙 lottery, whether it is held at the table or online. */
+  /**
+   * Entry times plus every clock time an artist attached to a 色紙 lottery, whether it is held at the table or online.
+   * Another day's 色紙 are left out: their times are not Day 2 times.
+   */
   const clock: ClockRow[] = [
     ...d.entry.map((e) => ({ at: e.at, what: e.what })),
-    ...d.circles.filter((c) => onDay2(c) || c.shikishi?.online).flatMap((c) => (c.shikishi?.times ?? []).map((x) => ({ at: x.at, what: x.what, who: c }))),
+    ...d.circles.filter((c) => shikishiAtTable(c) || c.shikishi?.online).flatMap((c) => (c.shikishi?.times ?? []).map((x) => ({ at: x.at, what: x.what, who: c }))),
   ].sort((a, b) => a.at.localeCompare(b.at));
   return { day2, other, early, clock };
 }
@@ -85,7 +89,7 @@ export function CirclesView({
 
   const doneCount = day2.filter((c) => planState.done[c.id]).length;
   const newsCount = day2.filter((c) => news.byId.has(c.id)).length;
-  const shikishiCount = day2.filter((c) => c.shikishi).length;
+  const shikishiCount = day2.filter(shikishiAtTable).length;
   const eventDay = now !== null && now > clockMs("06:00") && now < clockMs("18:00");
   const nextIdx = eventDay ? clock.findIndex((r) => clockMs(r.at) > (now ?? 0)) : -1;
 
@@ -148,7 +152,7 @@ export function CirclesView({
                     {r.who.artist} · {r.who.shikishi?.online ? t.common.online : r.who.boothLabel.replace(/^東\d |^西\d /, "")}
                   </p>
                 )}
-                <p className="mt-0.5 text-xs leading-snug text-zinc-600 dark:text-zinc-300">{r.what}</p>
+                <p className="mt-0.5 text-xs leading-snug text-zinc-600 dark:text-zinc-300">{furi(r.what)}</p>
               </button>
             );
           })}
@@ -217,7 +221,7 @@ export function CirclesView({
           <span className="mx-1 w-px shrink-0 self-stretch bg-zinc-200 dark:bg-white/10" />
           {TAGS.map((name) => (
             <button key={name} type="button" className={`chip shrink-0 ${tag === name ? "chip-on" : "chip-off"}`} onClick={() => setTag(tag === name ? null : name)}>
-              {t.tag(name)}
+              {furi(t.tag(name))}
             </button>
           ))}
         </div>
@@ -342,7 +346,7 @@ export function CircleCard({
         </p>
       )}
       {c.statusNote && (
-        <p className="mx-3 mb-2 rounded-lg bg-rose-50 px-2.5 py-1.5 text-xs leading-snug text-rose-800 dark:bg-rose-500/10 dark:text-rose-200">{c.statusNote}</p>
+        <p className="mx-3 mb-2 rounded-lg bg-rose-50 px-2.5 py-1.5 text-xs leading-snug text-rose-800 dark:bg-rose-500/10 dark:text-rose-200">{furi(c.statusNote)}</p>
       )}
       <NewsNote id={c.id} max={2} onMore={() => onOpen(c.id)} className="mx-3 mb-2" />
 
@@ -371,11 +375,11 @@ export function CircleCard({
         {/* Narrow card: text and item list are their own rows. Wide card with a portrait picture: both stack beside it. */}
         <div className={thumb && !landscape ? "contents @md:block" : "contents"}>
           <div className={`min-w-0 ${!thumb ? "" : landscape ? "mt-2.5 @md:mt-0" : "mt-2.5 @xs:mt-0"}`}>
-            <p className="text-[13px] leading-snug text-zinc-700 dark:text-zinc-200">{c.summary}</p>
+            <p className="text-[13px] leading-snug text-zinc-700 dark:text-zinc-200">{furi(c.summary)}</p>
             <div className="mt-1.5 flex flex-wrap gap-1">
               {c.tags.slice(0, 4).map((name) => (
                 <span key={name} className="rounded-md bg-zinc-100 px-1.5 py-0.5 text-[10px] font-medium text-zinc-600 dark:bg-white/10 dark:text-zinc-300">
-                  {t.tag(name)}
+                  {furi(t.tag(name))}
                 </span>
               ))}
             </div>
@@ -388,9 +392,9 @@ export function CircleCard({
                   <KindTag kind={it.kind} />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className={stockName(it.stock)}>{it.name}</span>
+                  <span className={stockName(it.stock)}>{furi(it.name)}</span>
                   {it.stock && <StockTag stock={it.stock} />}
-                  {it.limit && <span className="ml-1 text-[11px] font-semibold text-rose-600 dark:text-rose-300">· {it.limit}</span>}
+                  {it.limit && <span className="ml-1 text-[11px] font-semibold text-rose-600 dark:text-rose-300">· {furi(it.limit)}</span>}
                 </span>
                 {it.price && <span className={`shrink-0 font-semibold tabular-nums ${stockName(it.stock)}`}>{it.price}</span>}
               </li>
@@ -408,7 +412,7 @@ export function CircleCard({
           <span className="font-bold">
             {t.common.shikishi} · {shikishiTitle(c.shikishi, t)}
           </span>
-          <span className="mt-0.5 block opacity-90">{c.shikishi.headline}</span>
+          <span className="mt-0.5 block opacity-90">{furi(c.shikishi.headline)}</span>
         </button>
       )}
 

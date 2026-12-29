@@ -67,6 +67,7 @@ export const en = {
     "lottery-buy": "Lottery → buy",
     "lottery-free": "Free lottery",
     "first-come": "First-come sale",
+    auction: "Silent auction",
     tba: "Method not announced",
   },
   status: {
@@ -134,10 +135,14 @@ export const en = {
       "first-come": "Sold in order of arrival. Nothing to wait for — the only risk is being late.",
       "lottery-buy": "You win the right to buy, then pay. A purchase is needed to enter.",
       "lottery-free": "Buy a book, get a ticket, and winners receive the 色紙 as a gift.",
+      auction: "You write down what you would pay, and the highest offer usually buys it. Being early does not help.",
       tba: "The artist has not said how these will be handed out.",
     },
     onlineHeading: "Online — not at the venue",
     onlineIntro: "Nothing to queue for. You enter on X and the winners buy online, so on the day only the deadlines matter.",
+    otherDayHeading: "Another day — not on Day 2",
+    otherDayIntro:
+      "These 色紙 are handed out on another day of Comic Market 109, at the table named here. The artist's Day 2 table does not have them, so there is nothing to queue for on Day 2.",
     recHeading: "Also mentioning 色紙 — suggested circles",
     recIntro: "These nearby 超かぐや姫！ circles bring 色紙 too. None has posted full rules, so ask at the table. The 色紙 they have shown are pictured.",
     /** Over one artist's 色紙 photos. */

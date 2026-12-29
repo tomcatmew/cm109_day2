@@ -7,6 +7,7 @@ import { plan, type PlanState } from "@/lib/store";
 import { boothKey } from "@/lib/util";
 import { NewsMark, NewsNote } from "./News";
 import { BoothBadge, DoneButton, Ext } from "./bits";
+import { furi } from "@/lib/furigana";
 
 export function RecsView({ planState, onMap }: { planState: PlanState; onMap: (id: string) => void }) {
   const t = useT();
@@ -25,7 +26,7 @@ export function RecsView({ planState, onMap }: { planState: PlanState; onMap: (i
         const list = recs.filter((r) => r.group === g).sort((a, b) => boothKey(a.booth).localeCompare(boothKey(b.booth), "ja"));
         return (
           <section key={g} className="mt-6">
-            <h2 className="mb-2 text-lg font-bold">{g}</h2>
+            <h2 className="mb-2 text-lg font-bold">{furi(g)}</h2>
             <div className="grid gap-3 sm:grid-cols-2">
               {list.map((r) => {
                 const added = !!planState.added[r.id];
@@ -49,15 +50,15 @@ export function RecsView({ planState, onMap }: { planState: PlanState; onMap: (i
                       {added && <DoneButton size="sm" on={done} onClick={() => plan.toggleDone(r.id)} />}
                     </div>
                     <NewsNote id={r.id} max={2} onMore={() => onMap(r.id)} className="mt-2" />
-                    <p className="mt-2 text-[13px] leading-snug">{r.what}</p>
+                    <p className="mt-2 text-[13px] leading-snug">{furi(r.what)}</p>
                     <p className="mt-1.5 text-xs leading-snug text-zinc-600 dark:text-zinc-300">
                       <span className="font-semibold text-brand-600 dark:text-brand-300">{t.common.why}</span>
-                      {r.why}
+                      {furi(r.why)}
                     </p>
                     {r.shikishi && (
                       <p className="mt-1.5 rounded-lg border border-zinc-200 bg-zinc-50 px-2 py-1 text-xs leading-snug dark:border-white/10 dark:bg-white/5">
                         <span className="font-semibold">{t.common.shikishiLabel}</span>
-                        {r.shikishi}
+                        {furi(r.shikishi)}
                       </p>
                     )}
                     <div className="mt-auto flex flex-wrap items-center gap-2 pt-3">

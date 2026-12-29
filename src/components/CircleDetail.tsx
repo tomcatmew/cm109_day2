@@ -9,6 +9,7 @@ import type { Circle, Shikishi } from "@/lib/types";
 import { SHIKISHI_TONE, onDay2, shikishiTitle, xImg } from "@/lib/util";
 import { NewsList, StockTag, stockName } from "./News";
 import { BoothBadge, DoneButton, Ext, KindTag, StarButton } from "./bits";
+import { furi } from "@/lib/furigana";
 
 export function ShikishiBox({ s }: { s: Shikishi }) {
   const t = useT();
@@ -17,17 +18,17 @@ export function ShikishiBox({ s }: { s: Shikishi }) {
       <p className="text-sm font-bold">
         {t.common.shikishi} · {shikishiTitle(s, t)}
       </p>
-      <p className="mt-1 text-sm leading-snug">{s.headline}</p>
+      <p className="mt-1 text-sm leading-snug">{furi(s.headline)}</p>
       <ol className="mt-2 list-decimal space-y-1 pl-5 text-[13px] leading-snug">
         {s.steps.map((st, i) => (
-          <li key={i}>{st}</li>
+          <li key={i}>{furi(st)}</li>
         ))}
       </ol>
       {s.times && (
         <div className="mt-2 flex flex-wrap gap-1.5">
           {s.times.map((time) => (
             <span key={time.at + time.what} className="rounded-lg bg-white/70 px-2 py-1 text-xs font-semibold dark:bg-black/25">
-              <span className="tabular-nums">{time.at}</span> · {time.what}
+              <span className="tabular-nums">{time.at}</span> · {furi(time.what)}
             </span>
           ))}
         </div>
@@ -53,8 +54,8 @@ export function CircleLead({ c }: { c: Circle }) {
       {c.myNote && (
         <p className="rounded-xl bg-amber-100 px-3 py-2 text-sm font-semibold text-amber-900 dark:bg-amber-400/15 dark:text-amber-200">{t.common.yourNote(c.myNote)}</p>
       )}
-      {c.statusNote && <p className="rounded-xl bg-rose-50 px-3 py-2 text-sm leading-snug text-rose-800 dark:bg-rose-500/10 dark:text-rose-200">{c.statusNote}</p>}
-      <p className="text-sm leading-relaxed">{c.summary}</p>
+      {c.statusNote && <p className="rounded-xl bg-rose-50 px-3 py-2 text-sm leading-snug text-rose-800 dark:bg-rose-500/10 dark:text-rose-200">{furi(c.statusNote)}</p>}
+      <p className="text-sm leading-relaxed">{furi(c.summary)}</p>
     </>
   );
 }
@@ -115,11 +116,11 @@ export function CircleInfo({
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="text-sm leading-snug font-semibold">
-                      <span className={stockName(it.stock)}>{it.name}</span>
+                      <span className={stockName(it.stock)}>{furi(it.name)}</span>
                       {it.stock && <StockTag stock={it.stock} />}
                     </p>
-                    {it.detail && <p className="mt-0.5 text-xs leading-snug text-zinc-600 dark:text-zinc-300">{it.detail}</p>}
-                    {it.limit && <p className="mt-0.5 text-xs font-semibold text-rose-600 dark:text-rose-300">{it.limit}</p>}
+                    {it.detail && <p className="mt-0.5 text-xs leading-snug text-zinc-600 dark:text-zinc-300">{furi(it.detail)}</p>}
+                    {it.limit && <p className="mt-0.5 text-xs font-semibold text-rose-600 dark:text-rose-300">{furi(it.limit)}</p>}
                   </div>
                   {it.price && <span className={`max-w-[45%] shrink-0 text-right text-sm font-bold tabular-nums ${stockName(it.stock)}`}>{it.price}</span>}
                 </li>
@@ -138,7 +139,7 @@ export function CircleInfo({
               </h3>
               <ul className="list-disc space-y-1 pl-5 text-[13px] leading-snug text-amber-900 dark:text-amber-100">
                 {c.alerts.map((a) => (
-                  <li key={a}>{a}</li>
+                  <li key={a}>{furi(a)}</li>
                 ))}
               </ul>
             </section>
@@ -147,7 +148,7 @@ export function CircleInfo({
           {c.notes.length > 0 && (
             <ul className="list-disc space-y-1 pl-5 text-[13px] leading-snug text-zinc-600 dark:text-zinc-300">
               {c.notes.map((n) => (
-                <li key={n}>{n}</li>
+                <li key={n}>{furi(n)}</li>
               ))}
             </ul>
           )}

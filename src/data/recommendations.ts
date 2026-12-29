@@ -9,19 +9,6 @@ const post = (handle: string, id: string) => `https://x.com/${handle}/status/${i
  */
 export const RECOMMENDATIONS: Recommendation[] = [
   {
-    id: "rec-maamaa",
-    artist: "まあまあ、そう言わないで下さい。",
-    handle: "EiNeEna_mikan",
-    circle: "超・誠心誠意",
-    booth: { hall: "E1", block: "ウ", num: 6, ab: "b" },
-    boothLabel: "東1 ウ06b",
-    group: "超かぐや姫！ — illustration",
-    what: "New 超かぐや姫！ illustration book, plus 『Pigment Memory...』 (A5/48P, ¥1,500) collecting their past 色紙 and analogue drawings.",
-    why: "The table right next to TAiGA (ウ07b), and the artist works in hand-drawn 色紙.",
-    shikishi: "One 色紙 shown on Dec 29, and one or two more to come (“今回は色紙2,3枚になりそう”). Price and method not stated.",
-    source: { label: "お品書き", url: post("EiNeEna_mikan", "2136758543416250515") },
-  },
-  {
     id: "rec-tennis",
     artist: "テニス大仏",
     handle: "te7nn2is8",

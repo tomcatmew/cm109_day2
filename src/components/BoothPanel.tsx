@@ -10,6 +10,7 @@ import { onDay2, xProfile } from "@/lib/util";
 import { CircleInfo, CircleLead } from "./CircleDetail";
 import { NewsList } from "./News";
 import { BoothBadge, DoneButton, Ext, StarButton } from "./bits";
+import { furi } from "@/lib/furigana";
 
 /**
  * Everything known about the table picked on the map, shown right under it:
@@ -95,15 +96,15 @@ export const BoothPanel = memo(function BoothPanel({
         {rec && (
           <>
             <NewsList id={rec.id} />
-            <p className="text-sm leading-relaxed">{rec.what}</p>
+            <p className="text-sm leading-relaxed">{furi(rec.what)}</p>
             <p className="text-[13px] leading-snug text-zinc-600 dark:text-zinc-300">
               <span className="font-semibold text-brand-600 dark:text-brand-300">{t.common.why}</span>
-              {rec.why}
+              {furi(rec.why)}
             </p>
             {rec.shikishi && (
               <p className="rounded-lg border border-zinc-200 bg-zinc-50 px-2 py-1 text-[13px] leading-snug dark:border-white/10 dark:bg-white/5">
                 <span className="font-semibold">{t.common.shikishiLabel}</span>
-                {rec.shikishi}
+                {furi(rec.shikishi)}
               </p>
             )}
             <div className="flex flex-wrap items-center gap-2">

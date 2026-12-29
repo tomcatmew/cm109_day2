@@ -40,6 +40,7 @@ export type ShikishiMode =
   | "lottery-buy" // win a lottery, then pay
   | "lottery-free" // win a lottery, get it free
   | "first-come" // sold in order of arrival
+  | "auction" // silent auction: bids are written down, and the best one buys it
   | "tba"; // artist has not said how
 
 /** A character drawn on a 色紙, and the work they come from. */
@@ -92,6 +93,11 @@ export interface Shikishi {
   mode: ShikishiMode;
   /** Held online (replies on X, a web shop) instead of at the table: nothing to queue for at the venue. */
   online?: boolean;
+  /**
+   * Handed out on another day of the event, at another table: "Day 3 · 東7 S29ab".
+   * Nothing to get at the Day 2 table, so the 色紙 page lists it apart.
+   */
+  otherDay?: string;
   /** One-line answer to "how do I get one?" */
   headline: string;
   price?: string;
