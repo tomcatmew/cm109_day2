@@ -43,6 +43,8 @@ export const GO_EARLY: { id: string; why: string }[] = [
   { id: "hiyokoneko", why: "32-piece 新刊セット and tapestry — while stocks last" },
   { id: "tibasa", why: "First-come 色紙 (5 designs) — 1 per person" },
   { id: "kumakuma", why: "色紙 ¥5,000 — first-come" },
+  { id: "kengo", why: "New book and free postcards — 1 per person each; the postcards are few" },
+  { id: "toriane", why: "CHEERS!グラス — probably 1 per person, and few were made" },
   { id: "matsuo", why: "First 100 copies come with 3 postcards free" },
   { id: "hiro", why: "限定版 (acrylic cover) — 1 per person, Day-2 stock only" },
   { id: "nishizawa", why: "Layout collection — 1 per person, venue only" },

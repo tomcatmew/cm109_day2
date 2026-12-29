@@ -57,6 +57,8 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "32-piece 新刊セット and tapestry — while stocks last": "32 件的 新刊セット 和挂画——售完即止",
   "First-come 色紙 (5 designs) — 1 per person": "先到先得的色纸（5 款）——每人限 1 张",
   "色紙 ¥5,000 — first-come": "色纸 ¥5,000——先到先得",
+  "New book and free postcards — 1 per person each; the postcards are few": "新刊和免费明信片——各每人限 1 份；明信片数量很少",
+  "CHEERS!グラス — probably 1 per person, and few were made": "CHEERS!グラス——大概每人限 1 个，而且做得很少",
   "First 100 copies come with 3 postcards free": "前 100 本免费附送 3 张明信片",
   "限定版 (acrylic cover) — 1 per person, Day-2 stock only": "限定版（亚克力封面）——每人限 1 本，库存只在第2天",
   "Layout collection — 1 per person, venue only": "Layout 集——每人限 1 本，会场限定",
@@ -131,6 +133,22 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "Some small labels on the menu image were hard to read — check the image for exact item names.":
     "品书图片上有些小字看不清——确切的品名请看图片。",
   "Payment / 色紙 notes": "支付 / 色纸说明",
+
+  // ── けんご ───────────────────────────────────────────────────────────────
+  "The artist's first Comiket. One new book, 『KIRAMEKI TIME』: a ¥500 collection of the seasonal プリキュア illustrations they post every month (たんプリ中心). A few free postcards too.":
+    "作者第一次参加 Comiket。新刊只有一本『KIRAMEKI TIME』：¥500，收录作者每月发布的 プリキュア 季节插画（たんプリ中心）。另有少量免费明信片。",
+  "Comes with the new book. The printed cover has colouring mistakes, so the artist adds a postcard of the corrected picture.":
+    "随新刊附送。印出来的封面有上色错误，所以作者附上一张修正版的明信片。",
+  "Three designs are shown on the menu. Only a few (“若干数”).": "品书上展示了 3 款。数量很少（“若干数”）。",
+  "1 per person for both the new book and the free postcards. The postcards are few (“若干数”), so they may be gone early.":
+    "新刊和免费明信片都是每人限 1 份。明信片数量很少（“若干数”），可能很早就发完。",
+  "The artist is hard of hearing and asks people to speak a little louder.": "作者有听力障碍，希望大家说话时声音大一点。",
+  "No 色紙 announced: the menu lists none, and a search of the account's posts for 色紙 found only a reply about another artist's (Dec 29, about 15:30).":
+    "没有公布色纸：品书上没有列，在该账号的帖子里搜索“色紙”只找到一条谈论别的作者色纸的回复（12月29日 15:30 左右）。",
+  "Printed book with the corrected postcard": "印好的新刊和修正版明信片",
+  "Corrected postcard": "修正版明信片",
+  "Printed book (video)": "印好的新刊（视频）",
+  "Please speak up": "请说话大声一点",
 
   // ── 松尾省吾 ─────────────────────────────────────────────────────────────
   "Lead character designer of NieR Re[in]carnation, at Comiket for the first time in 7 years with a Chainsaw Man artbook.":
@@ -364,17 +382,23 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "Day-2 お品書き": "第2天品书",
 
   // ── とり姉 ───────────────────────────────────────────────────────────────
-  "上伊那ぼたん fan circle bringing a fan-made beer glass. A new book is “probably” coming too.":
-    "上伊那ぼたん 同人社团，带来自制的啤酒杯。新刊“大概”也会有。",
-  "Price not announced.": "价格未公布。",
-  "新刊 (title not announced)": "新刊（书名未公布）",
-  "On Dec 28 the artist posted a print-shop receipt with “多分、新刊は、ある”.": "12月28日作者发了一张印刷店的收据，并写着“多分、新刊は、ある”。",
-  "At C108 the two books were ¥500 (16P) and ¥600 (30P). Whether they return is not stated.":
-    "C108 时这两本分别是 ¥500（16P）和 ¥600（30P）。这次带不带来没有说明。",
-  "No お品書き had been posted as of Dec 29, so prices are unknown. Check their X in the morning.":
-    "截至 12月29日还没有发布品书，所以价格不明。早上请看一下他们的 X。",
+  "上伊那ぼたん fan circle with two thin books and a fan-made beer glass: the new 『アネモネの見る夢』 (¥800), the back issue 『ぼたんといぶきとホタルイカ』 (¥600) and the CHEERS!グラス (¥1,500).":
+    "上伊那ぼたん 同人社团，带来两本薄本和自制的啤酒杯：新刊『アネモネの見る夢』（¥800）、既刊『ぼたんといぶきとホタルイカ』（¥600）和 CHEERS!グラス（¥1,500）。",
+  "A5 / 38P。Short manga pieces. The whole C108 new book is reprinted inside (“C108新刊を丸っと収録”): the menu shows its cover, 『花のひとひら』.":
+    "A5 / 38P。短篇漫画集。完整收录了 C108 的新刊（“C108新刊を丸っと収録”）：品书上印着它的封面『花のひとひら』。",
+  "口径72mm × 高さ138mm / 容量430ml。Printed “CHEERS! KAMIINA BOTAN!”. A whole 350 ml can of beer fits.":
+    "口径72mm × 高さ138mm / 容量430ml。杯身印有“CHEERS! KAMIINA BOTAN!”。一整罐 350 ml 的啤酒可以全部倒进去。",
+  "Probably 1 per person": "大概每人限 1 个",
+  "Few glasses were made, and the limit is “probably” 1 per person (“グラスは多分1限です”).":
+    "啤酒杯做得很少，而且“大概”每人限 1 个（“グラスは多分1限です”）。",
+  "Why so few: on Dec 27 the artist wrote that the number was cut because glasses are bulky, breakable and hard to send to the hall, and that the announcement then spread far more widely than expected.":
+    "为什么少：作者 12月27日写道，因为杯子占地方、容易碎、又难以寄送到会场，所以减少了数量，没想到告知帖后来被大量转发。",
+  "Mail order after the event is being considered, for the glass only (“グラスのみ事後通販検討中”).":
+    "正在考虑会后通贩，仅限啤酒杯（“グラスのみ事後通販検討中”）。",
   "Beer glass": "啤酒杯",
+  "Beer glass, filled": "啤酒杯（倒了啤酒）",
   "Glass post": "啤酒杯帖",
+  "Why the glasses are few": "啤酒杯为什么少",
 
   // ── 混沌の女神様 ─────────────────────────────────────────────────────────
   "Buy the キュアアルカナ cards": "买 キュアアルカナ 的卡片",
@@ -535,19 +559,23 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "Light analysis zine touching two of your series.": "轻松的考察本，涉及你关注的两部作品。",
 
   // ── Route: the text around the legs ──────────────────────────────────────
-  "Start in 東1's イ and ウ islands, go on to the タ island in 東2, then 東3. That puts the 抽選券 of all three lottery circles in your hand about 75 minutes after you walk in, well before any cut-off. The one draw it cannot guarantee is れぇ's: it happens at the table and ends when the 色紙 run out.":
-    "从 東1 的 イ、ウ 岛开始，接着去 東2 的 タ 岛，然后是 東3。这样在入场后大约 75 分钟内，三家抽选社团的抽选券（抽選券）就都到手了，远早于任何截止时间。唯一无法保证的是 れぇ 的抽签：它在摊位当场进行，色纸发完就结束。",
+  "Start in 東1's イ and ウ islands, go on to the タ island in 東2, then 東3. That puts the 抽選券 of all three lottery circles in your hand about 80 minutes after you walk in, well before any cut-off. The one draw it cannot guarantee is れぇ's: it happens at the table and ends when the 色紙 run out.":
+    "从 東1 的 イ、ウ 岛开始，接着去 東2 的 タ 岛，然后是 東3。这样在入场后大约 80 分钟内，三家抽选社团的抽选券（抽選券）就都到手了，远早于任何截止时间。唯一无法保证的是 れぇ 的抽签：它在摊位当场进行，色纸发完就结束。",
   "Clock times assume an アーリー ticket and being inside 東1 by about 10:40. Waits are estimates, not published figures.":
     "时间按持 アーリー 入场券、10:40 左右进到 東1 来估算。等待时间是估计值，不是官方公布的数字。",
   "午前 (inside around 11:15)": "午前（11:15 左右入场）",
-  "Same order, about 35 minutes later. The first three legs end near 13:10, so go to 西2 straight after 東3 and walk the outer-wall leg (松尾省吾 to HIRO) after 14:30.":
-    "顺序相同，整体晚约 35 分钟。前三段在 13:10 左右结束，所以逛完 東3 直接去 西2，外墙那一段（松尾省吾 到 HIRO）放到 14:30 之后再走。",
+  "Same order, about 35 minutes later. The first three legs end near 13:15, so go to 西2 straight after 東3 and walk the outer-wall leg (松尾省吾 to HIRO) after 14:30.":
+    "顺序相同，整体晚约 35 分钟。前三段在 13:15 左右结束，所以逛完 東3 直接去 西2，外墙那一段（松尾省吾 到 HIRO）放到 14:30 之后再走。",
   "Go straight to 上村なびあ before 13:00, then 海月たく, then チバサ before 14:00. Everything else comes after those three.":
     "13:00 前直接去 上村なびあ，然后 海月たく，再在 14:00 前到 チバサ。其他的都排在这三家之后。",
   "チバサ's five first-come 色紙: they go to the first people at タ55b at 10:30.":
     "チバサ 那 5 张先到先得的色纸：10:30 时最先到 タ55b 的人就会买走。",
   "ぎゅーひー's 100 アクスタ sets and 松尾省吾's postcards for the first 100 buyers: probably gone before you get there.":
     "ぎゅーひー 的 100 套 アクスタ 套组，以及 松尾省吾 给前 100 位购买者的明信片：你到的时候多半已经没了。",
+  "けんご's free postcards: only a few exist, and this route gets to タ19b at about 11:15.":
+    "けんご 的免费明信片：数量很少，而这条路线大约 11:15 才到 タ19b。",
+  "とり姉's CHEERS!グラス: few were made, and this route gets to モ01a just after noon. Mail order afterwards is being considered.":
+    "とり姉 的 CHEERS!グラス：数量很少，而这条路线中午刚过才到 モ01a。作者正在考虑会后通贩。",
   "HIRO's 限定版 and 雪子's limited set: may be gone by the time you reach them.":
     "HIRO 的 限定版 和 雪子 的限量套组：等你走到时可能已经卖完。",
   "TAiGA's new book, if it sells out before the last leg. That is what the detour in the first leg is for.":
@@ -563,8 +591,8 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
     "12月29日 04:00 左右之后发布的任何内容——那是我最后一次读这七位色纸作者的规则。早上请看一下他们的 X。",
   "Keep ¥7,000 aside for wins: チバサ ¥6,000 for both sizes, れぇ ¥1,000. 上村なびあ's and 海月たく's 色紙 are free.":
     "为中选预留 ¥7,000：チバサ 大小两张共 ¥6,000，れぇ ¥1,000。上村なびあ 和 海月たく 的色纸是免费的。",
-  "Follower counts and bookmarks were read on X at about 04:00 on 29 Dec, and at about 14:00 for shimada and 藤枝雅, who joined the list later. Bookmarks are on each circle's menu post (for 藤枝雅 the first menu, from 28 Dec); for おにのき, チバサ and とり姉 they are on the 色紙 or goods post. The waits are guesses made from those numbers, because nobody publishes queue lengths.":
-    "粉丝数和书签数是 12月29日 04:00 左右在 X 上读取的；后来才加入清单的 shimada 和 藤枝雅 则是 14:00 左右读取的。书签数取自各社团的品书帖（藤枝雅 取的是 12月28日的第一版品书）；おにのき、チバサ 和 とり姉 取的是色纸帖或周边帖。等待时间是根据这些数字做的推测，因为没有人公布排队长度。",
+  "Follower counts and bookmarks were read on X at about 04:00 on 29 Dec. For the circles that joined the list later they were read that afternoon: at about 14:00 for shimada and 藤枝雅, and at about 15:30 for けんご, whose menu had then been up for under two hours. Bookmarks are on each circle's menu post (for 藤枝雅 the first menu, from 28 Dec); for おにのき, チバサ and とり姉 they are on the 色紙 or goods post. The waits are guesses made from those numbers, because nobody publishes queue lengths.":
+    "粉丝数和书签数是 12月29日 04:00 左右在 X 上读取的。后来才加入清单的社团则是当天下午读取的：shimada 和 藤枝雅 是 14:00 左右，けんご 是 15:30 左右——那时它的品书发布还不到两小时。书签数取自各社团的品书帖（藤枝雅 取的是 12月28日的第一版品书）；おにのき、チバサ 和 とり姉 取的是色纸帖或周边帖。等待时间是根据这些数字做的推测，因为没有人公布排队长度。",
 
   // ── Route: result times ──────────────────────────────────────────────────
   "Winning numbers go up just after 13:00. If you won, collect at ウ53a before you leave 東1.":
@@ -595,11 +623,16 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
 
   // ── Route: leg 2 ─────────────────────────────────────────────────────────
   "東2 · タ island": "東2 · タ 岛",
-  "All three tables face the same aisle, between タ and チ.": "三张桌子都面向同一条通道，在 タ 和 チ 之间。",
+  "くまくま, ひよこねこ and チバサ face the same aisle, between タ and チ. けんご faces the next one, between タ and ソ.":
+    "くまくま、ひよこねこ 和 チバサ 都面向同一条通道，在 タ 和 チ 之间。けんご 面向另一侧的通道，在 タ 和 ソ 之间。",
+  "ひよこねこ's table is on the corner of a cross aisle. Walk through that cross aisle to the other side of the island and けんご is the fifth table down, as the map draws it. Come back the same way for ひよこねこ.":
+    "ひよこねこ 的摊位在一条横向通道的拐角。穿过这条横向通道到岛的另一侧，按地图的画法往下数第 5 张桌子就是 けんご。买完原路返回去 ひよこねこ。",
   "If ひよこねこ's line looks longer than 25 minutes, get チバサ's 抽選券 first.":
     "如果 ひよこねこ 的队看起来要排 25 分钟以上，就先去拿 チバサ 的抽選券。",
   "色紙 (¥5,000, first-come) if any are left, then the venue-only 新刊セット (¥4,000).":
     "还有的话先买色纸（¥5,000，先到先得），再买会场限定的 新刊セット（¥4,000）。",
+  "新刊 『KIRAMEKI TIME』 (¥500, 1 per person), and a free postcard if any are left. No 色紙 here.":
+    "新刊『KIRAMEKI TIME』（¥500，每人限 1 本），免费明信片还有的话也拿一张。这里没有色纸。",
   "32-piece 新刊セット (¥5,000), while stocks last.": "32 件的 新刊セット（¥5,000），售完即止。",
   "Buy one book (¥1,000) and ask for both 抽選券: 大 and 小.": "买一本（¥1,000），并索取两种抽選券：大 和 小。",
 
@@ -608,8 +641,8 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "れぇ is on the left wall of 東3, the end furthest from 東1.": "れぇ 在 東3 左侧的墙边，也就是离 東1 最远的一端。",
   "The draw happens at the table and ends when the 色紙 run out. If it matters more to you than おにのき's and ちぜ's 色紙, start in 東3 and walk the first three legs in reverse. With an アーリー ticket every ticket deadline still holds.":
     "抽签在摊位当场进行，色纸发完就结束。如果它对你来说比 おにのき 和 ちぜ 的色纸更重要，就从 東3 开始，把前三段倒过来走。持 アーリー 入场券的话，所有抽选券的截止时间仍然来得及。",
-  "Beer glass. The artist says there is only a little (“ちょびっとだけ”), and no price has been posted.":
-    "啤酒杯。作者说数量只有一点点（“ちょびっとだけ”），价格也没有公布。",
+  "CHEERS!グラス (¥1,500, probably 1 per person) if any are left: few were made. The 新刊 is ¥800 and the 既刊 ¥600.":
+    "CHEERS!グラス（¥1,500，大概每人限 1 个）还有的话先买：数量很少。新刊 ¥800，既刊 ¥600。",
   "Buy both 新刊 (¥1,200 + ¥600), say you want a 色紙 and draw the lot. A win costs ¥1,000.":
     "两本新刊都买（¥1,200 + ¥600），说想要色纸并抽签。抽中的话 ¥1,000。",
   "上伊那ぼたん 聖地巡礼ガイド (¥3,000). Check X first: a late print run would move a book to Day 3.":

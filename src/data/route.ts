@@ -14,6 +14,9 @@ import type { RouteCheck, RouteLeg } from "@/lib/types";
  * shimada and 藤枝雅 joined the list at about 14:00 JST on 29 Dec. Their numbers were read then, and
  * the clock windows after each of them moved back by five minutes.
  *
+ * けんご joined at about 15:30 JST on 29 Dec, in the same way. とり姉's stop was rewritten then too, from
+ * the menu posted at 14:12 that day.
+ *
  * Stops are numbered in the order they are listed here, and the map uses the same numbers.
  * The texts name circles, not stop numbers, so re-ordering a leg does not leave a wrong number behind.
  */
@@ -71,9 +74,10 @@ export const ROUTE_LEGS: RouteLeg[] = [
   {
     id: "e2-ta",
     title: "東2 · タ island",
-    window: "11:05–11:55",
+    window: "11:05–12:00",
     tips: [
-      "All three tables face the same aisle, between タ and チ.",
+      "くまくま, ひよこねこ and チバサ face the same aisle, between タ and チ. けんご faces the next one, between タ and ソ.",
+      "ひよこねこ's table is on the corner of a cross aisle. Walk through that cross aisle to the other side of the island and けんご is the fifth table down, as the map draws it. Come back the same way for ひよこねこ.",
       "If ひよこねこ's line looks longer than 25 minutes, get チバサ's 抽選券 first.",
     ],
     stops: [
@@ -86,6 +90,17 @@ export const ROUTE_LEGS: RouteLeg[] = [
             todo: "色紙 (¥5,000, first-come) if any are left, then the venue-only 新刊セット (¥4,000).",
             followers: "34K",
             bookmarks: 263,
+          },
+        ],
+      },
+      {
+        wait: "0–5 min",
+        visits: [
+          {
+            id: "kengo",
+            todo: "新刊 『KIRAMEKI TIME』 (¥500, 1 per person), and a free postcard if any are left. No 色紙 here.",
+            followers: "3.9K",
+            bookmarks: 77,
           },
         ],
       },
@@ -103,7 +118,7 @@ export const ROUTE_LEGS: RouteLeg[] = [
   {
     id: "e3",
     title: "東3 · モ island, then the far wall",
-    window: "12:00–12:35",
+    window: "12:05–12:40",
     tips: [
       "れぇ is on the left wall of 東3, the end furthest from 東1.",
       "The draw happens at the table and ends when the 色紙 run out. If it matters more to you than おにのき's and ちぜ's 色紙, start in 東3 and walk the first three legs in reverse. With an アーリー ticket every ticket deadline still holds.",
@@ -114,7 +129,7 @@ export const ROUTE_LEGS: RouteLeg[] = [
         visits: [
           {
             id: "toriane",
-            todo: "Beer glass. The artist says there is only a little (“ちょびっとだけ”), and no price has been posted.",
+            todo: "CHEERS!グラス (¥1,500, probably 1 per person) if any are left: few were made. The 新刊 is ¥800 and the 既刊 ¥600.",
             followers: "818",
             bookmarks: 252,
           },
@@ -148,7 +163,7 @@ export const ROUTE_LEGS: RouteLeg[] = [
   {
     id: "outer-wall",
     title: "東2 → 東1 · along the outer wall",
-    window: "12:40–13:25",
+    window: "12:45–13:30",
     tips: [
       "松尾省吾 and メレ are at the outer-wall end of their islands. ケ08 is about 60 m down the same side of ケ as メレ.",
       "西澤皓人 is on the top wall, as the map draws it. 藤枝雅 and HIRO are on the right wall: 藤枝雅 near the top corner, HIRO five tables further down.",
@@ -220,7 +235,7 @@ export const ROUTE_LEGS: RouteLeg[] = [
   {
     id: "w2",
     title: "西2 · West building",
-    window: "13:25–14:15",
+    window: "13:30–14:20",
     tips: [
       "Allow about 15 minutes of walking each way, more in the midday crowd.",
       "I did not find the card set in 混沌の女神様's web sale on 29 Dec (newest 54 listings and the first page of the card category), so it needs this trip.",
@@ -240,7 +255,7 @@ export const ROUTE_LEGS: RouteLeg[] = [
   {
     id: "results",
     title: "Back in 東 · around the results",
-    window: "from 14:15",
+    window: "from 14:20",
     tips: [
       "Go to タ55b in 東2 first, for チバサ's results (14:00) and the first-come sale of unclaimed 色紙 (14:30). Then walk to 東1 for these three. 海月たく's numbers go up on X at about 14:30, and a win is collected at イ30b.",
       "雪子 and めきめき face each other across the right-wall aisle. TAiGA is one island over.",
@@ -314,7 +329,7 @@ export const ROUTE_CHECKS: RouteCheck[] = [
 ];
 
 export const ROUTE_INTRO =
-  "Start in 東1's イ and ウ islands, go on to the タ island in 東2, then 東3. That puts the 抽選券 of all three lottery circles in your hand about 75 minutes after you walk in, well before any cut-off. The one draw it cannot guarantee is れぇ's: it happens at the table and ends when the 色紙 run out.";
+  "Start in 東1's イ and ウ islands, go on to the タ island in 東2, then 東3. That puts the 抽選券 of all three lottery circles in your hand about 80 minutes after you walk in, well before any cut-off. The one draw it cannot guarantee is れぇ's: it happens at the table and ends when the 色紙 run out.";
 
 export const ROUTE_ASSUMES =
   "Clock times assume an アーリー ticket and being inside 東1 by about 10:40. Waits are estimates, not published figures.";
@@ -322,7 +337,7 @@ export const ROUTE_ASSUMES =
 export const ROUTE_OTHER_TICKETS: { ticket: string; plan: string }[] = [
   {
     ticket: "午前 (inside around 11:15)",
-    plan: "Same order, about 35 minutes later. The first three legs end near 13:10, so go to 西2 straight after 東3 and walk the outer-wall leg (松尾省吾 to HIRO) after 14:30.",
+    plan: "Same order, about 35 minutes later. The first three legs end near 13:15, so go to 西2 straight after 東3 and walk the outer-wall leg (松尾省吾 to HIRO) after 14:30.",
   },
   {
     ticket: "午後 (12:30)",
@@ -333,6 +348,8 @@ export const ROUTE_OTHER_TICKETS: { ticket: string; plan: string }[] = [
 export const ROUTE_GIVES_UP: string[] = [
   "チバサ's five first-come 色紙: they go to the first people at タ55b at 10:30.",
   "ぎゅーひー's 100 アクスタ sets and 松尾省吾's postcards for the first 100 buyers: probably gone before you get there.",
+  "けんご's free postcards: only a few exist, and this route gets to タ19b at about 11:15.",
+  "とり姉's CHEERS!グラス: few were made, and this route gets to モ01a just after noon. Mail order afterwards is being considered.",
   "HIRO's 限定版 and 雪子's limited set: may be gone by the time you reach them.",
   "TAiGA's new book, if it sells out before the last leg. That is what the detour in the first leg is for.",
   "藤枝雅's 『超ROKAROKA！』, if the late part of its print run does not reach the venue: a third had arrived by 12:56 on 29 Dec. The first leg has a detour for this too, and the book is due in shops and mail order later.",
@@ -349,7 +366,7 @@ export const ROUTE_CASH =
   "Keep ¥7,000 aside for wins: チバサ ¥6,000 for both sizes, れぇ ¥1,000. 上村なびあ's and 海月たく's 色紙 are free.";
 
 export const ROUTE_BASIS =
-  "Follower counts and bookmarks were read on X at about 04:00 on 29 Dec, and at about 14:00 for shimada and 藤枝雅, who joined the list later. Bookmarks are on each circle's menu post (for 藤枝雅 the first menu, from 28 Dec); for おにのき, チバサ and とり姉 they are on the 色紙 or goods post. The waits are guesses made from those numbers, because nobody publishes queue lengths.";
+  "Follower counts and bookmarks were read on X at about 04:00 on 29 Dec. For the circles that joined the list later they were read that afternoon: at about 14:00 for shimada and 藤枝雅, and at about 15:30 for けんご, whose menu had then been up for under two hours. Bookmarks are on each circle's menu post (for 藤枝雅 the first menu, from 28 Dec); for おにのき, チバサ and とり姉 they are on the 色紙 or goods post. The waits are guesses made from those numbers, because nobody publishes queue lengths.";
 
 /** Stop number of each circle, counted from 1 in walking order. Two circles at one table share a number. */
 export const STOP_NUMBER = new Map(
