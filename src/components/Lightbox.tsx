@@ -46,7 +46,7 @@ export function Lightbox({
       <div className="flex items-center gap-3 px-3 py-2">
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold">{title}</p>
-          <p className="truncate text-xs text-white/60">
+          <p className="line-clamp-3 text-xs leading-snug text-white/60">
             {img.caption}
             {many ? ` · ${index + 1} / ${images.length}` : ""}
           </p>

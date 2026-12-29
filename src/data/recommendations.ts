@@ -18,7 +18,7 @@ export const RECOMMENDATIONS: Recommendation[] = [
     group: "超かぐや姫！ — illustration",
     what: "New 超かぐや姫！ illustration book, plus 『Pigment Memory...』 (A5/48P, ¥1,500) collecting their past 色紙 and analogue drawings.",
     why: "The table right next to TAiGA (ウ07b), and the artist works in hand-drawn 色紙.",
-    shikishi: "“余裕あれば色紙も描いて持っていきます” — may bring 色紙 if time allows; method not stated.",
+    shikishi: "One 色紙 shown on Dec 29, and one or two more to come (“今回は色紙2,3枚になりそう”). Price and method not stated.",
     source: { label: "お品書き", url: post("EiNeEna_mikan", "2136758543416250515") },
   },
   {
@@ -30,7 +30,7 @@ export const RECOMMENDATIONS: Recommendation[] = [
     group: "超かぐや姫！ — illustration",
     what: "First illustration book 『MELANGE』 — 芦花 plus ヤチヨ・彩葉・かぐや.",
     why: "Same island as TAiGA, and 芦花-centred like 海月たく's novel.",
-    shikishi: "Plans to bring 色紙 separately from the book; method not stated.",
+    shikishi: "Two 色紙 shown on Dec 29: 芦花 is first-come (“先着頒布予定”) and 彩葉 is handed out from the afternoon (“午後から頒布予定”). Price not stated.",
     source: { label: "新刊告知", url: post("te7nn2is8", "2136235489350857179") },
   },
   {
@@ -43,7 +43,7 @@ export const RECOMMENDATIONS: Recommendation[] = [
     group: "超かぐや姫！ — illustration",
     what: "超かぐや姫！ new and old books and hand-drawn 色紙. May take 2–3 sketchbook requests.",
     why: "Between おにのき (ウ45b) and 上村なびあ (ウ53a) on the same side of the island.",
-    shikishi: "Hand-drawn 色紙 on the table; price and method not stated.",
+    shikishi: "Hand-drawn 色紙 at ¥2,000. The menu shows a “?” where the picture would be, and the method is not stated.",
     source: { label: "お品書き", url: post("amami64toshihi", "2134604740981866814") },
   },
   {

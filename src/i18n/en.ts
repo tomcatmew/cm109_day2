@@ -139,7 +139,23 @@ export const en = {
     onlineHeading: "Online — not at the venue",
     onlineIntro: "Nothing to queue for. You enter on X and the winners buy online, so on the day only the deadlines matter.",
     recHeading: "Also mentioning 色紙 — suggested circles",
-    recIntro: "These nearby 超かぐや姫！ circles said they would bring 色紙 but gave no rules. Ask at the table.",
+    recIntro: "These nearby 超かぐや姫！ circles bring 色紙 too. None has posted full rules, so ask at the table. The 色紙 they have shown are pictured.",
+    /** Over one artist's 色紙 photos. */
+    photosHeading: "The 色紙 shown so far",
+    photosLegend:
+      "Under each photo: who is drawn on it, and the work they come from. The mark says whose word the name is.",
+    /** Whose word a character's name is. Short: printed under every photo. */
+    namedBy: {
+      artist: "Named by the artist",
+      replies: "Named in fans' replies",
+      look: "My own identification",
+    },
+    /** What each mark means, for the key at the top of the page. */
+    namedByHelp: {
+      artist: "the artist's post names the character",
+      replies: "the artist does not, but fans replying to the post do",
+      look: "nobody does: I compared the picture with the official character art",
+    },
   },
   recs: {
     heading: "Similar circles on Day 2",

@@ -27,6 +27,7 @@ export const VERBATIM_KEYS: ReadonlySet<string> = new Set([
   "bookmarks",
   "goal",
   "ratio",
+  "namedBy",
   "online",
   "opens",
   "closes",

@@ -346,7 +346,7 @@ export const ROUTE_OTHER_TICKETS: { ticket: string; plan: string }[] = [
 ];
 
 export const ROUTE_GIVES_UP: string[] = [
-  "チバサ's five first-come 色紙: they go to the first people at タ55b at 10:30.",
+  "チバサ's four first-come 色紙: they go to the first people at タ55b at 10:30.",
   "ぎゅーひー's 100 アクスタ sets and 松尾省吾's postcards for the first 100 buyers: probably gone before you get there.",
   "けんご's free postcards: only a few exist, and this route gets to タ19b at about 11:15.",
   "とり姉's CHEERS!グラス: few were made, and this route gets to モ01a just after noon. Mail order afterwards is being considered.",

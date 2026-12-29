@@ -35,6 +35,8 @@ export const ZH_RULES: readonly Rule[] = [
   [/^色紙 No\. (\d+)$/, (m) => `色纸 No. ${m[1]}`],
   [/^Sample (\d+)$/, (m) => `样张 ${m[1]}`],
   [/^お品書き (\d+)$/, (m) => `品书 ${m[1]}`],
+  [/^TV anime, (\d{4})$/, (m) => `电视动画，${m[1]}年`],
+  [/^TV anime, (\d{4})–(\d{4})$/, (m) => `电视动画，${m[1]}–${m[2]}年`],
 ];
 
 export const ZH_DATA: Readonly<Record<string, string>> = {
@@ -55,7 +57,7 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
 
   // ── Limited by the artist ────────────────────────────────────────────────
   "32-piece 新刊セット and tapestry — while stocks last": "32 件的 新刊セット 和挂画——售完即止",
-  "First-come 色紙 (5 designs) — 1 per person": "先到先得的色纸（5 款）——每人限 1 张",
+  "First-come 色紙 (4 designs) — 1 per person": "先到先得的色纸（4 款）——每人限 1 张",
   "色紙 ¥5,000 — first-come": "色纸 ¥5,000——先到先得",
   "New book and free postcards — 1 per person each; the postcards are few": "新刊和免费明信片——各每人限 1 份；明信片数量很少",
   "CHEERS!グラス — probably 1 per person, and few were made": "CHEERS!グラス——大概每人限 1 个，而且做得很少",
@@ -107,8 +109,8 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "14:00 — winners are announced at the space and on X (@tibasa9).": "14:00 — 在摊位和 X（@tibasa9）上公布中选者。",
   "Winners must come and pay by 14:30. After that the right lapses and the 色紙 goes on first-come sale.":
     "中选者须在 14:30 前到摊位付款。过时资格作废，色纸转为先到先得贩售。",
-  "Separately, 4 色紙 (a 5th, ソラ, was added later) are sold first-come from opening, 1 per person. The post does not give a separate price for these.":
-    "另外有 4 张色纸（后来追加了第 5 张，ソラ）从开场起先到先得，每人限 1 张。帖子里没有单独写这几张的价格。",
+  "Separately, 4 色紙 are sold first-come from opening, 1 per person: ソラ ×2, るるか and あんな. The post does not give a separate price for these.":
+    "另外有 4 张色纸从开场起先到先得，每人限 1 张：ソラ ×2、るるか 和 あんな。帖子里没有单独写这几张的价格。",
   "Lottery results (at the space + on X)": "抽选结果（摊位 + X）",
   "Deadline for winners to buy": "中选者购买截止",
   "Extra first-come 色紙": "追加的先到先得色纸",
@@ -125,10 +127,11 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
     "アルカナ・シャドウ 的本子和周边，有会场限定的新刊套组，手绘色纸先到先得。",
   "シュタゲ新刊 単品 (Day 2 also has ハルヒ)": "シュタゲ新刊 単品（第2天还有 ハルヒ）",
   "Sold first-come (先着順) at the table — no lottery.": "在摊位先到先得（先着順）——不抽选。",
-  "Hand-drawn イラスト色紙; the designs were still undecided when the menu was posted.":
-    "手绘的 イラスト色紙；发布品书时图案还没有定。",
-  "色紙 are the one thing that differs between the two days. Day 2 may include a few 紅莉栖 (Steins;Gate) ones if the artist has time.":
-    "两天之间只有色纸不同。如果作者来得及，第2天可能会有几张 紅莉栖（Steins;Gate）的。",
+  "Hand-drawn イラスト色紙. The designs were undecided when the menu was posted; since then the artist has shown るるか (たんプリ), 紅莉栖 and ファム・スール ones.":
+    "手绘的 イラスト色紙。发布品书时图案还没有定；之后作者陆续晒出了 るるか（たんプリ）、紅莉栖 和 ファム・スール 的色纸。",
+  "色紙 are the one thing that differs between the two days. Of the シュタゲ ones only a single 紅莉栖 is sold on Day 2; the rest are kept for Day 3 (the artist's reply on Dec 29).":
+    "两天之间只有色纸不同。シュタゲ 的色纸里，第2天只卖 1 张 紅莉栖；其余的留到第3天（作者 12月29日的回复）。",
+  "Which 色紙 on which day": "哪天卖哪些色纸",
   "Reply about Day-2 色紙": "关于第2天色纸的回复",
   "PayPay accepted.": "可用 PayPay。",
   "Per-genre quantity limits apply.": "按作品类别有限购数量。",
@@ -509,6 +512,77 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "C107 お品書き (old)": "C107 品书（旧）",
   "C107 post": "C107 的帖子",
 
+  // ── 色紙 photos: who is on them (shikishi-photos.ts) ──────────────────────
+  // Character names and work titles stay in Japanese. Only the kind of work is translated.
+  "TV anime, 2011 (from the 2009 game)": "电视动画，2011年（原作是 2009 年的游戏）",
+  "PC game, 2026 — not an anime": "PC 游戏，2026年——不是动画",
+  "Netflix anime film": "Netflix 动画电影",
+  "TV anime, 2025 — “わたなれ” for short": "电视动画，2025年——简称“わたなれ”",
+  left: "左",
+  right: "右",
+  "top left": "左上",
+  "top middle": "上中",
+  "top right": "右上",
+  "bottom left": "左下",
+  "bottom middle": "下中",
+  "bottom right": "右下",
+
+  "Lottery · large (大色紙)": "抽选 · 大张（大色紙）",
+  "Lottery · small (小色紙)": "抽选 · 小张（小色紙）",
+  "First-come · two 色紙": "先到先得 · 两张色纸",
+  "The second ソラ, with the yellow ribbon.": "第二张 ソラ，系黄色蝴蝶结的那张。",
+  "The artist names both. Which one is left and which is right is my reading.": "两个名字都是作者写的。哪张在左、哪张在右是我自己的判断。",
+  "All eight: four in the lottery (1 large, 3 small) and four first-come.": "一共 8 张：抽选 4 张（大 1、小 3），先到先得 4 张。",
+
+  "たんプリ · Day 2": "たんプリ · 第2天",
+  "One of the two on Day 2": "这两张里第2天只卖一张",
+  "Day not stated": "哪天卖未说明",
+  "Only one 紅莉栖 is sold on Day 2. The artist did not say which; the other waits for Day 3.":
+    "第2天只卖 1 张 紅莉栖。作者没说是哪一张；另一张留到第3天。",
+  "The artist has not said which day this one is sold.": "作者没说这张在哪一天卖。",
+  "Not pictured, because they are sold on Day 3 only: the other STEINS;GATE 色紙 (鈴羽 ×3, ルカ子 and オカリン, with フェイリス planned). That the るるか ones are for Day 2 is my reading: Day 2 is the artist's たんプリ day.":
+    "没有放图的，是只在第3天卖的：其余的 STEINS;GATE 色纸（鈴羽 ×3、ルカ子 和 オカリン，フェイリス 也在计划中）。るるか 的两张算在第2天是我自己的判断：第2天是作者的 たんプリ 场。",
+
+  "Drawn by 稲脊ア龍": "稲脊ア龍 绘",
+  "The only one shown so far. 稲脊ア龍 expects to add two more and 海月たく is drawing some too; no pictures of those yet.":
+    "目前只晒出这一张。稲脊ア龍 预计还能再添 2 张，海月たく 也在画；这些都还没有图。",
+
+  "大吉色紙 · five in one photo": "大吉色紙 · 一张照片里 5 张",
+  "The artist names nobody. 駒沢乃依 is the one I am least sure of.": "作者没有写任何名字。其中 駒沢乃依 是我最没把握的一个。",
+  "The artist wrote that more may be added if there is time.": "作者写道，来得及的话还会再添。",
+
+  "わたなれ色紙 · five designs, two of each": "わたなれ色紙 · 5 款，每款 2 张",
+  "The artist names the work (“わたなれ色紙”), not the characters. The other four each hold a small れな子 doll.":
+    "作者只写了作品名（“わたなれ色紙”），没有写角色。另外四位手里各拿着一个小小的 れな子 玩偶。",
+
+  "The six finished by Dec 28": "12月28日前画完的 6 张",
+  "They overlap in the photo, so not every one can be made out.": "照片里互相叠着，所以不是每一张都看得清。",
+  "The artist names the work. That these are its two leads is my reading.": "作者只写了作品名。画的是两位主角，是我自己的判断。",
+  "Posted without names. れな子 is clear from the × hair clips; 紫陽花 is my reading.":
+    "发帖时没有写名字。从 × 形发夹能确定是 れな子；紫陽花 是我自己的判断。",
+  "Display only": "仅展示",
+  "“展示用のいろかぐ色紙”: on show at the table, not in the lottery.": "“展示用のいろかぐ色紙”：只在摊位展示，不参加抽选。",
+  "Which 色紙 a winner gets is random, and the artist was aiming for ten, so expect some that are not pictured.":
+    "中选者拿到哪一张是随机的，而且作者的目标是 10 张，所以会有这里没放图的。",
+
+  "No 色紙 picture posted. On Dec 29 the menu still showed a blank 色紙 marked “※制作中…”, and the artist was drawing until the train left. The two new books are 超かぐや姫！ and ぼっち・ざ・ろっく！.":
+    "没有晒出色纸的图。12月29日的品书上还是一张写着“※制作中…”的空白色纸，作者一直画到上车前。两本新刊分别是 超かぐや姫！ 和 ぼっち・ざ・ろっく！。",
+
+  "No. 1 · maid outfit": "No. 1 · 女仆装",
+  "No. 2 · hair up": "No. 2 · 盘发",
+  "No. 6 · bunny outfit": "No. 6 · 兔女郎装",
+  "No. 8 · rough sketch": "No. 8 · 草稿",
+  "Named in one reply. The same hair clips as No. 1.": "只有一条回复写了名字。发夹和 No. 1 一样。",
+  "Named in one reply.": "只有一条回复写了名字。",
+  "“久保さん” in more than ten replies.": "有十多条回复称她“久保さん”。",
+  "“鈴木” in three replies. She matches the official character art too.": "有三条回复称她“鈴木”。和官方人设图也对得上。",
+  "Still a rough sketch on Dec 29, not yet on 色紙.": "12月29日时还只是草稿，尚未画到色纸上。",
+  "The lottery post names nobody. Except for No. 7, the names are what fans call each one in their replies to it.":
+    "抽选帖里没有写任何名字。除 No. 7 外，名字都来自粉丝在该帖下回复时的叫法。",
+
+  "From the afternoon": "下午开始发",
+  "Posted without names.": "发帖时没有写名字。",
+
   // ── Suggested circles ────────────────────────────────────────────────────
   "超かぐや姫！ — illustration": "超かぐや姫！ — 插画",
   "超かぐや姫！ — manga & novels": "超かぐや姫！ — 漫画和小说",
@@ -518,16 +592,18 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
   "New 超かぐや姫！ illustration book, plus 『Pigment Memory...』 (A5/48P, ¥1,500) collecting their past 色紙 and analogue drawings.":
     "超かぐや姫！ 的新刊插画本，另有收录以往色纸和手绘作品的『Pigment Memory...』（A5/48P，¥1,500）。",
   "The table right next to TAiGA (ウ07b), and the artist works in hand-drawn 色紙.": "就在 TAiGA（ウ07b）隔壁，而且作者擅长手绘色纸。",
-  "“余裕あれば色紙も描いて持っていきます” — may bring 色紙 if time allows; method not stated.":
-    "“余裕あれば色紙も描いて持っていきます”——来得及的话可能会带色纸；方式未说明。",
+  "One 色紙 shown on Dec 29, and one or two more to come (“今回は色紙2,3枚になりそう”). Price and method not stated.":
+    "12月29日晒出了 1 张色纸，还会再添一两张（“今回は色紙2,3枚になりそう”）。价格和方式未说明。",
   "First illustration book 『MELANGE』 — 芦花 plus ヤチヨ・彩葉・かぐや.": "第一本插画本『MELANGE』——芦花，以及 ヤチヨ・彩葉・かぐや。",
   "Same island as TAiGA, and 芦花-centred like 海月たく's novel.": "和 TAiGA 在同一个岛，而且和 海月たく 的小说一样以 芦花 为中心。",
-  "Plans to bring 色紙 separately from the book; method not stated.": "打算在本子之外另带色纸；方式未说明。",
+  "Two 色紙 shown on Dec 29: 芦花 is first-come (“先着頒布予定”) and 彩葉 is handed out from the afternoon (“午後から頒布予定”). Price not stated.":
+    "12月29日晒出了 2 张色纸：芦花 先到先得（“先着頒布予定”），彩葉 下午开始发（“午後から頒布予定”）。价格未说明。",
   "超かぐや姫！ new and old books and hand-drawn 色紙. May take 2–3 sketchbook requests.":
     "超かぐや姫！ 的新刊、既刊和手绘色纸。可能会接 2–3 个签绘本（スケブ）请求。",
   "Between おにのき (ウ45b) and 上村なびあ (ウ53a) on the same side of the island.":
     "在 おにのき（ウ45b）和 上村なびあ（ウ53a）之间，岛的同一侧。",
-  "Hand-drawn 色紙 on the table; price and method not stated.": "摊位上有手绘色纸；价格和方式未说明。",
+  "Hand-drawn 色紙 at ¥2,000. The menu shows a “?” where the picture would be, and the method is not stated.":
+    "手绘色纸 ¥2,000。品书上本该放图的位置是个“?”，方式未说明。",
   "月見ヤチヨ illustration book, all newly drawn. The set adds a doodle book and 3 postcards.":
     "月見ヤチヨ 插画本，全部新绘。套组另加一本涂鸦本和 3 张明信片。",
   "Illustration-book format like TAiGA and ちぜ.": "和 TAiGA、ちぜ 一样是插画本。",
@@ -590,8 +666,8 @@ export const ZH_DATA: Readonly<Record<string, string>> = {
     "顺序相同，整体晚约 35 分钟。前三段在 13:15 左右结束，所以逛完 東3 直接去 西2，外墙那一段（松尾省吾 到 HIRO）放到 14:30 之后再走。",
   "Go straight to 上村なびあ before 13:00, then 海月たく, then チバサ before 14:00. Everything else comes after those three.":
     "13:00 前直接去 上村なびあ，然后 海月たく，再在 14:00 前到 チバサ。其他的都排在这三家之后。",
-  "チバサ's five first-come 色紙: they go to the first people at タ55b at 10:30.":
-    "チバサ 那 5 张先到先得的色纸：10:30 时最先到 タ55b 的人就会买走。",
+  "チバサ's four first-come 色紙: they go to the first people at タ55b at 10:30.":
+    "チバサ 那 4 张先到先得的色纸：10:30 时最先到 タ55b 的人就会买走。",
   "ぎゅーひー's 100 アクスタ sets and 松尾省吾's postcards for the first 100 buyers: probably gone before you get there.":
     "ぎゅーひー 的 100 套 アクスタ 套组，以及 松尾省吾 给前 100 位购买者的明信片：你到的时候多半已经没了。",
   "けんご's free postcards: only a few exist, and this route gets to タ19b at about 11:15.":

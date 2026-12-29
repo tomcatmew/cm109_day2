@@ -11,7 +11,7 @@ The page opens in **Chinese (简体中文)**. The button at the top right switch
 | --- | --- |
 | **Circles** | One card per circle: booth, what they sell with prices and limits, 色紙 handling, warnings, お品書き images, and links to the source posts. Entry times and every lottery deadline sit in a timeline at the top. Circles that turned out not to be at a Day 2 table are listed separately with the reason. |
 | **Route** | A suggested visiting order, built to hold every 色紙 lottery ticket before its cut-off: numbered stops in six legs, what to do at each table, an estimated wait, the lottery result times, and what the order gives up. Check a stop off and the next one is highlighted. The order, the clock times and the waits are estimates, not something an artist published. |
-| **色紙** | For every circle that brings 色紙: whether it is first-come, a lottery for the right to buy, or a free lottery; the price; the steps; the clock times; and the X post each rule came from. A lottery held online instead of at the table is listed separately. |
+| **色紙** | For every circle that brings 色紙: whether it is first-come, a lottery for the right to buy, or a free lottery; the price; the steps; the clock times; and the X post each rule came from. Each circle's 色紙 photos are shown with, under every photo, the character drawn on it, the work that character is from, and a mark for whose word the name is: the artist's, fans' replies, or my own identification. A lottery held online instead of at the table is listed separately. |
 | **Map** | A schematic of 東1 / 東2 / 東3 / 西2 with one box per table. My circles are highlighted and carry their stop number from the Route tab; tap a number (or its coloured table) and that circle's pictures, price list and 色紙 rules open right under the map. Zoom with the mouse wheel or **+** / **−** to read table numbers, drag to move. "Show on map" on any card jumps straight to that table. |
 | **Similar** | Other Day 2 circles drawing the same series, mostly in the islands I am already walking through. "Add" pins one on the map. |
 | **My table** (出摊) | How to run my own table, 東7 K-32a, as a circle participant: where the table is (two drawings), a packing list to tick off, the day by the clock, getting in, setting up, サークル受付 and which goods need a sample, what may not be sold, selling (with a Japanese phrase card), closing and shipping, and where to get help. Every line is marked either **Official** (it repeats the committee's documents) or **My advice**. |
@@ -23,13 +23,14 @@ Stars, check marks, memos, added suggestions, packing-list ticks and the languag
 | File | Contents |
 | --- | --- |
 | `src/data/circles.ts` | The circles on my list: booth, items, 色紙 rules, notes, image ids, source posts |
+| `src/data/shikishi-photos.ts` | The 色紙 each circle has shown: one entry per photo, with the characters on it, the work they are from, and who named them |
 | `src/data/route.ts` | The visiting order: legs, stops, estimated waits, result times |
 | `src/data/recommendations.ts` | Suggested similar circles |
 | `src/data/event.ts` | Hours, entry times, official links |
 | `src/data/exhibitor.ts` | The exhibitor guide, written in both languages side by side |
 | `src/lib/halls.ts` | Hall layout generator (islands, wall tables, numbering) used by the map |
 | `src/i18n/en.ts`, `src/i18n/zh.ts` | Every label, button and heading of the page, in English and in Chinese |
-| `src/i18n/zh-data.ts` | The Chinese for the circle, route, suggestion and event data, keyed by the English text |
+| `src/i18n/zh-data.ts` | The Chinese for the circle, 色紙 photo, route, suggestion and event data, keyed by the English text |
 
 To change something on the day (a sold-out item, a new lottery time), edit the entry in `src/data/circles.ts` and push — Vercel redeploys on every push to `main`.
 
@@ -40,7 +41,8 @@ The circle, route, suggestion and event data are written once, in English. `src/
 ## Sources and accuracy
 
 - Booths, items, prices and 色紙 rules were read from each artist's own X posts on 28–29 Dec 2026. Every card links to the posts it was built from. Artists change details on the day; the linked post is the authority.
-- お品書き images are loaded directly from X and belong to their artists.
+- お品書き images and 色紙 photos are loaded directly from X and belong to their artists.
+- A character name under a 色紙 photo is only as sure as its mark. "Named by the artist" repeats the artist's post. "Named in fans' replies" means the artist named nobody and the name is what people replying to the post call that 色紙. "My own identification" means nobody named it and I compared the picture with the official character art, so it can be wrong.
 - The map is a redrawn schematic. Table layout and numbering follow the official Comic Market 109 circle-space map published by the Comic Market Committee, cross-checked against the unofficial イベここマップ. It is **not** an official map — follow the signs in the hall.
 - The **My table** guide follows what the Comic Market Committee had published by 29 Dec 2026: コミケットアピール109 and its venue sheets, the サークル受付 page, the 東7 layout sheet, and the committee's guide for first-time circles, all linked at the bottom of that tab. Lines marked "My advice", the arrival times and which half of the table is "a" are my own estimates. The papers mailed with the pass and the staff on the day are the authority.
 - This is a fan-made personal page with no connection to the Comic Market Committee or to any circle listed.

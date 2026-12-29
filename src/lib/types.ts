@@ -42,6 +42,52 @@ export type ShikishiMode =
   | "first-come" // sold in order of arrival
   | "tba"; // artist has not said how
 
+/** A character drawn on a 色紙, and the work they come from. */
+export interface ShikishiFigure {
+  /** Which one in the photo, when it shows several: "top left". */
+  spot?: string;
+  /** The character's name as the work writes it. */
+  name: string;
+  /** The work's title as it is written in Japan. */
+  from: string;
+  /** What kind of work that is, and from when: "TV anime, 2026". */
+  medium: string;
+}
+
+/** Whose word it is that a 色紙 shows these characters. */
+export type NamedBy =
+  | "artist" // the artist's own post names them
+  | "replies" // fans name them in replies to the artist's post; the artist does not
+  | "look"; // nobody names them: matched by eye against the official character art
+
+/** One photo of an artist's 色紙, and who is on it. */
+export interface ShikishiPhoto {
+  /** X media id, as in MenuImage. */
+  id: string;
+  /** Width ÷ height of the photo. */
+  ratio?: number;
+  /** How many 色紙 the photo shows, when it is more than one. Such a photo is printed larger. */
+  count?: number;
+  /** Which 色紙 this is in the artist's line-up: "Lottery · large", "No. 3". */
+  caption: string;
+  who: ShikishiFigure[];
+  namedBy: NamedBy;
+  /** What else to know about this one: which day, which is which, how sure the names are. */
+  note?: string;
+  /** True when it cannot be had on Day 2: sold on another day, or for display only. */
+  away?: boolean;
+  /** The post the photo is from. */
+  url: string;
+}
+
+/** The 色紙 one circle has shown so far. */
+export interface ShikishiShown {
+  /** One entry per photo. Empty when the circle has shown none. */
+  photos: ShikishiPhoto[];
+  /** What the photos do not cover: 色紙 still being drawn, another day's, or none shown at all. */
+  note?: string;
+}
+
 export interface Shikishi {
   mode: ShikishiMode;
   /** Held online (replies on X, a web shop) instead of at the table: nothing to queue for at the venue. */

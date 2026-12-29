@@ -137,7 +137,19 @@ export const zh: Messages = {
     onlineHeading: "线上 — 不在会场",
     onlineIntro: "不需要排队。在 X 上报名，中选者在线上购买，所以当天只需要留意截止时间。",
     recHeading: "其他提到色纸的社团（推荐）",
-    recIntro: "这些就在附近的 超かぐや姫！ 社团说会带色纸，但没有说明规则，请到摊位上询问。",
+    recIntro: "这些就在附近的 超かぐや姫！ 社团也会带色纸，但都没有完整说明规则，请到摊位上询问。已经晒出的色纸附了图。",
+    photosHeading: "目前晒出的色纸",
+    photosLegend: "每张照片下面写着画的是谁、出自哪部作品。标记说明这个名字是谁说的。",
+    namedBy: {
+      artist: "作者写明",
+      replies: "粉丝回复里说的",
+      look: "我自己辨认的",
+    },
+    namedByHelp: {
+      artist: "作者的帖子里写了角色名",
+      replies: "作者没写，但在帖子下回复的粉丝写了",
+      look: "没有人写：我拿图和官方人设图对照的",
+    },
   },
   recs: {
     heading: "第2天的相似社团",

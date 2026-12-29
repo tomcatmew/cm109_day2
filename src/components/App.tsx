@@ -94,6 +94,11 @@ export function App() {
     setLightbox({ title: `${c.artist} — ${c.boothLabel}`, images: c.images, index });
   }, []);
 
+  /** Photos that do not belong to a circle's own picture strip: the 色紙 tab's. */
+  const openPhotos = useCallback((title: string, images: LightboxState["images"], index: number) => {
+    setLightbox({ title, images, index });
+  }, []);
+
   const closeDetail = useCallback(() => setOpenId(null), []);
   const closeLightbox = useCallback(() => setLightbox(null), []);
   const setLightboxIndex = useCallback((i: number) => setLightbox((s) => (s ? { ...s, index: i } : s)), []);
@@ -141,7 +146,7 @@ export function App() {
           <CirclesView planState={planState} onOpen={setOpenId} onMap={showOnMap} onImages={openImages} onShikishi={() => go("shikishi")} />
         )}
         {view === "route" && <RouteView planState={planState} onOpen={setOpenId} onMap={showOnMap} />}
-        {view === "shikishi" && <ShikishiView planState={planState} onOpen={setOpenId} onMap={showOnMap} />}
+        {view === "shikishi" && <ShikishiView planState={planState} onOpen={setOpenId} onMap={showOnMap} onImages={openPhotos} />}
         {view === "map" && (
           <MapView
             tab={mapTab}

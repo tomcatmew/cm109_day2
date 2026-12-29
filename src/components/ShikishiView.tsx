@@ -5,9 +5,10 @@ import { useMemo } from "react";
 import { useT } from "@/i18n";
 import { useData, type SiteData } from "@/i18n/data";
 import type { PlanState } from "@/lib/store";
-import type { Circle, ShikishiMode } from "@/lib/types";
+import type { Circle, NamedBy, ShikishiMode, ShikishiShown } from "@/lib/types";
 import { SHIKISHI_TONE, boothKey, onDay2 } from "@/lib/util";
 import { ShikishiBox } from "./CircleDetail";
+import { NamedByMark, ShikishiGallery, type OpenPhotos } from "./ShikishiGallery";
 import { BoothBadge, Ext } from "./bits";
 
 const byBooth = (a: Circle, b: Circle) => boothKey(a.booth).localeCompare(boothKey(b.booth), "ja");
@@ -25,22 +26,38 @@ function lists(d: SiteData) {
 
 const MODE_ORDER: ShikishiMode[] = ["first-come", "lottery-buy", "lottery-free", "tba"];
 
+/** The order of the key that explains the marks under the photos. */
+const NAMED_BY: NamedBy[] = ["artist", "replies", "look"];
+
 export function ShikishiView({
   planState,
   onOpen,
   onMap,
+  onImages,
 }: {
   planState: PlanState;
   onOpen: (id: string) => void;
   onMap: (id: string) => void;
+  onImages: OpenPhotos;
 }) {
   const t = useT();
   const data = useData();
   const { atTable, online, recs } = useMemo(() => lists(data), [data]);
+  const shownFor = (id: string): ShikishiShown | undefined => data.shikishiShown[id];
   return (
     <div className="mx-auto w-full max-w-4xl px-3 pt-4 sm:px-4">
       <h1 className="text-2xl font-extrabold tracking-tight">{t.shikishi.heading}</h1>
       <p className="mt-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">{t.shikishi.intro(atTable.length, online.length)}</p>
+      <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">{t.shikishi.photosLegend}</p>
+      <ul className="mt-1 space-y-0.5">
+        {NAMED_BY.map((by) => (
+          <li key={by}>
+            <NamedByMark by={by}>
+              <span className="font-normal text-zinc-600 dark:text-zinc-300"> — {t.shikishi.namedByHelp[by]}</span>
+            </NamedByMark>
+          </li>
+        ))}
+      </ul>
 
       {/* at a glance */}
       <ul className="card-surface mt-4 divide-y divide-zinc-100 dark:divide-white/5">
@@ -71,7 +88,7 @@ export function ShikishiView({
             <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-300">{t.shikishi.help[mode]}</p>
             <div className="space-y-3">
               {group.map((c) => (
-                <Entry key={c.id} c={c} onOpen={onOpen} onMap={onMap} />
+                <Entry key={c.id} c={c} shown={shownFor(c.id)} onOpen={onOpen} onMap={onMap} onImages={onImages} />
               ))}
             </div>
           </section>
@@ -84,7 +101,7 @@ export function ShikishiView({
           <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-300">{t.shikishi.onlineIntro}</p>
           <div className="space-y-3">
             {online.map((c) => (
-              <Entry key={c.id} c={c} onOpen={onOpen} onMap={onMap} />
+              <Entry key={c.id} c={c} shown={shownFor(c.id)} onOpen={onOpen} onMap={onMap} onImages={onImages} />
             ))}
           </div>
         </section>
@@ -94,16 +111,26 @@ export function ShikishiView({
         <h2 className="text-lg font-bold">{t.shikishi.recHeading}</h2>
         <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-300">{t.shikishi.recIntro}</p>
         <div className="card-surface divide-y divide-zinc-100 dark:divide-white/5">
-          {recs.map((r) => (
-            <div key={r.id} className="flex flex-wrap items-center gap-2 px-3 py-2.5 text-sm">
-              <BoothBadge hall={r.booth.hall} label={r.boothLabel} />
-              <span className="font-semibold">{r.artist}</span>
-              <span className="min-w-0 flex-1 basis-56 text-zinc-600 dark:text-zinc-300">{r.shikishi}</span>
-              <Ext href={r.source.url} className="inline-flex items-center gap-0.5 text-xs font-semibold text-brand-600 hover:underline">
-                {t.common.post} <ExternalLink className="size-3" />
-              </Ext>
-            </div>
-          ))}
+          {recs.map((r) => {
+            const shown = shownFor(r.id);
+            return (
+              <div key={r.id} className="px-3 py-2.5 text-sm">
+                <div className="flex flex-wrap items-center gap-2">
+                  <BoothBadge hall={r.booth.hall} label={r.boothLabel} />
+                  <span className="font-semibold">{r.artist}</span>
+                  <span className="min-w-0 flex-1 basis-56 text-zinc-600 dark:text-zinc-300">{r.shikishi}</span>
+                  <Ext href={r.source.url} className="inline-flex items-center gap-0.5 text-xs font-semibold text-brand-600 hover:underline">
+                    {t.common.post} <ExternalLink className="size-3" />
+                  </Ext>
+                </div>
+                {shown && (
+                  <div className="mt-2">
+                    <ShikishiGallery title={`${r.artist} — ${r.boothLabel}`} shown={shown} onImages={onImages} />
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
       </section>
     </div>
@@ -116,7 +143,20 @@ function Where({ c }: { c: Circle }) {
   return c.shikishi?.online ? <BoothBadge label={t.common.onlineBadge} muted /> : <BoothBadge hall={c.booth?.hall} label={c.boothLabel} />;
 }
 
-function Entry({ c, onOpen, onMap }: { c: Circle; onOpen: (id: string) => void; onMap: (id: string) => void }) {
+function Entry({
+  c,
+  shown,
+  onOpen,
+  onMap,
+  onImages,
+}: {
+  c: Circle;
+  /** The 色紙 this circle has shown, when the photo file has an entry for it. */
+  shown?: ShikishiShown;
+  onOpen: (id: string) => void;
+  onMap: (id: string) => void;
+  onImages: OpenPhotos;
+}) {
   const t = useT();
   const s = c.shikishi!;
   return (
@@ -133,6 +173,12 @@ function Entry({ c, onOpen, onMap }: { c: Circle; onOpen: (id: string) => void; 
           </button>
         )}
       </div>
+      {shown && (
+        <section className="mb-3">
+          <h3 className="mb-1.5 text-sm font-bold">{t.shikishi.photosHeading}</h3>
+          <ShikishiGallery title={`${c.artist} — ${c.boothLabel}`} shown={shown} onImages={onImages} />
+        </section>
+      )}
       <ShikishiBox s={s} />
     </article>
   );

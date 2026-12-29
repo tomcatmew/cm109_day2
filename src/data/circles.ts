@@ -81,7 +81,7 @@ export const CIRCLES: Circle[] = [
         "You can enter for 1 large and 1 small 色紙 (2 at most; large only or small only is fine). The small one is random among 3 designs.",
         "14:00 — winners are announced at the space and on X (@tibasa9).",
         "Winners must come and pay by 14:30. After that the right lapses and the 色紙 goes on first-come sale.",
-        "Separately, 4 色紙 (a 5th, ソラ, was added later) are sold first-come from opening, 1 per person. The post does not give a separate price for these.",
+        "Separately, 4 色紙 are sold first-come from opening, 1 per person: ソラ ×2, るるか and あんな. The post does not give a separate price for these.",
       ],
       times: [
         { at: "14:00", what: "Lottery results (at the space + on X)" },
@@ -141,12 +141,13 @@ export const CIRCLES: Circle[] = [
       headline: "Sold first-come (先着順) at the table — no lottery.",
       price: "¥5,000 each",
       steps: [
-        "Hand-drawn イラスト色紙; the designs were still undecided when the menu was posted.",
+        "Hand-drawn イラスト色紙. The designs were undecided when the menu was posted; since then the artist has shown るるか (たんプリ), 紅莉栖 and ファム・スール ones.",
         "First-come from opening.",
-        "色紙 are the one thing that differs between the two days. Day 2 may include a few 紅莉栖 (Steins;Gate) ones if the artist has time.",
+        "色紙 are the one thing that differs between the two days. Of the シュタゲ ones only a single 紅莉栖 is sold on Day 2; the rest are kept for Day 3 (the artist's reply on Dec 29).",
       ],
       sources: [
         { label: "“色紙は先着順です”", url: post("kuuma25_kuma", "2135716588339011618") },
+        { label: "Which 色紙 on which day", url: post("kuuma25_kuma", "2137688446579913057") },
         { label: "お品書き (your link)", url: post("kuuma25_kuma", "2135699787244863782") },
         { label: "Reply about Day-2 色紙", url: post("kuuma25_kuma", "2135638910537752603") },
       ],
@@ -482,7 +483,10 @@ export const CIRCLES: Circle[] = [
         { at: "14:30", what: "Winning numbers on X (approx.)" },
         { at: "15:15", what: "Collection deadline, then re-draw" },
       ],
-      sources: [{ label: "色紙 lottery rules", url: post("4tryi", "2137557785009430729") }],
+      sources: [
+        { label: "色紙 lottery rules", url: post("4tryi", "2137557785009430729") },
+        { label: "“追加で２枚出せるかと”", url: post("inasearyu", "2137559005522522184") },
+      ],
     },
     alerts: ["『名もない関係』 is R-18 — have photo ID ready."],
     notes: [],

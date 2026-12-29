@@ -14,6 +14,7 @@ import {
   ROUTE_OTHER_TICKETS,
   ROUTE_UNKNOWN,
 } from "@/data/route";
+import { SHIKISHI_SHOWN } from "@/data/shikishi-photos";
 import { useLang, type Lang } from "@/lib/lang";
 import { makeTranslator } from "./translate";
 import { ZH_DATA, ZH_RULES } from "./zh-data";
@@ -28,6 +29,8 @@ function build(tr: <T>(value: T) => T) {
     recs,
     recById: new Map(recs.map((r) => [r.id, r])),
     recGroups: [...new Set(recs.map((r) => r.group))],
+    /** The 色紙 each circle or suggestion has shown, by its id. */
+    shikishiShown: tr(SHIKISHI_SHOWN),
     event: tr(EVENT),
     entry: tr(ENTRY),
     officialLinks: tr(OFFICIAL_LINKS),
